@@ -6,7 +6,7 @@ import android.net.Uri
 import android.provider.Settings
 
 object WorkspaceStorageAccess {
-    const val REQUIRED_PERMISSION_NAME = "内置 workspace"
+    const val REQUIRED_PERMISSION_NAME = "Built-in workspace"
 
     fun isGranted(context: Context): Boolean {
         return true

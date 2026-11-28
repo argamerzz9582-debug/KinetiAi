@@ -259,7 +259,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(sheetContext).pop(false),
-              child: Text(context.trLegacy('取消')),
+              child: Text(context.trLegacy('Cancel')),
             ),
             TextButton(
               onPressed: () => Navigator.of(sheetContext).pop(true),
@@ -369,9 +369,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                     buttonKey: const Key('provider-add-manual-model-button'),
                     icon: LucideIcons.plus,
                     label: _text('手动添加', 'Add Manually'),
-                    onPressed: widget.readOnly
-                        ? null
-                        : widget.onAddManualModel,
+                    onPressed: widget.readOnly ? null : widget.onAddManualModel,
                   ),
                   if (widget.filteredModelGroups.length > 1)
                     Tooltip(
@@ -453,12 +451,12 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
             child: Text(
               allSelected
                   ? _text('取消全选', 'Deselect All')
-                  : _text('全选', 'Select All'),
+                  : _text('Select all', 'Select All'),
             ),
           ),
           TextButton(
             onPressed: _exitSelectionMode,
-            child: Text(_text('完成', 'Done')),
+            child: Text(_text('Done', 'Done')),
           ),
         ],
       ),
@@ -603,7 +601,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                     ? null
                     : widget.onFetchModels,
                 icon: const Icon(LucideIcons.refreshCw, size: 14),
-                label: Text(_text('重试', 'Retry')),
+                label: Text(_text('Retry', 'Retry')),
                 style: FilledButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                 ),
@@ -664,11 +662,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              LucideIcons.plugZap,
-              size: 36,
-              color: palette.textTertiary,
-            ),
+            Icon(LucideIcons.plugZap, size: 36, color: palette.textTertiary),
             const SizedBox(height: 10),
             Text(
               _text(
@@ -731,8 +725,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
           Icon(LucideIcons.package, size: 42, color: palette.textTertiary),
           const SizedBox(height: 10),
           Text(
-            widget.fetchErrorDiagnosis?.summary ??
-                context.l10n.modelAddPrompt,
+            widget.fetchErrorDiagnosis?.summary ?? context.l10n.modelAddPrompt,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: palette.textPrimary,
@@ -922,7 +915,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
       widgets.add(
         _buildTextTagChip(
           chipKey: Key('provider-model-manual-tag-${model.id}'),
-          text: _text('手动', 'Manual'),
+          text: _text('Manual', 'Manual'),
         ),
       );
     }
@@ -1124,7 +1117,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     final languageCode = Localizations.localeOf(context).languageCode;
     final displayLabel =
         vendor?.labelForLanguage(languageCode) ??
-        (languageCode != 'zh' ? 'Other' : '其他');
+        (languageCode != 'zh' ? 'Other' : 'Other');
     final labelStyle = TextStyle(
       color: palette.textTertiary,
       fontSize: 11,
@@ -1250,9 +1243,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     );
   }
 
-  Widget _buildMultiGroupCard(
-    MapEntry<String, List<ProviderModelItem>> group,
-  ) {
+  Widget _buildMultiGroupCard(MapEntry<String, List<ProviderModelItem>> group) {
     final palette = context.omniPalette;
     final expanded = _isGroupExpanded(group.key);
     final itemsColumn = Column(
@@ -1352,7 +1343,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   )
                 : null,
             icon: const Icon(LucideIcons.circleCheck, size: 15),
-            label: Text(_text('启用', 'Enable')),
+            label: Text(_text('Enabled', 'Enable')),
           ),
           TextButton.icon(
             key: const Key('provider-batch-hide-chat-button'),
@@ -1362,16 +1353,14 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   )
                 : null,
             icon: const Icon(LucideIcons.ban, size: 15),
-            label: Text(_text('关闭', 'Disable')),
+            label: Text(_text('Off', 'Disable')),
           ),
           if (selectedManualIds.isNotEmpty)
             TextButton.icon(
               key: const Key('provider-batch-delete-manual-button'),
               onPressed: () =>
                   unawaited(_confirmAndDeleteManualModels(selectedManualIds)),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.alertRed,
-              ),
+              style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
               icon: const Icon(LucideIcons.trash2, size: 15),
               label: Text(
                 _text(
@@ -1577,10 +1566,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             width: 96,
             child: Text(
               label,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: palette.textSecondary,
-              ),
+              style: TextStyle(fontSize: 12.5, color: palette.textSecondary),
             ),
           ),
           Expanded(
@@ -1633,9 +1619,8 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
               : _text('支持', 'Supported'))
         : _text('未声明 / 默认关闭', 'Not declared');
     final capabilitiesList = <String>[
-      if (model.toolCall == true) _text('工具调用', 'Tool Call'),
-      if (model.structuredOutput == true)
-        _text('结构化输出', 'Structured Output'),
+      if (model.toolCall == true) _text('Tool call', 'Tool Call'),
+      if (model.structuredOutput == true) _text('结构化输出', 'Structured Output'),
       if (model.attachment == true) _text('文件附件', 'Attachments'),
     ];
 
@@ -1771,7 +1756,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             ),
             _buildDetailRow(
               context,
-              _text('深度思考', 'Reasoning'),
+              _text('Thinking', 'Reasoning'),
               reasoningText,
             ),
             if (capabilitiesList.isNotEmpty)
@@ -1857,7 +1842,8 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                     Text(
                       _testState.diagnosis != null
                           ? '${_testState.diagnosis!.categoryLabel}：${_testState.message ?? _testState.diagnosis!.summary}'
-                          : (_testState.message ?? _text('测试失败', 'Test failed')),
+                          : (_testState.message ??
+                                _text('测试失败', 'Test failed')),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -1934,7 +1920,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
           ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(_text('关闭', 'Close')),
+          child: Text(_text('Off', 'Close')),
         ),
       ],
     );

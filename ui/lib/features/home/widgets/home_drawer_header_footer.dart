@@ -208,9 +208,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  status.active
-                      ? '$fullLabel · ${english ? 'Running' : '运行中'}'
-                      : fullLabel,
+                  status.active ? '$fullLabel · ${'Running'}' : fullLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -231,8 +229,9 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
                 key: ValueKey('home-drawer-web-stop-$agentId'),
                 style: TextButton.styleFrom(
                   foregroundColor: const Color(0xFFE05252),
-                  backgroundColor: const Color(0xFFE05252)
-                      .withValues(alpha: 0.08),
+                  backgroundColor: const Color(
+                    0xFFE05252,
+                  ).withValues(alpha: 0.08),
                   minimumSize: const Size(0, 30),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -251,7 +250,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
                       },
                 icon: const Icon(LucideIcons.circleStop, size: 13),
                 label: Text(
-                  english ? 'Stop' : '停止',
+                  'Stop',
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -296,7 +295,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
     ),
     if (!widget.homePage)
       _DrawerShortcutAction(
-        label: context.trLegacy('轨迹'),
+        label: context.trLegacy('Activity'),
         svgString: _kDrawerUsageStatisticsIconSvg,
         onTap: () => _navigateTo('/task/execution_history'),
       ),

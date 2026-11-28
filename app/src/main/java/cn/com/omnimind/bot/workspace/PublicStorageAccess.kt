@@ -7,7 +7,7 @@ import android.os.Environment
 import android.provider.Settings
 
 object PublicStorageAccess {
-    const val REQUIRED_PERMISSION_NAME = "公共文件访问"
+    const val REQUIRED_PERMISSION_NAME = "Public Storage Access"
     const val PUBLIC_STORAGE_ROOT_PATH = "/storage"
     private const val SDCARD_ROOT_PATH = "/sdcard"
     private const val PUBLIC_URI_PREFIX = "omnibot://public"

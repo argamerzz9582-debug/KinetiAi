@@ -242,7 +242,7 @@ class _AuthorizePageState extends State<AuthorizePage>
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.localize('设置权限'),
+        title: LegacyTextLocalizer.localize('Set Permissions'),
         primary: true,
         onBackPressed: () => _finish(false),
       ),
@@ -263,7 +263,9 @@ class _AuthorizePageState extends State<AuthorizePage>
                       children: [
                         const SizedBox(height: 12),
                         Text(
-                          LegacyTextLocalizer.localize('请放心，这些权限你随时可以收回'),
+                          LegacyTextLocalizer.localize(
+                            'Don\'t worry, you can revoke these permissions anytime',
+                          ),
                           style: TextStyle(
                             color: palette.textSecondary,
                             fontSize: 15,
@@ -329,19 +331,21 @@ class _AuthorizePageState extends State<AuthorizePage>
                                     width: 16,
                                     height: 16,
                                     child: CircularProgressIndicator(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
                                       strokeWidth: 2,
                                     ),
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    LegacyTextLocalizer.localize('权限检查中...'),
+                                    LegacyTextLocalizer.localize(
+                                      'Checking permissions...',
+                                    ),
                                     style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                       height: 1.29,
@@ -349,11 +353,13 @@ class _AuthorizePageState extends State<AuthorizePage>
                                   ),
                                 ] else
                                   Text(
-                                    LegacyTextLocalizer.localize('继续任务'),
+                                    LegacyTextLocalizer.localize(
+                                      'Continue Task',
+                                    ),
                                     style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                       height: 1.29,

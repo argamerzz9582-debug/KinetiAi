@@ -45,7 +45,7 @@ class AiGeneratedBadge extends StatelessWidget {
             text ??
                 (LegacyTextLocalizer.isEnglish
                     ? 'AI generated content'
-                    : '内容由Ai生成'),
+                    : 'AI generated content'),
             style: TextStyle(
               color: effectiveColor,
               fontSize: fontSize,

@@ -176,7 +176,7 @@ object EmbeddedTerminalInitCoordinator {
             val current = activeRun?.takeIf { !it.isCompleted }
             if (current != null) {
                 if (embeddedTerminalInitState.request != request) {
-                    return failure("另一个终端环境准备任务正在运行，请稍后再试。")
+                    return failure("Another terminal environment setup task is already running. Please try again later.")
                 }
                 current
             } else {
@@ -215,10 +215,10 @@ object EmbeddedTerminalInitCoordinator {
                 }
                 completeRun(deferred, result)
             } catch (error: CancellationException) {
-                completeRun(deferred, failure("终端环境准备已取消，已保留下载进度。"), cancelled = true)
+                completeRun(deferred, failure("Terminal environment setup was canceled. Download progress has been kept."), cancelled = true)
             } catch (error: Exception) {
                 OmniLog.e(TAG, "Failed to prepare embedded terminal runtime", error)
-                completeRun(deferred, failure(error.message ?: "检查内嵌终端环境失败"))
+                completeRun(deferred, failure(error.message ?: "Failed to check the embedded terminal environment."))
             }
         }
         activeJob = job
@@ -226,7 +226,7 @@ object EmbeddedTerminalInitCoordinator {
         // The same completion boundary also releases that reservation.
         job.invokeOnCompletion { error ->
             if (error is CancellationException) {
-                completeRun(deferred, failure("终端环境准备已取消，已保留下载进度。"), cancelled = true)
+                completeRun(deferred, failure("Terminal environment setup was canceled. Download progress has been kept."), cancelled = true)
             }
         }
         return deferred to job
@@ -264,7 +264,7 @@ object EmbeddedTerminalInitCoordinator {
         context: Context,
         selectedPackageIds: List<String>?
     ): TermuxLiveEnvironmentResult {
-        emitEmbeddedTerminalInitProgress(kind = "status", message = "开始准备内嵌终端环境")
+        emitEmbeddedTerminalInitProgress(kind = "status", message = "Preparing embedded terminal environment")
         val runtimeStatus = TermuxCommandRunner.prepareLiveEnvironment(
             context = context,
             installBasePackages = selectedPackageIds == null
@@ -417,7 +417,7 @@ object EmbeddedTerminalInitCoordinator {
             completed = false,
             success = null,
             progress = 0.02,
-            stage = "准备开始",
+            stage = "Starting setup",
             logLines = listOf("[系统] 正在启动内嵌终端环境初始化..."),
             startedAt = now,
             updatedAt = now
@@ -501,9 +501,9 @@ object EmbeddedTerminalInitCoordinator {
     ) {
         val normalizedMessage = finalMessage.trim().ifBlank {
             if (success) {
-                "内嵌终端环境和基础 Agent CLI 包均已就绪。"
+                "Embedded terminal environment and base Agent CLI packages are ready."
             } else {
-                "检查内嵌终端环境失败"
+                "Failed to check the embedded terminal environment."
             }
         }
         synchronized(stateLock) {

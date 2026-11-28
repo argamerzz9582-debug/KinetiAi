@@ -231,23 +231,23 @@ class AgentMusicToolService(
         val snapshot = AgentMusicPlaybackStateStore.snapshot()
         val summary = when (snapshot.state) {
             AgentMusicPlaybackStateStore.STATE_PREPARING -> {
-                "正在准备播放 ${snapshot.title ?: "音频"}。"
+                "正在准备播放 ${snapshot.title ?: "Photos"}。"
             }
 
             AgentMusicPlaybackStateStore.STATE_PLAYING -> {
-                "正在播放 ${snapshot.title ?: "音频"}。"
+                "正在播放 ${snapshot.title ?: "Photos"}。"
             }
 
             AgentMusicPlaybackStateStore.STATE_PAUSED -> {
-                "${snapshot.title ?: "音频"} 已暂停。"
+                "${snapshot.title ?: "Photos"} 已暂停。"
             }
 
             AgentMusicPlaybackStateStore.STATE_COMPLETED -> {
-                "${snapshot.title ?: "音频"} 已播放完成。"
+                "${snapshot.title ?: "Photos"} 已播放完成。"
             }
 
             AgentMusicPlaybackStateStore.STATE_STOPPED -> {
-                "${snapshot.title ?: "音频"} 已停止。"
+                "${snapshot.title ?: "Photos"} 已停止。"
             }
 
             AgentMusicPlaybackStateStore.STATE_ERROR -> {
@@ -370,12 +370,12 @@ class AgentMusicToolService(
 
     private fun deriveTitleFromSource(source: String): String {
         if (PublicStorageAccess.isPublicStoragePath(source)) {
-            return File(source).name.ifBlank { "音频" }
+            return File(source).name.ifBlank { "Photos" }
         }
         return runCatching {
             val uri = Uri.parse(source)
             uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
-        }.getOrNull()?.let { Uri.decode(it) } ?: source.substringAfterLast('/').ifBlank { "音频" }
+        }.getOrNull()?.let { Uri.decode(it) } ?: source.substringAfterLast('/').ifBlank { "Photos" }
     }
 
     private fun dispatchMediaKey(keyCode: Int) {

@@ -1277,7 +1277,7 @@ internal object AgentConversationHistorySupport {
                 MAX_DISPLAY_INLINE_CHARS
             ),
             "displayName" to trimText(
-                payload["displayName"]?.toString().orEmpty().ifBlank { "工具调用" },
+                payload["displayName"]?.toString().orEmpty().ifBlank { "Tool call" },
                 MAX_DISPLAY_INLINE_CHARS
             ),
             "toolTitle" to trimText(

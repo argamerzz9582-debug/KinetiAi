@@ -12,7 +12,11 @@ class OpenClawConnectionChecker {
   static Future<void> checkAndToast(String baseUrl) async {
     final normalizedBaseUrl = baseUrl.trim();
     if (normalizedBaseUrl.isEmpty) {
-      AppToast.warning(LegacyTextLocalizer.localize('OpenClaw Base URL 为空，请先配置'));
+      AppToast.warning(
+        LegacyTextLocalizer.localize(
+          'OpenClaw Base URL is empty, please configure first',
+        ),
+      );
       return;
     }
 
@@ -24,13 +28,23 @@ class OpenClawConnectionChecker {
       final challengeReceived = await _waitForConnectChallenge(ws);
       await ws.close(io.WebSocketStatus.normalClosure, 'config check');
       if (challengeReceived) {
-        AppToast.success(LegacyTextLocalizer.localize('OpenClaw 连接成功，Gateway 协议正常'));
+        AppToast.success(
+          LegacyTextLocalizer.localize(
+            'OpenClaw connected successfully, Gateway protocol OK',
+          ),
+        );
       } else {
-        AppToast.warning(LegacyTextLocalizer.localize('OpenClaw 已连接但未收到 challenge，请检查 Gateway 版本'));
+        AppToast.warning(
+          LegacyTextLocalizer.localize(
+            'OpenClaw connected but no challenge received, check Gateway version',
+          ),
+        );
       }
     } on TimeoutException {
       AppToast.error(
-        LegacyTextLocalizer.localize('OpenClaw 连接超时，请检查服务地址和网络'),
+        LegacyTextLocalizer.localize(
+          'OpenClaw connection timeout, check service address and network',
+        ),
         duration: const Duration(seconds: 3),
       );
     } catch (e) {

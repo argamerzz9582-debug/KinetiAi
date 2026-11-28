@@ -436,7 +436,7 @@ object EnvironmentSetupLogic {
         }
 
         val checks = linkedMapOf(
-            "基础目录操作" to "cd /root >/dev/null 2>&1 && /bin/pwd >/dev/null 2>&1"
+            "cd /root >/dev/null 2>&1 && /bin/pwd >/dev/null 2>&1" to "cd /root >/dev/null 2>&1 && /bin/pwd >/dev/null 2>&1"
         )
         fun add(label: String, command: String) {
             checks.putIfAbsent(label, command)

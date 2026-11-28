@@ -51,7 +51,7 @@ class SubagentToolHandler(
             val specs = rawTasks.mapNotNull { element ->
                 parseTaskSpec(element, defaultProfileId)
             }
-            require(specs.isNotEmpty()) { "tasks 不能为空" }
+            require(specs.isNotEmpty()) { "`tasks` cannot be empty" }
             val concurrency = resolveSubagentConcurrency(
                 requested = args["concurrency"]?.jsonPrimitive?.intOrNull,
                 taskCount = specs.size,
@@ -159,7 +159,7 @@ class SubagentToolHandler(
 }
 
 internal fun resolveSubagentConcurrency(requested: Int?, taskCount: Int): Int {
-    require(taskCount > 0) { "tasks 不能为空" }
+    require(taskCount > 0) { "`tasks` cannot be empty" }
     if (requested != null) {
         require(requested > 0) { "concurrency 必须大于 0" }
         return requested

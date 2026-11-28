@@ -87,7 +87,7 @@ class _AcpAudioCardState extends State<AcpAudioCard> {
   @override
   Widget build(BuildContext context) {
     final palette = context.omniPalette;
-    final title = (widget.cardData['title'] ?? '音频').toString();
+    final title = (widget.cardData['title'] ?? 'Photos').toString();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(

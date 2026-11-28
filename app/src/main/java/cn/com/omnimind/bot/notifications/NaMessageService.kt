@@ -125,8 +125,8 @@ class NaMessageService : Service() {
     override fun onCreate() {
         super.onCreate()
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, "Na 后台连接", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "保持与 Na 的消息连接，接收主动提醒"
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, "Background cloud connection", NotificationManager.IMPORTANCE_LOW).apply {
+            description = "Keep the personal-assistant connection active for reminders"
             setShowBadge(false)
         })
         val open = Intent(this, MainActivity::class.java).apply {
@@ -135,7 +135,7 @@ class NaMessageService : Service() {
             putExtra("needClear", false)
         }
         val notification = NotificationCompat.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Na 主动消息已开启").setContentText("正在接收你的个人助理提醒")
+            .setContentTitle("Assistant notifications enabled").setContentText("Receiving personal-assistant notifications")
             .setOngoing(true).setOnlyAlertOnce(true).setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setContentIntent(PendingIntent.getActivity(this, ID, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)).build()

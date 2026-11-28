@@ -6,7 +6,7 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
       padding: EdgeInsets.zero,
       tooltip: Localizations.localeOf(context).languageCode == 'en'
           ? 'Open terminal'
-          : '打开终端',
+          : 'Open terminal',
       iconSize: iconSize,
       icon: SizedBox(
         width: 24,
@@ -112,10 +112,10 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
             hintText: widget.isProcessing && widget.onQueueMessage != null
                 ? (Localizations.localeOf(context).languageCode == 'en'
                       ? 'Add a follow-up…'
-                      : '继续输入任务或补充要求…')
+                      : 'Add a follow-up…')
                 : (Localizations.localeOf(context).languageCode == 'en'
                       ? 'Describe your task…'
-                      : '描述你的任务…'),
+                      : 'Describe your task…'),
             hintStyle: TextStyle(
               fontSize: multiline ? 15.0 : 14.0,
               color: hintColor,

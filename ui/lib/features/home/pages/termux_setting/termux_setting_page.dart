@@ -212,16 +212,22 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
   Color get _tertiaryTextColor => context.omniPalette.textTertiary;
   Color get _mutedSurfaceColor => context.omniPalette.surfaceSecondary;
 
-  String get _workspaceMountSectionTitle => context.trLegacy('Workspace 挂载');
-  String get _workspaceMountSectionDesc =>
-      context.trLegacy('把设备目录连接到工作区，终端和聊天可直接访问。移除挂载不会删除原文件。');
-  String get _workspaceMountAddLabel => context.trLegacy('新增挂载');
-  String get _workspaceMountEmptyDesc => context.trLegacy('还没有挂载任何宿主目录。');
-  String get _workspaceMountPickTitle => context.trLegacy('选择宿主目录');
-  String get _workspaceMountAliasTitle => context.trLegacy('挂载名称');
-  String get _workspaceMountAliasHint => context.trLegacy('会显示为 `/workspace/<名称>`');
-  String get _workspaceMountAliasSave => context.trLegacy('挂载');
-  String get _workspaceMountUnmountTitle => context.trLegacy('卸载挂载');
+  String get _workspaceMountSectionTitle =>
+      context.trLegacy('Workspace mounts');
+  String get _workspaceMountSectionDesc => context.trLegacy(
+    'Link device directories to the workspace for direct access in terminal and chat. Unmounting does not delete files.',
+  );
+  String get _workspaceMountAddLabel => context.trLegacy('Add mount');
+  String get _workspaceMountEmptyDesc =>
+      context.trLegacy('No mounted directories yet.');
+  String get _workspaceMountPickTitle =>
+      context.trLegacy('Select a host directory');
+  String get _workspaceMountAliasTitle => context.trLegacy('Mount name');
+  String get _workspaceMountAliasHint =>
+      context.trLegacy('Will appear as `/workspace/<name>`');
+  String get _workspaceMountAliasSave => context.trLegacy('Mount');
+  String get _workspaceMountUnmountTitle =>
+      context.trLegacy('Unmount directory');
   String _workspaceMountUnmountMessage(String alias) =>
       context.trLegacy('确认卸载 `/workspace/$alias` 吗？原始宿主目录和里面的文件都不会被删除。');
   String _workspaceMountBrokenMessage(String sourcePath) =>
@@ -350,7 +356,9 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
         setState(() {
           _startupInitError = rawError != null && rawError.isNotEmpty
               ? context.trLegacy(rawError)
-              : context.trLegacy('内嵌终端环境初始化失败。');
+              : context.trLegacy(
+                  'Failed to initialize embedded terminal environment.',
+                );
         });
       }
     } catch (_) {
@@ -362,7 +370,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
     if (!_isDistributionSwitching || _isDistributionCancelling) return;
     setState(() {
       _isDistributionCancelling = true;
-      _distributionSwitchStage = context.trLegacy('正在取消下载…');
+      _distributionSwitchStage = context.trLegacy('Canceling download…');
     });
     try {
       await cancelEmbeddedTerminalInit();
@@ -392,7 +400,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
         final rawMsg = (result['message'] as String?)?.trim();
         final localizedMsg = rawMsg != null && rawMsg.isNotEmpty
             ? context.trLegacy(rawMsg)
-            : context.trLegacy('修复终端环境失败');
+            : context.trLegacy('Failed to repair terminal environment');
         setState(() {
           _startupInitError = localizedMsg;
         });
@@ -401,7 +409,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
         setState(() {
           _startupInitError = null;
         });
-        showToast(context.trLegacy('终端环境已修复'));
+        showToast(context.trLegacy('Terminal environment repaired'));
       }
       await _loadDistributionAndInventory(selectMissingByDefault: true);
     } on PlatformException catch (error) {
@@ -410,12 +418,15 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
       showToast(
         rawMsg != null && rawMsg.isNotEmpty
             ? context.trLegacy(rawMsg)
-            : context.trLegacy('修复终端环境失败'),
+            : context.trLegacy('Failed to repair terminal environment'),
         type: ToastType.error,
       );
     } catch (_) {
       if (!mounted) return;
-      showToast(context.trLegacy('修复终端环境失败'), type: ToastType.error);
+      showToast(
+        context.trLegacy('Failed to repair terminal environment'),
+        type: ToastType.error,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -450,7 +461,9 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                   initSnapshot.distribution == distribution)
           ? (initSnapshot.error?.trim().isNotEmpty == true
                 ? context.trLegacy(initSnapshot.error!.trim())
-                : context.trLegacy('内嵌终端环境初始化失败。'))
+                : context.trLegacy(
+                    'Failed to initialize embedded terminal environment.',
+                  ))
           : null;
       setState(() {
         _selectedDistribution = distribution;
@@ -489,7 +502,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
       _switchingDistribution = distribution;
       _distributionSwitchProgress = null;
       _distributionSwitchStage = context.trLegacy(
-          '正在准备 ${distribution == EmbeddedTerminalDistribution.ubuntu ? 'Ubuntu' : 'Alpine'}…');
+        '正在准备 ${distribution == EmbeddedTerminalDistribution.ubuntu ? 'Ubuntu' : 'Alpine'}…',
+      );
       _hasInitializedSelection = false;
       _inventory = const <String, EmbeddedTerminalSetupInventoryItem>{};
       _selectedPackageIds = <String>{};
@@ -504,7 +518,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
       switched = true;
       showToast(
         context.trLegacy(
-            '终端系统已切换为 ${saved == EmbeddedTerminalDistribution.ubuntu ? 'Ubuntu' : 'Alpine'}'),
+          '终端系统已切换为 ${saved == EmbeddedTerminalDistribution.ubuntu ? 'Ubuntu' : 'Alpine'}',
+        ),
       );
     } on PlatformException catch (error) {
       if (!mounted) return;
@@ -515,7 +530,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
       showToast(
         rawMessage != null && rawMessage.isNotEmpty
             ? context.trLegacy(rawMessage)
-            : context.trLegacy('切换终端系统失败'),
+            : context.trLegacy('Failed to switch terminal system'),
         type: ToastType.error,
       );
     } catch (_) {
@@ -524,7 +539,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
         _selectedDistribution = previous;
       });
       showToast(
-        context.trLegacy('切换终端系统失败'),
+        context.trLegacy('Failed to switch terminal system'),
         type: ToastType.error,
       );
     } finally {
@@ -707,7 +722,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
         hintText: _workspaceMountAliasHint,
         initialValue: suggestedAlias,
         confirmText: _workspaceMountAliasSave,
-        cancelText: context.trLegacy('取消'),
+        cancelText: context.trLegacy('Cancel'),
       ))?.trim();
       if (!mounted || alias == null) {
         return;
@@ -749,8 +764,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
       context,
       title: _workspaceMountUnmountTitle,
       content: _workspaceMountUnmountMessage(entry.alias),
-      cancelText: context.trLegacy('取消'),
-      confirmText: context.trLegacy('卸载'),
+      cancelText: context.trLegacy('Cancel'),
+      confirmText: context.trLegacy('Uninstall'),
     );
     if (confirmed != true || _isMountsBusy) {
       return;
@@ -890,8 +905,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
       context,
       title: context.l10n.alpineDeleteBootTask,
       content: context.l10n.alpineDeleteBootTaskMsg(task.name),
-      cancelText: context.trLegacy('取消'),
-      confirmText: context.trLegacy('删除'),
+      cancelText: context.trLegacy('Cancel'),
+      confirmText: context.trLegacy('Delete'),
     );
     if (confirmed != true || _isAutoStartBusy) {
       return;
@@ -1051,12 +1066,14 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
   Widget _buildDistributionCard() {
     final busy = _isDistributionLoading || _isDistributionSwitching;
     return _buildSectionCard(
-      title: context.trLegacy('终端系统'),
+      title: context.trLegacy('Terminal system'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.trLegacy('选择终端与 Agent 共用的 Linux 系统。'),
+            context.trLegacy(
+              'Choose the Linux system shared by terminal and Agent.',
+            ),
             style: TextStyle(
               color: _secondaryTextColor,
               fontSize: 13,
@@ -1102,7 +1119,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                   Expanded(
                     child: Text(
                       _distributionSwitchStage ??
-                          context.trLegacy('正在准备终端系统…'),
+                          context.trLegacy('Preparing terminal system…'),
                       style: TextStyle(
                         color: _secondaryTextColor,
                         fontSize: 12,
@@ -1115,7 +1132,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                     onPressed: _isDistributionCancelling
                         ? null
                         : () => unawaited(_cancelDistributionSwitch()),
-                    child: Text(context.trLegacy('取消下载')),
+                    child: Text(context.trLegacy('Cancel')),
                   ),
                 ],
               ),
@@ -1150,7 +1167,9 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                       ? context.l10n.alpineDetectingDesc
                       : _detectError != null ||
                             _items.any((item) => item.ready == null)
-                      ? context.trLegacy('检测未完成，请重新检测以确认组件状态。')
+                      ? context.trLegacy(
+                          'Detection incomplete, please retest to confirm component status.',
+                        )
                       : context.l10n.alpineReadyCount(
                           readyCount,
                           _items.length,
@@ -1165,8 +1184,9 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
             ),
           ),
           OmniCircleButton(
-            tooltip: context.trLegacy('刷新'),
-            onPressed: _isDetecting ||
+            tooltip: context.trLegacy('Reload'),
+            onPressed:
+                _isDetecting ||
                     _isDistributionSwitching ||
                     _isRepairingEnvironment
                 ? null
@@ -1291,8 +1311,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                       ),
                 label: Text(
                   repairBusy
-                      ? context.trLegacy('正在修复终端环境…')
-                      : context.trLegacy('修复环境'),
+                      ? context.trLegacy('Repairing terminal environment…')
+                      : context.trLegacy('Repair environment'),
                   style: TextStyle(
                     color: colors.onErrorContainer,
                     fontWeight: FontWeight.w700,
@@ -1308,8 +1328,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
 
   Widget _buildWorkspaceMountTile(WorkspaceMountEntry entry) {
     final stateLabel = entry.isBroken
-        ? context.trLegacy('异常')
-        : context.trLegacy('已挂载');
+        ? context.trLegacy('broken')
+        : context.trLegacy('mounted');
     final stateBackground = entry.isBroken
         ? const Color(0xFFFFF7ED)
         : context.omniPalette.surfaceSecondary;
@@ -1378,7 +1398,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                       ? null
                       : () => _unmountWorkspaceDirectory(entry),
                   icon: const Icon(LucideIcons.unlink, size: 18),
-                  label: Text(context.trLegacy('卸载')),
+                  label: Text(context.trLegacy('Uninstall')),
                 ),
               ],
             ),
@@ -1502,8 +1522,8 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                       ),
                       _buildLegendTag(
                         label: task.running
-                            ? context.trLegacy('运行中')
-                            : context.trLegacy('空闲'),
+                            ? context.trLegacy('Running')
+                            : context.trLegacy('Idle'),
                         backgroundColor: task.running
                             ? const Color(0xFFE8F7EE)
                             : context.omniPalette.surfaceSecondary,
@@ -1595,7 +1615,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
                   ? null
                   : () => _deleteAutoStartTask(task),
               icon: const Icon(LucideIcons.trash2, size: 18),
-              label: Text(context.trLegacy('删除')),
+              label: Text(context.trLegacy('Delete')),
             ),
           ],
         ),
@@ -1611,7 +1631,7 @@ class _TermuxSettingPageState extends State<TermuxSettingPage>
     final versionText = item.version?.trim().isNotEmpty == true
         ? item.version!.trim()
         : (unknown
-              ? context.trLegacy('未确认')
+              ? context.trLegacy('Not confirmed')
               : ready
               ? context.l10n.alpineVersionDetected
               : context.l10n.alpineVersionNotFound);
@@ -1872,12 +1892,12 @@ class _AutoStartTaskDialogState extends State<_AutoStartTaskDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(context.trLegacy('取消')),
+          child: Text(context.trLegacy('Cancel')),
         ),
         FilledButton(
           onPressed: _submit,
           child: Text(
-            editing ? context.trLegacy('保存') : context.trLegacy('创建'),
+            editing ? context.trLegacy('Save') : context.trLegacy('Create'),
           ),
         ),
       ],

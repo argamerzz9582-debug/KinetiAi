@@ -72,10 +72,10 @@ class ContextToolHandler(
         val toolName = "context_apps_query"
         return try {
             if (!AssistsUtil.Setting.isInstalledAppsPermissionGranted(helper.context)) {
-                val missing = listOf("应用列表读取权限")
+                val missing = listOf("Installed Apps Access")
                 return helper.permissionRequiredResult(callback, missing)
             }
-            helper.reportToolProgress(callback, toolName, "正在查询已安装应用")
+            helper.reportToolProgress(callback, toolName, "Querying installed apps")
             helper.ensureRunActive()
             val query = args["query"]?.jsonPrimitive?.contentOrNull?.trim()
             val limit = args["limit"]?.jsonPrimitive?.intOrNull
@@ -97,7 +97,7 @@ class ContextToolHandler(
             ToolExecutionResult.ContextResult(
                 toolName = toolName,
                 summaryText = helper.localized(if (items.isEmpty()) {
-                    "未找到匹配的已安装应用。"
+                    "No matching installed apps found."
                 } else {
                     "找到 ${items.size} 个已安装应用。"
                 }),
@@ -108,7 +108,7 @@ class ContextToolHandler(
         } catch (e: CancellationException) {
             throw e
         } catch (error: Exception) {
-            helper.errorResult(toolName, error.message, "查询已安装应用失败")
+            helper.errorResult(toolName, error.message, "Failed to query installed apps")
         }
     }
 }

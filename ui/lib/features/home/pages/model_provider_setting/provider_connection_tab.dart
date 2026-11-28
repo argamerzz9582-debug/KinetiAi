@@ -135,11 +135,7 @@ class ProviderConnectionTab extends StatelessWidget {
     } else if (saveState == ProviderSaveState.saved || !isNew) {
       icon = LucideIcons.circleCheck;
       accent = const Color(0xFF2EAF67);
-      title = _text(
-        context,
-        '连接配置已保存',
-        'Connection settings saved',
-      );
+      title = _text(context, '连接配置已保存', 'Connection settings saved');
     } else {
       icon = LucideIcons.sparkles;
       accent = palette.accentPrimary;
@@ -207,10 +203,7 @@ class ProviderConnectionTab extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     saveErrorDiagnosis!.technicalDetail!,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: palette.textTertiary,
-                    ),
+                    style: TextStyle(fontSize: 11, color: palette.textTertiary),
                   ),
                 ],
               ],
@@ -454,7 +447,11 @@ class ProviderConnectionTab extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _text(context, '高级设置', 'Advanced Settings'),
+                            _text(
+                              context,
+                              'Advanced Settings',
+                              'Advanced Settings',
+                            ),
                             key: const Key('provider-custom-headers-toggle'),
                             style: TextStyle(
                               color: palette.textPrimary,
@@ -612,17 +609,11 @@ class ProviderConnectionTab extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: palette.surfaceSecondary,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: palette.borderSubtle,
-                    width: 0.75,
-                  ),
+                  border: Border.all(color: palette.borderSubtle, width: 0.75),
                 ),
                 child: Text(
                   _text(context, '未设置自定义请求头', 'No custom headers configured'),
-                  style: TextStyle(
-                    color: palette.textTertiary,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: palette.textTertiary, fontSize: 12),
                 ),
               )
             else
@@ -644,10 +635,7 @@ class ProviderConnectionTab extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 customHeadersErrorText!,
-                style: const TextStyle(
-                  color: AppColors.alertRed,
-                  fontSize: 12,
-                ),
+                style: const TextStyle(color: AppColors.alertRed, fontSize: 12),
               ),
             ],
           ],
@@ -690,7 +678,7 @@ class ProviderConnectionTab extends StatelessWidget {
                 style: context.omniInputTextStyle,
                 decoration: omniSettingsInputDecoration(
                   context,
-                  labelText: _text(context, '名称', 'Name'),
+                  labelText: _text(context, 'Name', 'Name'),
                   hintText: _text(
                     context,
                     '默认使用服务商名称，可自定义区分',
@@ -837,11 +825,7 @@ class ProviderConnectionTab extends StatelessWidget {
                           Flexible(
                             child: Text(
                               isNew
-                                  ? _text(
-                                      context,
-                                      '保存并获取模型',
-                                      'Save & Models',
-                                    )
+                                  ? _text(context, '保存并获取模型', 'Save & Models')
                                   : _text(context, '去管理模型', 'Models'),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -968,7 +952,7 @@ class _CustomHeaderEntryRow extends StatelessWidget {
                   style: context.omniInputTextStyle,
                   decoration: omniSettingsInputDecoration(
                     context,
-                    labelText: english ? 'Header Name' : '请求头名称',
+                    labelText: 'Header Name',
                     hintText: 'HTTP-Referer',
                   ),
                 ),
@@ -980,7 +964,7 @@ class _CustomHeaderEntryRow extends StatelessWidget {
                   style: context.omniInputTextStyle,
                   decoration: omniSettingsInputDecoration(
                     context,
-                    labelText: english ? 'Header Value' : '请求头值',
+                    labelText: 'Header Value',
                     hintText: 'https://example.com',
                   ),
                 ),
@@ -989,7 +973,7 @@ class _CustomHeaderEntryRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           OmniCircleButton(
-            tooltip: english ? 'Remove Header' : '移除请求头',
+            tooltip: 'Remove Header',
             onPressed: readOnly ? null : onRemove,
             icon: LucideIcons.trash2,
             size: 34,

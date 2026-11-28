@@ -92,8 +92,7 @@ class MemoryCardList extends StatelessWidget {
                                     onLongPress: () {
                                       onLongPress(card);
                                     },
-                                    onTap:
-                                        isSelectionMode || onCardTap != null
+                                    onTap: isSelectionMode || onCardTap != null
                                         ? () {
                                             if (isSelectionMode) {
                                               onToggleSelection?.call(card.id);
@@ -150,13 +149,13 @@ class MemoryCardList extends StatelessWidget {
       if (cardDate.year == today.year &&
           cardDate.month == today.month &&
           cardDate.day == today.day) {
-        section = '今天';
+        section = 'Today';
       }
       // 如果时间是昨天，分为一组
       else if (cardDate.year == today.year &&
           cardDate.month == today.month &&
           cardDate.day == today.day - 1) {
-        section = '昨天';
+        section = 'Yesterday';
       } else {
         section = '三天前';
       }

@@ -257,7 +257,7 @@ internal class XiaowanAcpConnection(
                         ),
                         mapOf(
                             "optionId" to "reject_once",
-                            "name" to "拒绝",
+                            "name" to "Decline",
                             "kind" to "reject_once",
                         ),
                     ),
@@ -336,7 +336,7 @@ private class XiaowanAgentSupport(
             implementation = Implementation(
                 name = "xiaowan",
                 version = BuildConfig.VERSION_NAME,
-                title = "小万",
+                title = "Kinetix AI",
             ),
             _meta = buildJsonObject {
                 put("steering", buildJsonObject { put("supported", true) })
@@ -1901,7 +1901,7 @@ internal class XiaowanAcpEventBridge(
                 responseText.isEmpty() &&
                 assistantSnapshot.isEmpty()
             ) {
-                "暂时无法生成回复，请重试。"
+                "I can't generate a reply right now. Please try again."
             } else {
                 responseText
             }

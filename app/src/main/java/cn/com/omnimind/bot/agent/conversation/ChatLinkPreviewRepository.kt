@@ -166,7 +166,10 @@ internal class ChatLinkPreviewRepository(
     }
 }
 
-private val previewHttpClient by lazy { OkHttpClient.Builder().callTimeout(8, TimeUnit.SECONDS).build() }
+private val previewHttpClient by lazy { OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard).callTimeout(8, TimeUnit.SECONDS).build() }
 
 private fun fetchPreviewHtml(url: String): String? {
     val request = Request.Builder().url(url).header("accept", "text/html,application/xhtml+xml").build()

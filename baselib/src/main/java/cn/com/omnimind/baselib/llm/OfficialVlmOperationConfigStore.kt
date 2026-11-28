@@ -46,7 +46,7 @@ object OfficialVlmOperationConfigStore {
 
     fun normalize(config: OfficialVlmOperationConfig): OfficialVlmOperationConfig {
         return OfficialVlmOperationConfig(
-            enabled = config.enabled,
+            enabled = config.enabled && !cn.com.omnimind.baselib.privacy.PersonalAppPolicy.isUpstreamUrl(config.apiBase),
             apiBase = migrateFirstPartyServiceUrl(config.apiBase.trim().trimEnd('/')),
             model = config.model.trim(),
             wireApi = OpenAiWireApi.normalize(config.wireApi)
@@ -56,13 +56,7 @@ object OfficialVlmOperationConfigStore {
     // Only the official operation cache is migrated. User Provider profiles
     // are stored separately and keep their chosen endpoints.
     internal fun migrateFirstPartyServiceUrl(value: String): String {
-        val uri = runCatching { URI(value) }.getOrNull() ?: return value
-        if (uri.scheme != "https" || uri.host != "omni.1775885.xyz" ||
-            uri.port != -1 || uri.userInfo != null) return value
-        return "https://omnibot.omnimind.com.cn" +
-            uri.rawPath.orEmpty() +
-            (uri.rawQuery?.let { "?$it" } ?: "") +
-            (uri.rawFragment?.let { "#$it" } ?: "")
+        return if (cn.com.omnimind.baselib.privacy.PersonalAppPolicy.isUpstreamUrl(value)) "" else value
     }
 
     internal fun parse(raw: String): OfficialVlmOperationConfig? {

@@ -126,6 +126,9 @@ internal class StickerSearchClient(
         }
 
         private fun publicClient() = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             .connectTimeout(5, TimeUnit.SECONDS).readTimeout(6, TimeUnit.SECONDS)
             .callTimeout(8, TimeUnit.SECONDS).retryOnConnectionFailure(false)
             .followRedirects(false).followSslRedirects(false)

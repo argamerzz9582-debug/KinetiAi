@@ -460,17 +460,17 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     final weekStart = DateTime(now.year, now.month, now.day - now.weekday + 1);
     final monthStart = DateTime(now.year, now.month);
     final english = Localizations.localeOf(context).languageCode != 'zh';
-    if (!date.isBefore(today)) return ('today', english ? 'Today' : '今天');
+    if (!date.isBefore(today)) return ('today', 'Today');
     if (!date.isBefore(yesterday)) {
-      return ('yesterday', english ? 'Yesterday' : '昨天');
+      return ('yesterday', 'Yesterday');
     }
     if (!date.isBefore(weekStart)) {
-      return ('week', english ? 'This week' : '这周');
+      return ('week', 'This week');
     }
     if (!date.isBefore(monthStart)) {
-      return ('month', english ? 'This month' : '这个月');
+      return ('month', 'This month');
     }
-    return ('earlier', english ? 'Earlier' : '更久以前');
+    return ('earlier', 'Earlier');
   }
 
   String _scheduledParentConversationSectionKey(ConversationModel parent) =>
@@ -1323,8 +1323,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
           ),
           child: Tooltip(
             message: conversation.isArchived
-                ? (LegacyTextLocalizer.isEnglish ? 'Unarchive' : '取消归档')
-                : (LegacyTextLocalizer.isEnglish ? 'Archive' : '归档'),
+                ? (LegacyTextLocalizer.isEnglish ? 'Unarchive' : 'Unarchive')
+                : (LegacyTextLocalizer.isEnglish ? 'Archive' : 'Archive'),
             child: Center(
               child: conversation.isArchived
                   ? const Icon(
@@ -1357,7 +1357,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
       conversation.agentId ?? 'xiaowan-acp',
     );
     if (agentId == 'xiaowan-acp') {
-      return LegacyTextLocalizer.localize('小万');
+      return LegacyTextLocalizer.localize('Kinetix AI');
     }
     return switch (agentId) {
       'kimi-code-acp' => 'Kimi Code',
@@ -1518,7 +1518,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
           Icon(Icons.archive_outlined, size: 11, color: palette.textSecondary),
           const SizedBox(width: 4),
           Text(
-            context.trLegacy('已归档'),
+            context.trLegacy('Archived'),
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w600,

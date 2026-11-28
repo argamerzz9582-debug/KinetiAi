@@ -153,7 +153,9 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                 : BorderSide.none,
           ),
           title: Text(
-            LegacyTextLocalizer.isEnglish ? 'Delete scheduled task' : '删除定时任务',
+            LegacyTextLocalizer.isEnglish
+                ? 'Delete scheduled task'
+                : 'Delete scheduled task',
             style: TextStyle(color: palette.textPrimary),
           ),
           content: Text(
@@ -166,14 +168,14 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(
-                LegacyTextLocalizer.localize('取消'),
+                LegacyTextLocalizer.localize('Cancel'),
                 style: TextStyle(color: palette.textSecondary),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
               style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
-              child: Text(LegacyTextLocalizer.isEnglish ? 'Delete' : '删除'),
+              child: Text(LegacyTextLocalizer.isEnglish ? 'Delete' : 'Delete'),
             ),
           ],
         );
@@ -191,7 +193,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
             content: Text(
               LegacyTextLocalizer.isEnglish
                   ? 'Scheduled task deleted'
-                  : '定时任务已删除',
+                  : 'Scheduled task deleted',
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: context.isDarkTheme
@@ -225,7 +227,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                 : BorderSide.none,
           ),
           title: Text(
-            LegacyTextLocalizer.isEnglish ? 'Delete alarm' : '删除闹钟',
+            LegacyTextLocalizer.isEnglish ? 'Delete alarm' : 'Delete alarm',
             style: TextStyle(color: palette.textPrimary),
           ),
           content: Text(
@@ -238,14 +240,14 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(
-                LegacyTextLocalizer.localize('取消'),
+                LegacyTextLocalizer.localize('Cancel'),
                 style: TextStyle(color: palette.textSecondary),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
               style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
-              child: Text(LegacyTextLocalizer.isEnglish ? 'Delete' : '删除'),
+              child: Text(LegacyTextLocalizer.isEnglish ? 'Delete' : 'Delete'),
             ),
           ],
         );
@@ -262,7 +264,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
     if (deleted) {
       await _reloadExactAlarmsOnly();
       showToast(
-        LegacyTextLocalizer.isEnglish ? 'Alarm deleted' : '闹钟已删除',
+        LegacyTextLocalizer.isEnglish ? 'Alarm deleted' : 'Alarm deleted',
         type: ToastType.success,
       );
       return;
@@ -271,7 +273,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
     showToast(
       LegacyTextLocalizer.isEnglish
           ? 'Failed to delete alarm, please try again later'
-          : '删除闹钟失败，请稍后重试',
+          : 'Failed to delete alarm, please try again later',
       type: ToastType.error,
     );
   }
@@ -331,7 +333,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                         Text(
                           LegacyTextLocalizer.isEnglish
                               ? 'Scheduled task updated'
-                              : '定时任务已更新',
+                              : 'Scheduled task updated',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -391,7 +393,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.isEnglish ? 'Scheduled' : '定时',
+        title: LegacyTextLocalizer.isEnglish ? 'Scheduled' : 'Scheduled',
         primary: true,
       ),
       body: OmniContentWidth(
@@ -428,11 +430,13 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
       options: [
         OmniSegmentedOption(
           value: _scheduleTab,
-          label: LegacyTextLocalizer.isEnglish ? 'Scheduled Tasks' : '定时任务',
+          label: LegacyTextLocalizer.isEnglish
+              ? 'Scheduled Tasks'
+              : 'Scheduled Tasks',
         ),
         OmniSegmentedOption(
           value: _alarmTab,
-          label: LegacyTextLocalizer.isEnglish ? 'Alarms' : '闹钟列表',
+          label: LegacyTextLocalizer.isEnglish ? 'Alarms' : 'Alarms',
         ),
       ],
       onChanged: _switchTab,
@@ -481,7 +485,9 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            LegacyTextLocalizer.isEnglish ? 'No scheduled tasks' : '暂无定时任务',
+            LegacyTextLocalizer.isEnglish
+                ? 'No scheduled tasks'
+                : 'No scheduled tasks',
             style: TextStyle(
               fontSize: 16,
               color: context.isDarkTheme
@@ -493,7 +499,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           Text(
             LegacyTextLocalizer.isEnglish
                 ? 'Tap the alarm icon in task records to add'
-                : '在任务记录中点击闹钟图标添加',
+                : 'Tap the alarm icon in task records to add',
             style: TextStyle(
               fontSize: 14,
               color: context.isDarkTheme
@@ -521,7 +527,9 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            LegacyTextLocalizer.isEnglish ? 'No in-app alarms' : '暂无应用内闹钟',
+            LegacyTextLocalizer.isEnglish
+                ? 'No in-app alarms'
+                : 'No in-app alarms',
             style: TextStyle(
               fontSize: 16,
               color: context.isDarkTheme
@@ -533,7 +541,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           Text(
             LegacyTextLocalizer.isEnglish
                 ? 'Alarms created via Agent will appear here'
-                : '通过统一 Agent 创建 exact_alarm 后会显示在这里',
+                : 'Alarms created via Agent will appear here',
             style: TextStyle(
               fontSize: 14,
               color: context.isDarkTheme
@@ -695,7 +703,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                           Text(
                             Localizations.localeOf(context).languageCode == 'en'
                                 ? 'Notifications off'
-                                : '通知关闭',
+                                : 'Notifications off',
                             style: TextStyle(
                               fontSize: 10.5,
                               color: secondaryTextColor,
@@ -749,7 +757,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              LegacyTextLocalizer.localize('每日'),
+                              LegacyTextLocalizer.localize('Daily'),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: accentColor,
@@ -814,8 +822,9 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
     if (nextExecutionTime == null) {
       return false;
     }
-    return DateTime.fromMillisecondsSinceEpoch(nextExecutionTime)
-        .isBefore(DateTime.now());
+    return DateTime.fromMillisecondsSinceEpoch(
+      nextExecutionTime,
+    ).isBefore(DateTime.now());
   }
 
   String _formatDateTime(DateTime dateTime) {

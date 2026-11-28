@@ -47,6 +47,9 @@ object RemoteMcpClient {
     private val modernHeaderBindings =
         ConcurrentHashMap<String, List<ModernHeaderBinding>>()
     private val client = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(40, TimeUnit.SECONDS)
         .writeTimeout(40, TimeUnit.SECONDS)

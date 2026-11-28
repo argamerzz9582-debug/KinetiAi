@@ -100,7 +100,7 @@ internal class WebToolHandler(
     ): ToolExecutionResult {
         val query = (args["query"] as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
         if (query.isBlank()) {
-            throw WebSearchException("INVALID_ARGUMENT", "query 不能为空")
+            throw WebSearchException("INVALID_ARGUMENT", "`query` cannot be empty")
         }
         val maxResults = parseOptionalInt(args, "max_results") ?: PublicWebSearchClient.DEFAULT_MAX_RESULTS
         val progressText = if (helper.isEnglishLocale) {

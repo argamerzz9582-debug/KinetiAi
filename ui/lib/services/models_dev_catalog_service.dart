@@ -1,3 +1,4 @@
+import 'package:ui/services/personal_app_policy.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -110,8 +111,8 @@ class _ModelsDevCatalogCache {
 
 class ModelsDevCatalogService {
   static const String catalogUrl = String.fromEnvironment(
-    'OMNIBOT_MODELS_CATALOG_URL',
-    defaultValue: 'https://omnibot.omnimind.com.cn/catalog/models-dev/api.json',
+    'KINETIX_MODELS_CATALOG_URL',
+    defaultValue: '',
   );
   static const String _kCacheKey = 'models_dev_catalog_cache_v1';
   static const Duration _kCacheTtl = Duration(hours: 24);
@@ -290,6 +291,9 @@ class ModelsDevCatalogService {
       }
     }
 
+    if (catalogUrl.isEmpty)
+      return cached?.catalog ?? const ModelsDevCatalog(providers: {});
+    PersonalAppPolicy.requirePersonalEndpoint(catalogUrl);
     final ownsClient = client == null;
     final httpClient = client ?? http.Client();
     try {

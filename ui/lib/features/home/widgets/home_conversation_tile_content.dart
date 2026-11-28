@@ -40,9 +40,9 @@ class HomeConversationTileContent extends StatelessWidget {
     // summary is a short conversation title; contextSummary is internal model
     // context. Neither represents the latest message shown in this row.
     if (conversation.messageCount > 0) {
-      return english ? 'No preview available' : '暂无预览';
+      return 'No preview available';
     }
-    return english ? 'No messages yet' : '暂无消息';
+    return 'No messages yet';
   }
 
   String _date(Locale locale) {
@@ -139,7 +139,7 @@ class HomeConversationTileContent extends StatelessWidget {
                           end: 1,
                           bottom: 1,
                           child: Semantics(
-                            label: english ? 'Running' : '进行中',
+                            label: 'Running',
                             child: Container(
                               key: const ValueKey(
                                 'home-conversation-executing-dot',

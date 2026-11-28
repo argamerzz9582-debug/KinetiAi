@@ -18,6 +18,9 @@ internal class OpenCodeWebEndpoint(val url: String, val password: String) {
 /** Official server.pair only; conversation/session requests remain owned by ACP/the vendor UI. */
 internal class OpenCodeWebPairingClient {
     private val client = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
         .proxy(Proxy.NO_PROXY)
         .followRedirects(false)
         .followSslRedirects(false)

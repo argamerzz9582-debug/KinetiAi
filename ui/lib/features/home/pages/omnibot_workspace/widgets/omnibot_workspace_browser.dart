@@ -613,7 +613,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
             Text(
               Localizations.localeOf(context).languageCode == 'en'
                   ? 'Workspace'
-                  : '工作区',
+                  : 'Workspace',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -631,7 +631,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
               Expanded(
                 child: breadcrumbs.isEmpty
                     ? Text(
-                        _isEnglish ? 'Loading workspace...' : '加载工作区中...',
+                        'Loading workspace...',
                         style: TextStyle(
                           fontSize: 12,
                           color: palette.textSecondary,
@@ -879,28 +879,24 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
         : RefreshIndicator(
             onRefresh: _refresh,
             child: _isLoadingDirectory && _entries.isEmpty
-                ? _buildStatusList(
-                    message: _isEnglish ? 'Loading workspace…' : '正在加载工作区…',
-                  )
+                ? _buildStatusList(message: 'Loading workspace…')
                 : _directoryLoadError != null
                 ? _buildStatusList(
-                    message: _isEnglish
-                        ? 'Unable to read directory. Pull to retry.'
-                        : '无法读取目录，请下拉重试。',
+                    message: 'Unable to read directory. Pull to retry.',
                   )
                 : !exists
                 ? _buildStatusList(
                     message:
                         Localizations.localeOf(context).languageCode == 'en'
                         ? 'Workspace not found'
-                        : '工作区不存在',
+                        : 'Workspace not found',
                   )
                 : itemCount == 0
                 ? _buildStatusList(
                     message:
                         Localizations.localeOf(context).languageCode == 'en'
                         ? 'Current directory is empty'
-                        : '当前目录为空',
+                        : 'Current directory is empty',
                   )
                 : ListView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -1341,7 +1337,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
                       ? '长按左侧图标并拖动到目标文件夹可移动位置'
                       : (Localizations.localeOf(context).languageCode == 'en'
                             ? 'This entry is a mounted host directory'
-                            : '这是一个挂载进 /workspace 的宿主目录'),
+                            : 'This entry is a mounted host directory'),
                   style: TextStyle(
                     fontSize: 12,
                     color: palette.textSecondary,
@@ -1351,18 +1347,18 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
                 const SizedBox(height: 12),
                 if (mountEntry == null && editable)
                   OmniMenuItem(
-                    onTap: () =>
-                        Navigator.of(sheetContext)
-                            .pop(_WorkspaceEntryAction.edit),
-                    label: '编辑',
+                    onTap: () => Navigator.of(
+                      sheetContext,
+                    ).pop(_WorkspaceEntryAction.edit),
+                    label: 'Edit',
                     leading: const Icon(Icons.edit_outlined),
                   ),
                 if (mountEntry == null)
                   OmniMenuItem(
-                    onTap: () =>
-                        Navigator.of(sheetContext)
-                            .pop(_WorkspaceEntryAction.rename),
-                    label: '重命名',
+                    onTap: () => Navigator.of(
+                      sheetContext,
+                    ).pop(_WorkspaceEntryAction.rename),
+                    label: 'Rename',
                     leading: const Icon(
                       Icons.drive_file_rename_outline_rounded,
                     ),
@@ -1373,7 +1369,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
                         ? _WorkspaceEntryAction.delete
                         : _WorkspaceEntryAction.unmount,
                   ),
-                  label: mountEntry == null ? '删除' : '卸载挂载',
+                  label: mountEntry == null ? 'Delete' : 'Unmount directory',
                   leading: Icon(
                     mountEntry == null
                         ? Icons.delete_outline_rounded
@@ -1383,7 +1379,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
                 ),
                 OmniMenuItem(
                   onTap: () => Navigator.of(sheetContext).pop(),
-                  label: '取消',
+                  label: 'Cancel',
                   leading: const Icon(Icons.close_rounded),
                 ),
               ],
@@ -1449,11 +1445,11 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
     final isDirectory = sourceType == FileSystemEntityType.directory;
     final nextName = (await AppDialog.input(
       context,
-      title: isDirectory ? '重命名文件夹' : '重命名文件',
-      hintText: '请输入新名称',
+      title: isDirectory ? 'Rename folder' : 'Rename file',
+      hintText: 'New name',
       initialValue: oldName,
-      confirmText: '保存',
-      cancelText: '取消',
+      confirmText: 'Save',
+      cancelText: 'Cancel',
     ))?.trim();
 
     if (nextName == null) return;
@@ -1464,7 +1460,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
       return;
     }
     if (nextName == oldName) {
-      showToast('名称未发生变化', type: ToastType.info);
+      showToast('Name unchanged', type: ToastType.info);
       return;
     }
 
@@ -1486,7 +1482,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
           ? Directory(sourcePath)
           : File(sourcePath);
       await sourceEntity.rename(destinationPath);
-      showToast('重命名成功', type: ToastType.success);
+      showToast('Renamed', type: ToastType.success);
       _refresh();
     } catch (error) {
       showToast('重命名失败：$error', type: ToastType.error);
@@ -1494,11 +1490,11 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
   }
 
   String? _validateEntryName(String name) {
-    if (name.trim().isEmpty) return '名称不能为空';
-    if (name == '.' || name == '..') return '名称不能为 . 或 ..';
-    if (name.contains('/')) return '名称不能包含 /';
-    if (name.contains('\\')) return '名称不能包含 "\\"';
-    if (name.contains('\u0000')) return '名称包含非法字符';
+    if (name.trim().isEmpty) return 'Name is required';
+    if (name == '.' || name == '..') return 'Name cannot be . or ..';
+    if (name.contains('/')) return 'Name cannot contain /';
+    if (name.contains('\\')) return 'Name cannot contain \\';
+    if (name.contains('\u0000')) return 'Name contains invalid characters';
     return null;
   }
 
@@ -1520,10 +1516,10 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
     final isDirectory = sourceType == FileSystemEntityType.directory;
     final confirmed = await AppDialog.confirm(
       context,
-      title: isDirectory ? '删除文件夹' : '删除文件',
+      title: isDirectory ? 'Delete folder' : 'Delete file',
       content: '确认删除“$name”？删除后不可恢复。',
-      cancelText: '取消',
-      confirmText: '删除',
+      cancelText: 'Cancel',
+      confirmText: 'Delete',
       confirmButtonColor: const Color(0xFFE53935),
     );
     if (confirmed != true) return;
@@ -1534,7 +1530,10 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
       } else {
         await File(path).delete();
       }
-      showToast(isDirectory ? '文件夹已删除' : '文件已删除', type: ToastType.success);
+      showToast(
+        isDirectory ? 'Folder deleted' : 'File deleted',
+        type: ToastType.success,
+      );
       _refresh();
     } catch (error) {
       showToast('删除失败：$error', type: ToastType.error);
@@ -1544,7 +1543,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
   Future<void> _confirmAndDeleteSelectedEntries() async {
     final selectedPaths = _topLevelSelectedPathsForDelete();
     if (selectedPaths.isEmpty) {
-      showToast(_isEnglish ? 'No items selected' : '还没有选中文件或文件夹');
+      showToast('No items selected');
       return;
     }
 
@@ -1563,10 +1562,10 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
 
     final confirmed = await AppDialog.confirm(
       context,
-      title: _isEnglish ? 'Delete selected items' : '删除所选项',
+      title: 'Delete selected items',
       content: content,
-      cancelText: _isEnglish ? 'Cancel' : '取消',
-      confirmText: _isEnglish ? 'Delete' : '删除',
+      cancelText: 'Cancel',
+      confirmText: 'Delete',
       confirmButtonColor: const Color(0xFFE53935),
     );
     if (confirmed != true) return;
@@ -1615,10 +1614,7 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
       return;
     }
 
-    showToast(
-      _isEnglish ? 'Failed to delete selected items' : '删除所选项失败',
-      type: ToastType.error,
-    );
+    showToast('Failed to delete selected items', type: ToastType.error);
   }
 
   Future<void> _confirmAndUnmountWorkspaceMount(
@@ -1626,10 +1622,10 @@ class OmnibotWorkspaceBrowserState extends State<OmnibotWorkspaceBrowser> {
   ) async {
     final confirmed = await AppDialog.confirm(
       context,
-      title: '卸载挂载',
+      title: 'Unmount directory',
       content: '确认卸载 “${mountEntry.shellPath}” 吗？不会删除原始目录和其中的文件。',
-      cancelText: '取消',
-      confirmText: '卸载',
+      cancelText: 'Cancel',
+      confirmText: 'Uninstall',
       confirmButtonColor: const Color(0xFFE53935),
     );
     if (confirmed != true) return;
@@ -2009,10 +2005,10 @@ class _WorkspaceInlineFilePreviewState
     }
     final confirmed = await AppDialog.confirm(
       context,
-      title: '放弃修改',
+      title: 'Discard changes',
       content: '当前有未保存修改，确认离开吗？',
-      cancelText: '继续编辑',
-      confirmText: '放弃',
+      cancelText: 'Keep editing',
+      confirmText: 'Discard',
     );
     return confirmed == true;
   }
@@ -2060,7 +2056,7 @@ class _WorkspaceInlineFilePreviewState
         _error = null;
         _isEditing = false;
       });
-      showToast('文件已保存', type: ToastType.success);
+      showToast('File saved', type: ToastType.success);
     } catch (error) {
       if (!mounted) return;
       showToast('保存失败：$error', type: ToastType.error);
@@ -2107,14 +2103,14 @@ class _WorkspaceInlineFilePreviewState
     final statusText = _loadingText && _textContent == null
         ? (Localizations.localeOf(context).languageCode == 'en'
               ? 'Loading original content, you can start editing first'
-              : '正在加载原始内容，可先开始编辑')
+              : 'Loading original content, you can start editing first')
         : (_isDirty
               ? (Localizations.localeOf(context).languageCode == 'en'
                     ? 'Editing with unsaved changes'
-                    : '编辑中，存在未保存修改')
+                    : 'Editing with unsaved changes')
               : (Localizations.localeOf(context).languageCode == 'en'
                     ? 'Editing. Save will write back to workspace immediately'
-                    : '编辑中，保存后会立即写回 workspace'));
+                    : 'Editing. Save will write back to workspace immediately'));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2152,7 +2148,7 @@ class _WorkspaceInlineFilePreviewState
                 fillColor: context.omniPalette.surfacePrimary,
                 hintText: Localizations.localeOf(context).languageCode == 'en'
                     ? 'Enter file content'
-                    : '输入文件内容',
+                    : 'Enter file content',
                 alignLabelWithHint: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -2190,7 +2186,7 @@ class _WorkspaceInlineFilePreviewState
                 label: Text(
                   Localizations.localeOf(context).languageCode == 'en'
                       ? 'Cancel'
-                      : '取消',
+                      : 'Cancel',
                 ),
               ),
             if (_isEditing) const SizedBox(width: 10),
@@ -2216,10 +2212,10 @@ class _WorkspaceInlineFilePreviewState
                 _isEditing
                     ? (Localizations.localeOf(context).languageCode == 'en'
                           ? 'Save'
-                          : '保存')
+                          : 'Save')
                     : (Localizations.localeOf(context).languageCode == 'en'
                           ? 'Edit'
-                          : '编辑'),
+                          : 'Edit'),
               ),
             ),
           ],
@@ -2234,7 +2230,7 @@ class _WorkspaceInlineFilePreviewState
         child: Text(
           Localizations.localeOf(context).languageCode == 'en'
               ? 'File does not exist'
-              : '文件不存在',
+              : 'File does not exist',
         ),
       );
     }
@@ -2270,7 +2266,7 @@ class _WorkspaceInlineFilePreviewState
             child: Text(
               Localizations.localeOf(context).languageCode == 'en'
                   ? 'No content'
-                  : '暂无内容',
+                  : 'No content',
             ),
           );
         }

@@ -21,7 +21,7 @@ object AgentTerminalDistributionText {
         val name = distribution.displayName
         val explicitChinese = resolve(text, distribution)
             .replace("内嵌终端环境", "内嵌 $name 环境")
-            .replace("终端环境", "$name 环境")
+            .replace("Terminal Environment", "$name 环境")
             .replace("终端会话", "$name 会话")
             .replace("终端命令", "$name 命令")
             .replace("终端输出", "$name 输出")

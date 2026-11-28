@@ -89,7 +89,11 @@ class ManualRecordingFlowController {
         messageIds = addUserMessage(normalizedUserMessage);
         await afterUserMessageAdded?.call(messageIds);
       }
-      final recordingName = _text(locale, '手动录制', 'Manual recording');
+      final recordingName = _text(
+        locale,
+        'Manual recording',
+        'Manual recording',
+      );
       showToast(
         _text(
           locale,

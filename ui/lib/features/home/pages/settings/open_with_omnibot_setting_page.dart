@@ -95,17 +95,23 @@ class _OpenWithOmnibotSettingPageState
 
   String _defaultModeLabel(String target) {
     return target == _targetImage
-        ? context.trLegacy('附加到对话输入框')
-        : context.trLegacy('生成局域网文件链接');
+        ? context.trLegacy('Attach to chat input')
+        : context.trLegacy('Create a LAN file link');
   }
 
   String _modeSubtitle({required String target, required String mode}) {
     if (mode == _sharedOpenModeWorkspace) {
-      return context.trLegacy('添加到 workspace，附加到对话，并在提示词中发送文件路径');
+      return context.trLegacy(
+        'Add to workspace, attach to chat, and send the file path in the prompt',
+      );
     }
     return target == _targetImage
-        ? context.trLegacy('照片等文件会直接附加到对话输入框')
-        : context.trLegacy('非照片文件会启动文件服务器并生成局域网链接');
+        ? context.trLegacy(
+            'Photos and similar files are attached directly to the chat input',
+          )
+        : context.trLegacy(
+            'Non-photo files start the file server and create a LAN link',
+          );
   }
 
   @override
@@ -113,11 +119,11 @@ class _OpenWithOmnibotSettingPageState
     final palette = context.omniPalette;
     final sections = [
       _SettingSection(
-        label: context.trLegacy('使用小万打开'),
+        label: context.trLegacy('Open with Kinetix AI'),
         items: [
           _SettingItem(
             icon: LucideIcons.image,
-            title: context.trLegacy('图片'),
+            title: context.trLegacy('Photos'),
             subtitle: _modeSubtitle(
               target: _targetImage,
               mode: _sharedOpenImageMode,
@@ -131,7 +137,7 @@ class _OpenWithOmnibotSettingPageState
           ),
           _SettingItem(
             icon: LucideIcons.file,
-            title: context.trLegacy('文件'),
+            title: context.trLegacy('Files'),
             subtitle: _modeSubtitle(
               target: _targetFile,
               mode: _sharedOpenFileMode,
@@ -149,7 +155,10 @@ class _OpenWithOmnibotSettingPageState
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: CommonAppBar(title: context.trLegacy('使用小万打开'), primary: true),
+      appBar: CommonAppBar(
+        title: context.trLegacy('Open with Kinetix AI'),
+        primary: true,
+      ),
       body: OmniContentWidth(
         child: SafeArea(
           top: false,
@@ -197,7 +206,7 @@ class _OpenWithOmnibotSettingPageState
         ),
         OmniSettingsOption(
           value: _sharedOpenModeWorkspace,
-          label: context.trLegacy('存入 workspace 并发送路径'),
+          label: context.trLegacy('Save to workspace and send path'),
         ),
       ],
       onChanged: onChanged,

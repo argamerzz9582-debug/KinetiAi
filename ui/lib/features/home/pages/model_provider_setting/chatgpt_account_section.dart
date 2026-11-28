@@ -418,7 +418,7 @@ class _ChatGptAccountSectionState extends State<ChatGptAccountSection> {
                   _cancelAttempt();
                   setState(() {});
                 },
-                child: Text(_text('取消', 'Cancel')),
+                child: Text(_text('Cancel', 'Cancel')),
               )
             else if (connected)
               TextButton(

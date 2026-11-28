@@ -75,21 +75,18 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
     final media = MediaQuery.of(context);
     final keyboardVisible = media.viewInsets.bottom > 0;
     final destinations = [
-      FlClashNavigationDestination(
-        icon: LucideIcons.house,
-        label: english ? 'Home' : '首页',
-      ),
+      FlClashNavigationDestination(icon: LucideIcons.house, label: 'Home'),
       const FlClashNavigationDestination(
         icon: LucideIcons.bot,
         label: 'Agents',
       ),
       FlClashNavigationDestination(
         icon: LucideIcons.chartNoAxesColumnIncreasing,
-        label: english ? 'Activity' : '轨迹',
+        label: 'Activity',
       ),
       FlClashNavigationDestination(
         icon: LucideIcons.settings,
-        label: english ? 'Settings' : '设置',
+        label: 'Settings',
       ),
     ];
     const numberKeys = [

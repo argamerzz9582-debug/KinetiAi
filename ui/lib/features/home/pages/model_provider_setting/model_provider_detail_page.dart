@@ -134,10 +134,9 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
   String? _customHeadersErrorText;
 
   bool get _canUpdateUi => mounted && !_isDisposing;
-  bool get _isEnglish =>
-      _canUpdateUi
-          ? Localizations.localeOf(context).languageCode != 'zh'
-          : _cachedIsEnglish;
+  bool get _isEnglish => _canUpdateUi
+      ? Localizations.localeOf(context).languageCode != 'zh'
+      : _cachedIsEnglish;
   String _text(String zh, String en) => _isEnglish ? en : zh;
 
   bool get _isChatGptProvider =>
@@ -247,7 +246,9 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
   }
 
   String _deduplicateName(String baseName) {
-    final normalizedBase = baseName.trim().isEmpty ? 'Provider' : baseName.trim();
+    final normalizedBase = baseName.trim().isEmpty
+        ? 'Provider'
+        : baseName.trim();
     final existing = widget.existingProfileNames
         .map((n) => n.trim().toLowerCase())
         .toSet();
@@ -273,11 +274,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       final hiddenIds = results[1] as List<String>;
       final manualModels = manualIds
           .map(
-            (id) => ProviderModelOption(
-              id: id,
-              displayName: id,
-              ownedBy: 'manual',
-            ),
+            (id) =>
+                ProviderModelOption(id: id, displayName: id, ownedBy: 'manual'),
           )
           .toList();
       final cachedRemote = _remoteModels.isNotEmpty
@@ -598,12 +596,13 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       _saveQueued = true;
       return activeSave;
     }
-    final save = _writeProfileDraft(
-      silentToast: silentToast,
-      createIfNew: createIfNew,
-    ).whenComplete(() {
-      _profileSave = null;
-    });
+    final save =
+        _writeProfileDraft(
+          silentToast: silentToast,
+          createIfNew: createIfNew,
+        ).whenComplete(() {
+          _profileSave = null;
+        });
     _profileSave = save;
     return save;
   }
@@ -639,9 +638,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
           : _baseUrlController.text.trim();
       final nextBaseUrl =
           ModelProviderConfigService.normalizeApiBase(rawBaseUrl) ?? '';
-      if (!_isChatGptProvider &&
-          rawBaseUrl.isNotEmpty &&
-          nextBaseUrl.isEmpty) {
+      if (!_isChatGptProvider && rawBaseUrl.isNotEmpty && nextBaseUrl.isEmpty) {
         if (mounted && !_isDisposing) {
           final invalidBaseUrlMsg = context.l10n.modelProviderInvalidBaseUrl;
           setState(() {
@@ -688,7 +685,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       final nextApiKey = _apiKeyController.text.trim();
       final nextCustomHeaders =
           _validatedCustomHeadersDraft() ?? _savedCustomHeaders;
-      final replaceHeaders = !_isChatGptProvider &&
+      final replaceHeaders =
+          !_isChatGptProvider &&
           (_isNew ||
               (_customHeadersDirty &&
                   !_stringMapsEqual(nextCustomHeaders, _savedCustomHeaders)));
@@ -751,7 +749,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
           final headers = _validatedCustomHeadersDraft();
           _customHeadersDirty =
               _customHeadersDirty &&
-              (headers == null || !_stringMapsEqual(headers, _savedCustomHeaders));
+              (headers == null ||
+                  !_stringMapsEqual(headers, _savedCustomHeaders));
         }
         onProfileChanged?.call(saved);
         if (!_canUpdateUi) return true;
@@ -1202,8 +1201,9 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     }
     final entries = groups.entries.toList()
       ..sort((a, b) {
-        final orderCompare = ModelVendorCatalog.orderOf(a.key)
-            .compareTo(ModelVendorCatalog.orderOf(b.key));
+        final orderCompare = ModelVendorCatalog.orderOf(
+          a.key,
+        ).compareTo(ModelVendorCatalog.orderOf(b.key));
         if (orderCompare != 0) return orderCompare;
         return a.key.compareTo(b.key);
       });
@@ -1343,8 +1343,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     }
     if (!mounted) return;
     final savedProfile = _profile;
-    if (savedProfile == null ||
-        (_isChatGptProvider && !savedProfile.ready)) {
+    if (savedProfile == null || (_isChatGptProvider && !savedProfile.ready)) {
       return;
     }
 
@@ -1445,8 +1444,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     }
 
     final nextManual = [..._manualModelIds, normalized];
-    final nextManualModels = await ModelProviderConfigService
-        .enrichModelsForProfile(
+    final nextManualModels =
+        await ModelProviderConfigService.enrichModelsForProfile(
           profileId: current.id,
           providerName: current.name,
           apiBase: current.baseUrl,
@@ -1691,8 +1690,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       title: _text('重命名服务商', 'Rename Provider'),
       initialValue: _nameController.text.trim(),
       hintText: context.l10n.modelProviderNameHint,
-      confirmText: _text('保存', 'Save'),
-      cancelText: context.trLegacy('取消'),
+      confirmText: _text('Save', 'Save'),
+      cancelText: context.trLegacy('Cancel'),
     ))?.trim();
     if (nextName == null || nextName.isEmpty || !mounted) return;
     _syncController(_nameController, nextName);
@@ -1734,7 +1733,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         buildProviderActionMenuItem(
           value: 'rename',
           icon: LucideIcons.pencil,
-          label: _text('重命名', 'Rename'),
+          label: _text('Rename', 'Rename'),
         ),
         buildProviderActionMenuItem(
           value: 'delete',
@@ -1801,7 +1800,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     final modelCount = _allModelItems.length;
     final modelsTabLabel = modelCount > 0
         ? _text('模型 ($modelCount)', 'Models ($modelCount)')
-        : _text('模型', 'Models');
+        : _text('Model', 'Models');
 
     return PopScope<void>(
       canPop: !_hasNewerDraftDuringSave,
@@ -1852,7 +1851,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
                 child: OmniCircleButton.popup(
                   key: const Key('provider-detail-more-button'),
                   icon: LucideIcons.ellipsis,
-                  tooltip: _text('更多操作', 'More actions'),
+                  tooltip: _text('More actions', 'More actions'),
                   onOpen: (anchorContext) =>
                       unawaited(_openDetailHeaderMoreMenu(anchorContext)),
                 ),
@@ -1917,9 +1916,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
                       missingConfigItem: _missingConfigItem,
                       advancedExpanded: _advancedExpanded,
                       onToggleAdvancedExpanded: () {
-                        setState(
-                          () => _advancedExpanded = !_advancedExpanded,
-                        );
+                        setState(() => _advancedExpanded = !_advancedExpanded);
                       },
                       customHeaderEntries: _customHeaderEntries,
                       customHeadersErrorText: _customHeadersErrorText,
@@ -2077,7 +2074,7 @@ Future<bool> showDeleteProviderDialog({
         actions: [
           TextButton(
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(sheetContext.trLegacy('取消')),
+            child: Text(sheetContext.trLegacy('Cancel')),
           ),
           TextButton(
             key: const Key('provider-confirm-delete-button'),
@@ -2309,7 +2306,7 @@ class _AddModelIdDialogState extends State<_AddModelIdDialog> {
         actions: [
           TextButton(
             onPressed: () => _close(),
-            child: Text(context.trLegacy('取消')),
+            child: Text(context.trLegacy('Cancel')),
           ),
           TextButton(
             onPressed: () => _close(_controller.text.trim()),

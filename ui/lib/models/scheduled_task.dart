@@ -222,13 +222,13 @@ class ScheduledTask {
   /// 获取下次执行时间的显示文本
   String getNextExecutionTimeText() {
     final en = LegacyTextLocalizer.isEnglish;
-    if (nextExecutionTime == null) return en ? 'Not set' : '未设置';
+    if (nextExecutionTime == null) return en ? 'Not set' : 'Not set';
 
     final nextTime = DateTime.fromMillisecondsSinceEpoch(nextExecutionTime!);
     final now = DateTime.now();
     final diff = nextTime.difference(now);
 
-    if (diff.isNegative) return en ? 'Expired' : '已过期';
+    if (diff.isNegative) return en ? 'Expired' : 'Expired';
 
     if (diff.inDays > 0) {
       return en ? '${diff.inDays}d later' : '${diff.inDays}天后';
@@ -237,7 +237,7 @@ class ScheduledTask {
     } else if (diff.inMinutes > 0) {
       return en ? '${diff.inMinutes}m later' : '${diff.inMinutes}分钟后';
     } else {
-      return en ? 'Starting soon' : '即将执行';
+      return en ? 'Starting soon' : 'Starting soon';
     }
   }
 

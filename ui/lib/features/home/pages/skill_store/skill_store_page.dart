@@ -41,7 +41,6 @@ class _SkillStorePageState extends State<SkillStorePage>
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
   bool _loading = true;
-  bool _syncingOfficial = false;
   final Set<String> _busyIds = <String>{};
   List<AgentSkillItem> _skills = [];
 
@@ -184,33 +183,6 @@ class _SkillStorePageState extends State<SkillStorePage>
     }
   }
 
-  Future<void> _syncOfficialSkills() async {
-    if (_syncingOfficial) return;
-    setState(() => _syncingOfficial = true);
-    try {
-      final result = await AgentSkillStoreService.syncOfficialSkills();
-      if (!mounted) return;
-      if (result == null) {
-        showToast(context.l10n.skillSyncOfficialFailed, type: ToastType.error);
-        return;
-      }
-      setState(() {
-        _skills = result.skills;
-      });
-      showToast(
-        context.l10n.skillSyncOfficialSuccess(result.skillCount),
-        type: ToastType.success,
-      );
-    } catch (_) {
-      if (!mounted) return;
-      showToast(context.l10n.skillSyncOfficialFailed, type: ToastType.error);
-    } finally {
-      if (mounted) {
-        setState(() => _syncingOfficial = false);
-      }
-    }
-  }
-
   Future<void> _deleteSkill(AgentSkillItem item) async {
     final confirmed = await showSettingsDetailSheet<bool>(
       context: context,
@@ -221,7 +193,7 @@ class _SkillStorePageState extends State<SkillStorePage>
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(context.trLegacy('取消')),
+            child: Text(context.trLegacy('Cancel')),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -264,40 +236,7 @@ class _SkillStorePageState extends State<SkillStorePage>
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: CommonAppBar(
-        title: context.l10n.skillStoreTitle,
-        primary: true,
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 12),
-            child: OmniCircleButton(
-              tooltip: context.l10n.skillSyncOfficialTooltip,
-              icon: Icons.download_rounded,
-              size: 40,
-              tapTargetSize: MaterialTapTargetSize.padded,
-              onPressed: _syncingOfficial ? null : _syncOfficialSkills,
-              iconWidget: _syncingOfficial
-                  ? SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: palette.accentPrimary,
-                      ),
-                    )
-                  : SvgPicture.asset(
-                      _kOfficialSkillsDownloadAsset,
-                      width: 20,
-                      height: 20,
-                      colorFilter: ColorFilter.mode(
-                        palette.textPrimary,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-            ),
-          ),
-        ],
-      ),
+      appBar: CommonAppBar(title: context.l10n.skillStoreTitle, primary: true),
       body: OmniContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
@@ -311,7 +250,9 @@ class _SkillStorePageState extends State<SkillStorePage>
                       child: OmniSettingsSearchField(
                         controller: _searchController,
                         focusNode: _searchFocusNode,
-                        hintText: context.trLegacy('搜索技能名称或描述'),
+                        hintText: context.trLegacy(
+                          'Search skill name or description',
+                        ),
                       ),
                     ),
                     Expanded(
@@ -637,7 +578,7 @@ class _SkillStorePageState extends State<SkillStorePage>
           ),
           const SizedBox(height: 12),
           Text(
-            context.trLegacy('未找到匹配的技能'),
+            context.trLegacy('No matching skills found'),
             style: TextStyle(
               fontSize: 16,
               color: context.isDarkTheme

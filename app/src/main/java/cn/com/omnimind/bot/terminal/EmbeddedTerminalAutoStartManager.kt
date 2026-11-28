@@ -88,7 +88,7 @@ class EmbeddedTerminalAutoStartManager(
         val normalizedName = name.trim()
         val normalizedCommand = command.trim()
         val normalizedWorkingDirectory = workingDirectory?.trim()?.takeIf { it.isNotEmpty() }
-        require(normalizedName.isNotEmpty()) { "名称不能为空" }
+        require(normalizedName.isNotEmpty()) { "Name is required" }
         require(normalizedCommand.isNotEmpty()) { "命令不能为空" }
 
         val tasks = loadTasks().toMutableList()

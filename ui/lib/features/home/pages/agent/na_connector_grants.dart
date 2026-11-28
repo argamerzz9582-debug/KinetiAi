@@ -3,11 +3,12 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-typedef NaGrantRequest = Future<Map<String, dynamic>> Function(
-  String operation, {
-  String? id,
-  Map<String, dynamic> payload,
-});
+typedef NaGrantRequest =
+    Future<Map<String, dynamic>> Function(
+      String operation, {
+      String? id,
+      Map<String, dynamic> payload,
+    });
 
 Map<String, dynamic> _map(dynamic value) => value is Map
     ? value.map((key, value) => MapEntry(key.toString(), value))
@@ -24,15 +25,18 @@ bool canSaveNaRepeatGrant(Map<String, dynamic> action) {
       action['args'] is! Map ||
       connector['provider'] != 'composio' ||
       connector['noAuth'] is! bool ||
-      !RegExp(r'^[A-Z0-9_][A-Z0-9_]{1,159}$')
-          .hasMatch(connector['tool']?.toString() ?? '') ||
+      !RegExp(
+        r'^[A-Z0-9_][A-Z0-9_]{1,159}$',
+      ).hasMatch(connector['tool']?.toString() ?? '') ||
       (connector['tool']?.toString() ?? '').startsWith('COMPOSIO_') ||
       action['operation'] != 'composio.${connector['tool']}' ||
       !connector.containsKey('authConfigId') ||
-      !RegExp(r'^[a-z0-9_][a-z0-9_-]{0,63}$')
-          .hasMatch(connector['toolkit']?.toString() ?? '') ||
-      !RegExp(r'^\d{8}_\d{2}$')
-          .hasMatch(connector['version']?.toString() ?? '') ||
+      !RegExp(
+        r'^[a-z0-9_][a-z0-9_-]{0,63}$',
+      ).hasMatch(connector['toolkit']?.toString() ?? '') ||
+      !RegExp(
+        r'^\d{8}_\d{2}$',
+      ).hasMatch(connector['version']?.toString() ?? '') ||
       connector['version'] == '00000000_00') {
     return false;
   }
@@ -72,7 +76,7 @@ Future<bool> _confirmGrant(
               onPressed: () {
                 if (!accepted) Navigator.of(dialog).pop(false);
               },
-              child: const Text('取消'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () {
@@ -176,9 +180,7 @@ class _NaRepeatGrantButtonState extends State<NaRepeatGrantButton> {
                   const JsonEncoder.withIndent('  ').convert(action['args']),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  '默认有效 30 天，仅限该职责以相同账号和参数重复执行；随时可撤销。',
-                ),
+                const Text('默认有效 30 天，仅限该职责以相同账号和参数重复执行；随时可撤销。'),
                 if (action['status'] == 'pending') ...[
                   const SizedBox(height: 8),
                   const Text('保存不会执行本次操作。'),

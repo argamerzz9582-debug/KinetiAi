@@ -122,8 +122,9 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
       );
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error.toString())));
       }
     }
   }
@@ -157,7 +158,7 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
         title: _text(context, '运行记录', 'Run Log'),
         actions: [
           IconButton(
-            tooltip: _text(context, '刷新', 'Refresh'),
+            tooltip: _text(context, 'Reload', 'Refresh'),
             onPressed: _loading ? null : _load,
             icon: const Icon(Icons.refresh_rounded),
           ),

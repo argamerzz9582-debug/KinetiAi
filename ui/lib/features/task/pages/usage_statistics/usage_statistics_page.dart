@@ -26,7 +26,7 @@ class UsageStatisticsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: OmniRootToolbar(
-        title: LegacyTextLocalizer.localize('轨迹'),
+        title: LegacyTextLocalizer.localize('Activity'),
         primary: true,
         showBackButton: !embedded,
       ),

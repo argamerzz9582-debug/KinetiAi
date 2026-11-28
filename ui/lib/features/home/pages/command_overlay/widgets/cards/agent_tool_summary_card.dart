@@ -1479,7 +1479,7 @@ String _resolveSubagentStatusText(
     (cardData['reasoning_content'] ?? '').toString(),
   );
   if (reasoning.isNotEmpty) {
-    return '${_isEnglish ? 'Thinking' : '思考'}：$reasoning';
+    return '${'Thinking'}：$reasoning';
   }
   final progress = _compactInline((cardData['progress'] ?? '').toString());
   if (progress.isNotEmpty) {
@@ -1519,10 +1519,10 @@ String _decodeSubagentResultStatusText(String rawJson) {
   final result = _compactInline((last['result'] ?? '').toString());
   final error = _compactInline((last['error'] ?? '').toString());
   if (status == 'completed' && result.isNotEmpty) {
-    return 'SubAgent$displayIndex ${_isEnglish ? 'result' : '得到结果'}：$result';
+    return 'SubAgent$displayIndex ${'result'}：$result';
   }
   if (error.isNotEmpty) {
-    return 'SubAgent$displayIndex ${_isEnglish ? 'failed' : '失败'}：$error';
+    return 'SubAgent$displayIndex ${'failed'}：$error';
   }
   return '';
 }
@@ -1551,7 +1551,7 @@ List<_SubagentTimelineEvent> _resolveSubagentTimelineEvents(
           sequence: 0,
           createdAt: 0,
           kind: 'thinking',
-          summary: '${_isEnglish ? 'Thinking' : '思考'}：$reasoning',
+          summary: '${'Thinking'}：$reasoning',
           status: 'running',
         ),
       );
@@ -1604,8 +1604,7 @@ List<_SubagentTimelineEvent> _synthesizeSubagentResultEvents(
           sequence: sequence++,
           createdAt: sequence,
           kind: 'tool_started',
-          summary:
-              '$label ${_isEnglish ? 'called tools' : '调用工具'}：${toolCalls.join(', ')}',
+          summary: '$label ${'called tools'}：${toolCalls.join(', ')}',
           status: 'completed',
           taskIndex: taskIndex,
         ),
@@ -1620,7 +1619,7 @@ List<_SubagentTimelineEvent> _synthesizeSubagentResultEvents(
           sequence: sequence++,
           createdAt: sequence,
           kind: 'subagent_completed',
-          summary: '$label ${_isEnglish ? 'result' : '得到结果'}：$output',
+          summary: '$label ${'result'}：$output',
           status: 'completed',
           taskIndex: taskIndex,
         ),
@@ -1631,7 +1630,7 @@ List<_SubagentTimelineEvent> _synthesizeSubagentResultEvents(
           sequence: sequence++,
           createdAt: sequence,
           kind: 'subagent_failed',
-          summary: '$label ${_isEnglish ? 'failed' : '失败'}：$error',
+          summary: '$label ${'failed'}：$error',
           status: 'failed',
           taskIndex: taskIndex,
         ),
@@ -1971,13 +1970,13 @@ class _SubagentTimelineRow extends StatelessWidget {
 
     switch (event.kind) {
       case 'subagent_started':
-        return stripLabel(const ['开始', 'started']);
+        return stripLabel(const ['Start', 'started']);
       case 'thinking':
-        return stripLabel(const ['思考', 'thinking', 'Thinking']);
+        return stripLabel(const ['Thinking', 'thinking', 'Thinking']);
       case 'tool_started':
         return stripLabel(const [
-          '调用工具',
-          '工具调用',
+          'called tools',
+          'Tool call',
           'called tool',
           'called tools',
         ]);
@@ -1986,11 +1985,11 @@ class _SubagentTimelineRow extends StatelessWidget {
       case 'tool_completed':
         return stripLabel(const ['工具完成', 'completed tool']);
       case 'message':
-        return stripLabel(const ['输出', 'output']);
+        return stripLabel(const ['Output', 'output']);
       case 'subagent_completed':
-        return stripLabel(const ['得到结果', 'result']);
+        return stripLabel(const ['result', 'result']);
       case 'subagent_failed':
-        return stripLabel(const ['失败', 'failed']);
+        return stripLabel(const ['failed', 'failed']);
       default:
         return text;
     }

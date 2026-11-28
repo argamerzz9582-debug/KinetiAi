@@ -46,7 +46,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
 
   static const Map<String, String> _sceneDisplayNameMap = {
     'scene.dispatch.model': 'Agent',
-    'scene.voice': '语音合成',
+    'scene.voice': 'Voice Synthesis',
     'scene.vlm.operation.primary': 'GUI',
     'scene.compactor.context.chat': 'Chat Compactor',
     'scene.memory.embedding': 'Memory Embed',
@@ -120,7 +120,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
     if (sceneId == 'scene.conversation.title') {
       return Localizations.localeOf(context).languageCode == 'en'
           ? 'Conversation title'
-          : '对话标题';
+          : 'Conversation title';
     }
     return _sceneDisplayNameMap[sceneId] ?? sceneId;
   }
@@ -129,7 +129,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
     if (item.sceneId == 'scene.conversation.title') {
       return Localizations.localeOf(context).languageCode == 'en'
           ? 'Generate a title after the first successful reply'
-          : '首次成功回答后自动生成标题';
+          : 'Generate a title after the first successful reply';
     }
     final mapped = _sceneTooltipMap[item.sceneId];
     if (mapped != null) {
@@ -572,7 +572,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
     final binding = _bindingMap[scene.sceneId];
     if (binding == null) {
       if (scene.defaultModel.trim().isEmpty) {
-        return context.trLegacy('未绑定');
+        return context.trLegacy('Unbound');
       }
       return context.trLegacy('默认：${scene.defaultModel}');
     }
@@ -634,7 +634,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
         maxWidth: 164,
         menuMinWidth: 188,
         menuMaxWidth: 360,
-        searchHint: context.trLegacy('搜索模型或服务商'),
+        searchHint: context.trLegacy('Search models or providers'),
         onBeforeOpen: () => _prepareSceneSelector(scene),
         options: [
           for (final profile in _profiles)
@@ -714,9 +714,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
             children: [
               Expanded(
                 child: Text(
-                  english
-                      ? 'Automatically name new conversations'
-                      : '自动为新对话生成标题',
+                  'Automatically name new conversations',
                   style: TextStyle(color: _secondaryTextColor, fontSize: 13),
                 ),
               ),
@@ -748,7 +746,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
             content: Text(
               Localizations.localeOf(context).languageCode == 'en'
                   ? 'Could not save setting'
-                  : '设置保存失败',
+                  : 'Could not save setting',
             ),
           ),
         );
@@ -776,8 +774,8 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
             .where((voice) => voice.id == _voiceConfig.speechSynthesisVoiceId)
             .firstOrNull ??
         voices.firstOrNull;
-    final builtinLabel = english ? 'Scene model' : '场景模型';
-    final customLabel = english ? 'Custom cURL' : '自定义 cURL';
+    final builtinLabel = 'Scene model';
+    final customLabel = 'Custom cURL';
     final synthesisChoice = (
       mode: _voiceConfig.ttsMode,
       id: synthesizer?.id ?? '',
@@ -790,9 +788,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
       animation: coordinator,
       builder: (context, _) {
         final bound = coordinator.isVoiceSceneBound;
-        final status = bound
-            ? (english ? 'Connected' : '已连接')
-            : (english ? 'Not connected' : '未连接');
+        final status = bound ? ('Connected') : ('Not connected');
         final synthesisNote =
             _voiceConfig.usesSpeechProvider && synthesizer != null
             ? (english
@@ -816,10 +812,8 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                 children: [
                   OmniSettingsTile(
                     icon: LucideIcons.mic,
-                    title: english ? 'Voice input' : '语音输入',
-                    subtitle: english
-                        ? 'Tap to dictate or hold to talk'
-                        : '点击听写或长按说话',
+                    title: 'Voice input',
+                    subtitle: 'Tap to dictate or hold to talk',
                     translateText: false,
                     trailing: OmniSettingsSwitch(
                       key: const Key('scene-voice-recognition-switch'),
@@ -841,7 +835,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                       _voiceConfig.recognitionProvider != null)
                     OmniSettingsTile(
                       icon: LucideIcons.audioLines,
-                      title: english ? 'Recognition provider' : '转写服务',
+                      title: 'Recognition provider',
                       translateText: false,
                       trailing: OmniSettingsDropdown<String>(
                         value: recognizer.id,
@@ -878,7 +872,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
               children: [
                 OmniSettingsTile(
                   icon: LucideIcons.volume2,
-                  title: english ? 'Speech synthesis' : '语音合成服务',
+                  title: 'Speech synthesis',
                   translateText: false,
                   trailing: OmniSettingsDropdown<({String mode, String id})>(
                     dropdownKey: const Key('scene-voice-synthesis-provider'),
@@ -940,7 +934,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                 if (voice != null)
                   OmniSettingsTile(
                     icon: LucideIcons.audioWaveform,
-                    title: english ? 'Voice' : '音色',
+                    title: 'Voice',
                     translateText: false,
                     trailing: OmniSettingsDropdown<String>(
                       dropdownKey: const Key('scene-voice-synthesis-voice'),
@@ -968,12 +962,10 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                   ),
                 OmniSettingsTile(
                   icon: LucideIcons.headphones,
-                  title: english ? 'Read replies aloud automatically' : '自动朗读回复',
+                  title: 'Read replies aloud automatically',
                   subtitle: bound
                       ? null
-                      : (english
-                            ? 'Configure a synthesis service first'
-                            : '需先配置可用的语音合成服务'),
+                      : ('Configure a synthesis service first'),
                   translateText: false,
                   trailing: OmniSettingsSwitch(
                     key: const Key('scene-voice-autoplay-switch'),
@@ -994,12 +986,9 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                   OmniSettingsTile(
                     icon: LucideIcons.keyRound,
                     iconColor: context.omniPalette.brandPrimary,
-                    title: english
-                        ? 'Set up a model provider API key'
-                        : '配置模型提供商 API Key',
-                    subtitle: english
-                        ? 'Speech features reuse your configured provider key'
-                        : '语音能力复用已配置的模型提供商 API Key',
+                    title: 'Set up a model provider API key',
+                    subtitle:
+                        'Speech features reuse your configured provider key',
                     translateText: false,
                     showChevron: true,
                     onTap: () async {

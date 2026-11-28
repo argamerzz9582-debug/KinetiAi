@@ -237,7 +237,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       AppToast.show(
         LegacyTextLocalizer.isEnglish
             ? 'Please configure OpenClaw first using /openclaw'
-            : '请先使用 /openclaw 配置 OpenClaw',
+            : 'Please configure OpenClaw first using /openclaw',
       );
       _showOpenClawCommandPanel(expand: true);
       return;
@@ -365,7 +365,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'Unknown command, please use /openclaw'
-            : '未知指令，请使用 /openclaw',
+            : 'Unknown command, please use /openclaw',
       );
       return true;
     }
@@ -375,7 +375,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'Format: /openclaw <baseurl> --token <token> <userid>'
-            : '格式: /openclaw <baseurl> --token <token> <userid>',
+            : 'Format: /openclaw <baseurl> --token <token> <userid>',
       );
       return true;
     }
@@ -386,7 +386,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'Please include --token explicitly in the command'
-            : '请在命令中显式包含 --token',
+            : 'Please include --token explicitly in the command',
       );
       return true;
     }
@@ -406,7 +406,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'OpenClaw baseurl cannot be empty'
-            : 'OpenClaw baseurl 不能为空',
+            : 'OpenClaw baseurl cannot be empty',
       );
       return true;
     }
@@ -423,7 +423,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     _showSnackBar(
       LegacyTextLocalizer.isEnglish
           ? 'OpenClaw configured and enabled'
-          : 'OpenClaw 已配置并启用',
+          : 'OpenClaw configured and enabled',
     );
     return true;
   }
@@ -458,12 +458,16 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       final firstUserMessage = _messages.firstWhere(
         (m) => m.user == 1,
         orElse: () => ChatMessageModel.userMessage(
-          LegacyTextLocalizer.isEnglish ? "New conversation" : "新对话",
+          LegacyTextLocalizer.isEnglish
+              ? "New conversation"
+              : 'New conversation',
         ),
       );
       final userText =
           firstUserMessage.text ??
-          (LegacyTextLocalizer.isEnglish ? 'New conversation' : '新对话');
+          (LegacyTextLocalizer.isEnglish
+              ? 'New conversation'
+              : 'New conversation');
       final title = userText.length > 20
           ? '${userText.substring(0, 20)}...'
           : userText;
@@ -1167,7 +1171,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         messageIds.aiMessageId,
         LegacyTextLocalizer.isEnglish
             ? 'Failed to start unified Agent. Please check model provider and scene model config.'
-            : '统一 Agent 启动失败，请检查模型提供商与场景模型配置。',
+            : 'Failed to start unified Agent. Please check model provider and scene model config.',
       );
     }
   }
@@ -1721,7 +1725,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
             aiMessageId,
             LegacyTextLocalizer.isEnglish
                 ? 'Failed to start the ACP session.'
-                : 'ACP 会话启动失败，请稍后重试。',
+                : 'Failed to start the ACP session.',
           );
         }
       }),
@@ -2087,7 +2091,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'OpenClaw 配置',
+                          'OpenClaw Configuration',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -2109,10 +2113,10 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                           decoration: InputDecoration(
                             labelText: LegacyTextLocalizer.isEnglish
                                 ? 'Token (optional)'
-                                : 'Token（可选）',
+                                : 'Token (optional)',
                             hintText: LegacyTextLocalizer.isEnglish
                                 ? 'Leave empty if no token required'
-                                : '为空表示无需 token',
+                                : 'Leave empty if no token required',
                             isDense: true,
                           ),
                         ),
@@ -2120,7 +2124,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                         TextField(
                           controller: _openClawUserIdController,
                           decoration: const InputDecoration(
-                            labelText: 'User ID（可选）',
+                            labelText: 'User ID (optional)',
                             isDense: true,
                           ),
                         ),
@@ -2157,7 +2161,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                                 Text(
                                   LegacyTextLocalizer.isEnglish
                                       ? 'Manual recording'
-                                      : '手动录制',
+                                      : 'Manual recording',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: panelSecondaryTextColor,
@@ -2192,7 +2196,9 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                                 ),
                               ),
                               Text(
-                                LegacyTextLocalizer.isEnglish ? 'Config' : '配置',
+                                LegacyTextLocalizer.isEnglish
+                                    ? 'Config'
+                                    : 'Config',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: panelSecondaryTextColor,

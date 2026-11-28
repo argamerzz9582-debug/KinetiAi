@@ -17,7 +17,7 @@ object SceneVoiceConfigStore {
     const val VOICE_DEFAULT_ZH = "default_zh"
     const val VOICE_DEFAULT_EN = "default_en"
 
-    const val STYLE_DEFAULT = "默认"
+    const val STYLE_DEFAULT = "Default"
     const val STYLE_NATURAL_DIALOG = "自然对话"
     const val STYLE_GENTLE_COMPANION = "温柔陪伴"
     const val STYLE_PROFESSIONAL_BROADCAST = "专业播报"

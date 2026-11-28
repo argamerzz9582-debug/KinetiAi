@@ -248,10 +248,12 @@ class AssistsMessageService {
           break;
 
         case 'onConversationListChanged':
-          if ((call.arguments as Map?)?['reason'] == 'na_history_owner_changed') {
+          if ((call.arguments as Map?)?['reason'] ==
+              'na_history_owner_changed') {
             conversationVisibilityRevision++;
             hasNaHistoryOwnerSnapshot = true;
-            visibleNaOwnerPrefix = (call.arguments as Map?)?['naOwnerPrefix'] as String?;
+            visibleNaOwnerPrefix =
+                (call.arguments as Map?)?['naOwnerPrefix'] as String?;
           }
           _conversationListChangedController.add(
             Map<String, dynamic>.from(
@@ -476,7 +478,7 @@ class AssistsMessageService {
       return Map<String, dynamic>.from(result ?? const {});
     } on PlatformException catch (e) {
       print('保存闹钟设置失败: ${e.message}');
-      return {'success': false, 'message': e.message ?? '保存失败'};
+      return {'success': false, 'message': e.message ?? 'Save failed'};
     }
   }
 

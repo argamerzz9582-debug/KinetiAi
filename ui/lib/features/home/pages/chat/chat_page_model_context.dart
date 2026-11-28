@@ -74,8 +74,9 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
       return;
     }
 
-    final normalConversationId = _modeState(ChatPageMode.normal)
-        .currentConversationId;
+    final normalConversationId = _modeState(
+      ChatPageMode.normal,
+    ).currentConversationId;
     if (shouldClearPersisted && normalConversationId != null) {
       await ConversationModelOverrideService.clearOverride(
         normalConversationId,
@@ -235,8 +236,9 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
       providerProfileId: providerProfileId,
       modelId: modelId,
     );
-    final normalConversationId = _modeState(ChatPageMode.normal)
-        .currentConversationId;
+    final normalConversationId = _modeState(
+      ChatPageMode.normal,
+    ).currentConversationId;
 
     if (normalConversationId == null) {
       if (!mounted) return;
@@ -289,8 +291,9 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
     if (normalizedEffort == null || _activeMode != ChatPageMode.normal) {
       return;
     }
-    final normalConversationId = _modeState(ChatPageMode.normal)
-        .currentConversationId;
+    final normalConversationId = _modeState(
+      ChatPageMode.normal,
+    ).currentConversationId;
     if (normalConversationId == null) {
       if (!mounted) return;
       setState(() {
@@ -310,7 +313,9 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
     }
     showToast(
       LegacyTextLocalizer.localize(
-        normalizedEffort == 'none' ? '已关闭思考' : '已设置思考强度为 $normalizedEffort',
+        normalizedEffort == 'none'
+            ? 'Thinking disabled'
+            : '已设置思考强度为 $normalizedEffort',
       ),
       type: ToastType.success,
     );
@@ -322,8 +327,9 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
     if (!hasOverride) {
       return;
     }
-    final normalConversationId = _modeState(ChatPageMode.normal)
-        .currentConversationId;
+    final normalConversationId = _modeState(
+      ChatPageMode.normal,
+    ).currentConversationId;
     if (normalConversationId != null) {
       await ConversationModelOverrideService.clearOverride(
         normalConversationId,
@@ -867,7 +873,7 @@ class _ChatModelMentionPanelState extends State<_ChatModelMentionPanel> {
                   Padding(
                     padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
                     child: Text(
-                      LegacyTextLocalizer.localize('没有匹配的模型'),
+                      LegacyTextLocalizer.localize('No matching models'),
                       style: TextStyle(
                         fontSize: 12,
                         color: context.isDarkTheme

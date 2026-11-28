@@ -156,7 +156,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('我要反馈', 'Send feedback'),
+        title: _text('Send feedback', 'Send feedback'),
         primary: true,
       ),
       body: OmniContentWidth(
@@ -301,7 +301,9 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                     LucideIcons.paperclip,
                                     size: 16,
                                   ),
-                                  label: Text(_text('添加附件', 'Add files')),
+                                  label: Text(
+                                    _text('Add attachment', 'Add files'),
+                                  ),
                                 ),
                               ],
                             ),

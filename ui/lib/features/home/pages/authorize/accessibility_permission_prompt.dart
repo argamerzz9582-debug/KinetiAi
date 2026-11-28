@@ -140,7 +140,7 @@ class _AccessibilityPermissionDialogState
       actions: [
         TextButton(
           onPressed: _checking ? null : () => Navigator.of(context).pop(false),
-          child: Text(_text(context, '取消', 'Cancel')),
+          child: Text(_text(context, 'Cancel', 'Cancel')),
         ),
         FilledButton(
           onPressed: _checking ? null : _openSettings,

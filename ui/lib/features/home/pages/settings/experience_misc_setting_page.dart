@@ -163,7 +163,10 @@ class _ExperienceMiscSettingPageState
         final granted = await ensureNotificationPermission();
         if (!granted) {
           if (!mounted) return;
-          showToast(context.trLegacy('需要开启通知权限'), type: ToastType.error);
+          showToast(
+            context.trLegacy('Notification permission is required'),
+            type: ToastType.error,
+          );
           return;
         }
       }
@@ -247,20 +250,24 @@ class _ExperienceMiscSettingPageState
     final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     final sections = [
       _SettingSection(
-        label: isEnglish ? 'Chat & Home' : '对话与首页',
+        label: 'Chat & Home',
         items: [
           _SettingItem(
             icon: LucideIcons.house,
-            title: context.trLegacy('首页设置'),
-            subtitle: context.trLegacy('管理聊天首页问候语和快捷指令'),
+            title: context.trLegacy('Home Settings'),
+            subtitle: context.trLegacy(
+              'Manage the chat home greeting and quick prompts',
+            ),
             onTap: () {
               GoRouterManager.push('/home/home_setting');
             },
           ),
           _SettingItem(
             icon: LucideIcons.power,
-            title: context.trLegacy('启动时'),
-            subtitle: context.trLegacy('选择应用启动后打开的对话'),
+            title: context.trLegacy('On Startup'),
+            subtitle: context.trLegacy(
+              'Choose which chat opens when the app starts',
+            ),
             trailing: _buildStartupBehaviorDropdown(_chatStartupBehavior),
           ),
           _SettingItem(
@@ -290,7 +297,7 @@ class _ExperienceMiscSettingPageState
         ],
       ),
       _SettingSection(
-        label: isEnglish ? 'Tasks & Alerts' : '任务与提醒',
+        label: 'Tasks & Alerts',
         items: [
           _SettingItem(
             icon: LucideIcons.alarmClock,
@@ -302,8 +309,10 @@ class _ExperienceMiscSettingPageState
           ),
           _SettingItem(
             icon: LucideIcons.smartphone,
-            title: context.trLegacy('防止任务运行时屏幕休眠'),
-            subtitle: context.trLegacy('任务运行期间保持屏幕常亮，适用于小万（OmniAi）、Agent 和纯聊天'),
+            title: context.trLegacy('Prevent Screen Sleep During Tasks'),
+            subtitle: context.trLegacy(
+              'Keep the screen awake while OmniAi, Agent, or chat tasks run',
+            ),
             onTap: () => _onPreventScreenSleepDuringTasksChanged(
               !_preventScreenSleepDuringTasksEnabled,
             ),
@@ -314,8 +323,10 @@ class _ExperienceMiscSettingPageState
           ),
           _SettingItem(
             icon: LucideIcons.bellRing,
-            title: context.trLegacy('任务完成通知'),
-            subtitle: context.trLegacy('小万（OmniAi）、Agent 和纯聊天完成后推送提醒'),
+            title: context.trLegacy('Task Completion Notifications'),
+            subtitle: context.trLegacy(
+              'Notify when OmniAi, Agent, or chat responses finish',
+            ),
             onTap: () => _onTaskCompletionNotificationChanged(
               !_taskCompletionNotificationEnabled,
             ),
@@ -327,7 +338,7 @@ class _ExperienceMiscSettingPageState
         ],
       ),
       _SettingSection(
-        label: isEnglish ? 'Interaction & System' : '交互与系统',
+        label: 'Interaction & System',
         items: [
           _SettingItem(
             icon: LucideIcons.vibrate,
@@ -357,8 +368,10 @@ class _ExperienceMiscSettingPageState
           ),
           _SettingItem(
             icon: LucideIcons.folderUp,
-            title: context.trLegacy('使用小万打开'),
-            subtitle: context.trLegacy('分别设置图片和文件的打开方式'),
+            title: context.trLegacy('Open with Kinetix AI'),
+            subtitle: context.trLegacy(
+              'Configure image and file open behavior separately',
+            ),
             onTap: () {
               GoRouterManager.push('/home/open_with_omnibot_setting');
             },
@@ -377,7 +390,7 @@ class _ExperienceMiscSettingPageState
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: CommonAppBar(title: context.trLegacy('杂项'), primary: true),
+      appBar: CommonAppBar(title: context.trLegacy('Misc'), primary: true),
       body: OmniContentWidth(
         child: SafeArea(
           top: false,

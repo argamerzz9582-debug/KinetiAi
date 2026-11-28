@@ -70,7 +70,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
       if (!mounted) return;
       if (logs.isEmpty) {
         showToast(
-          LegacyTextLocalizer.localize('暂无运行日志'),
+          LegacyTextLocalizer.localize('No runtime logs yet'),
           type: ToastType.warning,
         );
         return;
@@ -78,13 +78,13 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
       await Clipboard.setData(ClipboardData(text: _buildExportText(logs)));
       if (!mounted) return;
       showToast(
-        LegacyTextLocalizer.localize('已复制全部运行日志'),
+        LegacyTextLocalizer.localize('All runtime logs copied'),
         type: ToastType.success,
       );
     } catch (_) {
       if (!mounted) return;
       showToast(
-        LegacyTextLocalizer.localize('导出运行日志失败'),
+        LegacyTextLocalizer.localize('Failed to export runtime logs'),
         type: ToastType.error,
       );
     }
@@ -94,13 +94,15 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
     final confirmed = await showSettingsDetailSheet<bool>(
       context: context,
       builder: (sheetContext) => SettingsDetailSheet(
-        title: LegacyTextLocalizer.localize('确定删除吗？'),
-        body: Text(LegacyTextLocalizer.localize('删除后该内容将不可找回')),
+        title: LegacyTextLocalizer.localize('Are you sure you want to delete?'),
+        body: Text(
+          LegacyTextLocalizer.localize('This action cannot be undone'),
+        ),
         actions: [
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(LegacyTextLocalizer.localize('取消')),
+            child: Text(LegacyTextLocalizer.localize('Cancel')),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -108,7 +110,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
               foregroundColor: AppColors.alertRed,
             ),
             onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(LegacyTextLocalizer.localize('确认')),
+            child: Text(LegacyTextLocalizer.localize('Confirm')),
           ),
         ],
       ),
@@ -118,18 +120,24 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
     try {
       await RuntimeLogService.clear();
       if (!mounted) return;
-      showToast(LegacyTextLocalizer.localize('已删除'), type: ToastType.success);
+      showToast(
+        LegacyTextLocalizer.localize('Deleted'),
+        type: ToastType.success,
+      );
       _loadLogs();
     } catch (e) {
       if (!mounted) return;
-      showToast(LegacyTextLocalizer.localize('删除失败'), type: ToastType.error);
+      showToast(
+        LegacyTextLocalizer.localize('Delete failed'),
+        type: ToastType.error,
+      );
     }
   }
 
   Future<void> _copyText(String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
-    showToast(LegacyTextLocalizer.localize('已复制'), type: ToastType.success);
+    showToast(LegacyTextLocalizer.localize('Copied'), type: ToastType.success);
   }
 
   String _buildExportText(List<RuntimeLogEntry> logs) {
@@ -192,8 +200,10 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingsSectionTitle(
-          label: LegacyTextLocalizer.localize('概览'),
-          subtitle: LegacyTextLocalizer.localize('最近 200 条错误和崩溃日志，按时间倒序展示。'),
+          label: LegacyTextLocalizer.localize('Overview'),
+          subtitle: LegacyTextLocalizer.localize(
+            'The latest 200 error and crash logs are shown in reverse chronological order.',
+          ),
         ),
         OmniSettingsCard(
           child: Row(
@@ -201,7 +211,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
               Expanded(
                 child: _buildOverviewMetric(
                   context,
-                  label: LegacyTextLocalizer.localize('总数'),
+                  label: LegacyTextLocalizer.localize('Sessions'),
                   value: _logs.length.toString(),
                 ),
               ),
@@ -209,7 +219,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
               Expanded(
                 child: _buildOverviewMetric(
                   context,
-                  label: LegacyTextLocalizer.localize('崩溃'),
+                  label: LegacyTextLocalizer.localize('Crash'),
                   value: _crashCount.toString(),
                   valueColor: const Color(0xFFD93025),
                 ),
@@ -218,7 +228,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
               Expanded(
                 child: _buildOverviewMetric(
                   context,
-                  label: LegacyTextLocalizer.localize('最近一条'),
+                  label: LegacyTextLocalizer.localize('Latest entry'),
                   value: _logs.isEmpty
                       ? '-'
                       : _formatDateTime(_logs.first.createdAt).substring(5, 10),
@@ -287,7 +297,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 8),
       child: Text(
-        LegacyTextLocalizer.localize('暂无运行日志'),
+        LegacyTextLocalizer.localize('No runtime logs yet'),
         style: TextStyle(
           fontFamily: AppTextStyles.fontFamily,
           fontSize: 14,
@@ -306,7 +316,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            LegacyTextLocalizer.localize('加载运行日志失败'),
+            LegacyTextLocalizer.localize('Failed to load runtime logs'),
             style: TextStyle(
               fontFamily: AppTextStyles.fontFamily,
               fontSize: 16,
@@ -329,7 +339,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
           const SizedBox(height: 16),
           OutlinedButton(
             onPressed: _loadLogs,
-            child: Text(LegacyTextLocalizer.localize('重试')),
+            child: Text(LegacyTextLocalizer.localize('Retry')),
           ),
         ],
       ),
@@ -521,7 +531,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
                                     visualDensity: VisualDensity.compact,
                                   ),
                                   child: Text(
-                                    LegacyTextLocalizer.localize('复制'),
+                                    LegacyTextLocalizer.localize('Copy'),
                                   ),
                                 ),
                               ],
@@ -580,12 +590,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
       dividerIndent: 44,
       children: [
         for (var index = 0; index < _logs.length; index++)
-          _buildLogItem(
-            context,
-            _logs[index],
-            index,
-            isLast: true,
-          ),
+          _buildLogItem(context, _logs[index], index, isLast: true),
       ],
     );
   }
@@ -609,9 +614,11 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
             const SizedBox(height: 24),
           ],
           SettingsSectionTitle(
-            label: LegacyTextLocalizer.localize('最近记录'),
+            label: LegacyTextLocalizer.localize('Recent logs'),
             subtitle: _hasExpandableLogs
-                ? LegacyTextLocalizer.localize('含堆栈的条目可展开查看。')
+                ? LegacyTextLocalizer.localize(
+                    'Entries with stack traces can be expanded for details.',
+                  )
                 : null,
           ),
           if (_errorMessage.isNotEmpty && _logs.isEmpty)
@@ -649,7 +656,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
         IconButton(
           onPressed: _exportLogs,
           icon: const Icon(LucideIcons.copy),
-          tooltip: LegacyTextLocalizer.localize('导出运行日志'),
+          tooltip: LegacyTextLocalizer.localize('Export runtime logs'),
           color: palette.textPrimary,
           iconSize: 18,
           padding: EdgeInsets.zero,
@@ -666,7 +673,7 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.localize('运行日志'),
+        title: LegacyTextLocalizer.localize('Runtime logs'),
         leading: _buildAppBarLeading(context),
         leadingWidth: 96,
         primary: true,
@@ -674,13 +681,13 @@ class _RuntimeLogsPageState extends State<RuntimeLogsPage> {
           IconButton(
             onPressed: _loadLogs,
             icon: const Icon(LucideIcons.refreshCw),
-            tooltip: LegacyTextLocalizer.localize('刷新'),
+            tooltip: LegacyTextLocalizer.localize('Reload'),
           ),
           if (_logs.isNotEmpty)
             IconButton(
               onPressed: _clearLogs,
               icon: const Icon(LucideIcons.trash2),
-              tooltip: LegacyTextLocalizer.localize('清除'),
+              tooltip: LegacyTextLocalizer.localize('Clear'),
             ),
         ],
       ),

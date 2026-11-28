@@ -47,7 +47,9 @@ class OmnibotOfficePreviewService {
         {'path': path, 'previewKind': previewKind},
       );
       if (payload == null) {
-        throw StateError(_text('Office preview failed', 'Office 预览失败'));
+        throw StateError(
+          _text('Office preview failed', 'Office preview failed'),
+        );
       }
       final sections = (payload['sections'] as List).cast<Map>();
       return switch (previewKind) {

@@ -66,9 +66,9 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
       'declined' => '已拒绝',
       'submitted' => '已提交',
       'ignored' => '已忽略',
-      'cancelled' => '已取消',
+      'cancelled' => 'Cancelled',
       'failed' => '处理失败',
-      'expired' => '已过期',
+      'expired' => 'Expired',
       _ => null,
     };
     final unavailable =
@@ -161,7 +161,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        child: const Text('拒绝'),
+                        child: const Text('Decline'),
                       ),
                     ],
                   ),
@@ -216,7 +216,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
       showToast(
         Localizations.maybeLocaleOf(context)?.languageCode == 'en'
             ? 'Reply was not sent. Try again.'
-            : '回复未送达，可以重试',
+            : 'Reply was not sent. Try again.',
         type: ToastType.warning,
       );
     }
@@ -472,7 +472,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
               interactionUnavailableReason == 'session_ended'
                   ? (Localizations.maybeLocaleOf(context)?.languageCode == 'en'
                         ? 'This request expired with the ACP session. Start a new prompt to continue.'
-                        : 'ACP 会话已结束，该请求已过期。请发起新的请求继续。')
+                        : 'This request expired with the ACP session. Start a new prompt to continue.')
                   : 'This request cannot be answered because ACP omitted its request id.',
               style: TextStyle(
                 fontSize: 12,
@@ -635,7 +635,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
       showToast(
         Localizations.maybeLocaleOf(context)?.languageCode == 'en'
             ? 'Reply was not sent. Try again.'
-            : '回复未送达，可以重试',
+            : 'Reply was not sent. Try again.',
         type: ToastType.warning,
       );
     }
@@ -1038,7 +1038,7 @@ class _RequestFooter extends StatelessWidget {
               ),
             ),
             child: Text(
-              isEnglish ? 'Decline' : '拒绝',
+              'Decline',
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             ),
           ),
@@ -1059,7 +1059,7 @@ class _RequestFooter extends StatelessWidget {
               ),
             ),
             child: Text(
-              isEnglish ? 'Accept' : '接受',
+              'Accept',
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
             ),
           ),
@@ -1078,7 +1078,7 @@ class _RequestFooter extends StatelessWidget {
             disabledForegroundColor: palette.textTertiary,
           ),
           child: Text(
-            isEnglish ? 'Ignore' : '忽略',
+            'Ignore',
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           ),
         ),
@@ -1099,7 +1099,7 @@ class _RequestFooter extends StatelessWidget {
             ),
           ),
           child: Text(
-            isEnglish ? 'Submit ↵' : '提交 ↵',
+            'Submit ↵',
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
           ),
         ),

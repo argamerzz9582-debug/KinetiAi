@@ -99,9 +99,9 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
       if (!mounted) {
         return;
       }
-      final sectionLabels = _buildConversationSections(loadedConversations)
-          .map((section) => section.label)
-          .toSet();
+      final sectionLabels = _buildConversationSections(
+        loadedConversations,
+      ).map((section) => section.label).toSet();
       setState(() {
         _conversations = loadedConversations;
         _expandedDateSections.removeWhere(
@@ -161,7 +161,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
     });
 
     showToast(
-      deleted ? '\u5df2\u5220\u9664' : '\u5220\u9664\u5931\u8d25',
+      deleted ? 'Deleted' : 'Delete failed',
       type: deleted ? ToastType.success : ToastType.error,
     );
   }
@@ -438,10 +438,10 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
         ? palette.accentPrimary
         : palette.textSecondary;
     final tooltip = !enabled
-        ? context.trLegacy('暂无归档对话')
+        ? context.trLegacy('No archived conversations')
         : _areAllDateSectionsCollapsed
-        ? context.trLegacy('展开全部日期')
-        : context.trLegacy('折叠全部日期');
+        ? context.trLegacy('Expand all dates')
+        : context.trLegacy('Collapse all dates');
 
     return Tooltip(
       message: tooltip,
@@ -709,7 +709,9 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
       return title;
     }
     final summary = (conversation.summary ?? '').trim();
-    return summary.isNotEmpty ? summary : context.trLegacy('未命名对话');
+    return summary.isNotEmpty
+        ? summary
+        : context.trLegacy('Untitled conversation');
   }
 
   Widget _buildEmptyHint() {
@@ -727,7 +729,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
                 : null,
           ),
           child: Text(
-            '\u5f00\u59cb\u5bf9\u8bdd',
+            'Start a conversation',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,

@@ -155,7 +155,7 @@ class _OnboardingChoicePageState extends State<OnboardingChoicePage> {
       _ =>
         _tutorialNextAction == null
             ? _t('请先完成本页操作', 'Complete this page first')
-            : _t('下一步', 'Next'),
+            : _t('Next', 'Next'),
     };
   }
 

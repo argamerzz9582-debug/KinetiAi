@@ -98,10 +98,12 @@ class PermissionRegistry {
         iconPath: 'assets/welcome/permission_overlay.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish ? 'Overlay Permission' : '悬浮窗权限',
+        name: LegacyTextLocalizer.isEnglish
+            ? 'Overlay Permission'
+            : 'Overlay Permission',
         description: LegacyTextLocalizer.isEnglish
             ? 'Desktop overlay for quick access'
-            : '桌面悬浮显示，快速唤起小万',
+            : 'Desktop overlay for quick access',
         openMethod: 'openOverlaySettings',
         checkMethod: 'isOverlayPermission',
       ),
@@ -112,10 +114,10 @@ class PermissionRegistry {
         iconHeight: 32.0,
         name: LegacyTextLocalizer.isEnglish
             ? 'Allow background running'
-            : '允许后台运行',
+            : 'Allow background running',
         description: LegacyTextLocalizer.isEnglish
             ? 'Keep running in background'
-            : '后台持续运行，切出APP不中断服务',
+            : 'Keep running in background',
         openMethod: 'openBatteryOptimizationSettings',
         checkMethod: 'isBackgroundRunAllowed',
       ),
@@ -126,10 +128,10 @@ class PermissionRegistry {
         iconHeight: 32.0,
         name: LegacyTextLocalizer.isEnglish
             ? 'Installed Apps Access'
-            : '应用列表读取',
+            : 'Installed Apps Access',
         description: LegacyTextLocalizer.isEnglish
             ? 'Identify installed apps for app context'
-            : '识别已安装应用并提供应用上下文',
+            : 'Identify installed apps for app context',
         openMethod: 'openInstalledAppsSettings',
         checkMethod: 'isInstalledAppsPermissionGranted',
       ),
@@ -140,10 +142,10 @@ class PermissionRegistry {
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish ? 'Local network' : '局域网访问',
+        name: LegacyTextLocalizer.isEnglish ? 'Local network' : 'Local network',
         description: LegacyTextLocalizer.isEnglish
             ? 'Connect to computers, model providers and MCP services on your network (Android 17+)'
-            : '连接局域网电脑、模型和 MCP 服务（Android 17 及以上）',
+            : 'Connect to computers, model providers and MCP services on your network (Android 17+)',
         openMethod: 'requestLocalNetworkPermission',
         checkMethod: 'isLocalNetworkPermissionGranted',
       ),
@@ -154,10 +156,10 @@ class PermissionRegistry {
         iconHeight: 32.0,
         name: LegacyTextLocalizer.isEnglish
             ? 'Shizuku Permission'
-            : 'Shizuku 权限',
+            : 'Shizuku Permission',
         description: LegacyTextLocalizer.isEnglish
             ? 'Optional advanced system actions for the agent'
-            : '可选的高级系统能力，用于扩展 agent 的系统级操作边界',
+            : 'Optional advanced system actions for the agent',
         openMethod: 'openShizukuDownloadOrApp',
         customCheckMethod: () async {
           final status = await getShizukuStatus();
@@ -195,10 +197,10 @@ class PermissionRegistry {
             iconHeight: 32.0,
             name: LegacyTextLocalizer.isEnglish
                 ? 'App launch management'
-                : '应用启动管理',
+                : 'App launch management',
             description: LegacyTextLocalizer.isEnglish
                 ? 'Prevent Omnibot from being killed by system'
-                : '防止小万被系统关闭',
+                : 'Prevent Kinetix AI from being killed by system',
             openMethod: 'openAutoStartSettings',
             applicableLevels: const {PermissionLevel.fullExecution},
             customCheckMethod: () async {

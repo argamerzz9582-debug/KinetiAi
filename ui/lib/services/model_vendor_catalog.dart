@@ -222,7 +222,7 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'xiaomi',
       label: 'Xiaomi',
-      labelZh: '小米',
+      labelZh: 'Xiaomi',
       iconIsMonochrome: true,
       aliases: const ['xiaomi', 'mimo', 'xiaomimimo'],
       patterns: [_re(r'\bmimo\b'), _re(r'\bxiaomi\b')],

@@ -412,8 +412,7 @@ class ProviderErrorDiagnosis {
     }
     final raw = (rawMessage ?? '').toLowerCase();
     final httpMatch = RegExp(r'\b([1-5]\d{2})\b').firstMatch(raw);
-    final resolvedCode =
-        statusCode ?? int.tryParse(httpMatch?.group(1) ?? '');
+    final resolvedCode = statusCode ?? int.tryParse(httpMatch?.group(1) ?? '');
 
     final formattedSummary = formatAgentRuntimeErrorForUser(
       error,
@@ -482,7 +481,10 @@ class ProviderErrorDiagnosis {
 
     final categoryLabel = switch (category) {
       ProviderErrorCategory.auth => t('认证失败', 'Authentication Error'),
-      ProviderErrorCategory.address => t('地址或协议问题', 'Endpoint or Protocol Error'),
+      ProviderErrorCategory.address => t(
+        '地址或协议问题',
+        'Endpoint or Protocol Error',
+      ),
       ProviderErrorCategory.network => t('网络连接异常', 'Network Error'),
       ProviderErrorCategory.quota => t('额度或频率受限', 'Quota or Rate Limit'),
       ProviderErrorCategory.model => t('模型不可用', 'Model Unavailable'),
@@ -521,7 +523,9 @@ class ProviderErrorDiagnosis {
       if (resolvedCode != null) 'HTTP $resolvedCode',
       if (errorCode != null && errorCode.isNotEmpty) 'code: $errorCode',
     ];
-    final technicalDetail = detailParts.isEmpty ? null : detailParts.join(' · ');
+    final technicalDetail = detailParts.isEmpty
+        ? null
+        : detailParts.join(' · ');
 
     return ProviderErrorDiagnosis(
       category: category,
@@ -737,7 +741,7 @@ String buildProviderRowSubtitle(
 String sceneDisplayNameForId(String sceneId, {required bool english}) {
   return switch (sceneId) {
     'scene.dispatch.model' => 'Agent',
-    'scene.voice' => english ? 'Voice Synthesis' : '语音合成',
+    'scene.voice' => 'Voice Synthesis',
     'scene.vlm.operation.primary' => 'GUI',
     'scene.compactor.context.chat' => 'Chat Compactor',
     'scene.memory.embedding' => 'Memory Embed',

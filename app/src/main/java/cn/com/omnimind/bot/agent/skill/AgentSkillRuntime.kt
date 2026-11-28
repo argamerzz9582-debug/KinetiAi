@@ -433,6 +433,9 @@ class SkillIndexService(
     }
 
     suspend fun syncOfficialSkillsRepository(): OfficialSkillsSyncResult {
+        check(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            "Upstream skill syncing is disabled. Install your own skills from local files."
+        }
         val targetDir = File(workspaceManager.skillsRoot(), OFFICIAL_SKILLS_DIRECTORY_NAME)
         val shellTargetPath = workspaceManager.shellPathForAndroid(targetDir)
             ?: "${AgentWorkspaceManager.SHELL_ROOT_PATH}/.omnibot/skills/$OFFICIAL_SKILLS_DIRECTORY_NAME"

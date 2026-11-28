@@ -26,7 +26,10 @@ class BrowserDownloadManager(
 ) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val okHttpClient = OkHttpClient()
+    private val okHttpClient = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard).build()
     private val activeJobs = ConcurrentHashMap<String, Job>()
     private val downloadsDir = File(appContext.filesDir, "browser_downloads/${safeWorkspaceDir(workspaceId)}")
 

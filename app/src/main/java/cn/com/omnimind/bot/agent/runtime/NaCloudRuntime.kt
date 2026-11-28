@@ -54,7 +54,10 @@ internal class NaCloudRuntime(
         { NaConversationAccess.currentOwnerPrefix(appContext) })
     private val preferences = context.getSharedPreferences("na_cloud_connection", Context.MODE_PRIVATE)
     private val admissions = context.getSharedPreferences("na_cloud_admission", Context.MODE_PRIVATE)
-    private val client = OkHttpClient.Builder().retryOnConnectionFailure(false)
+    private val client = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard).retryOnConnectionFailure(false)
         .followRedirects(false).followSslRedirects(false)
         .connectTimeout(10, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
     // Long-lived subscriptions must not occupy the ordinary request queue:
@@ -110,6 +113,9 @@ internal class NaCloudRuntime(
         prepareWorkspace: Boolean = true,
         operation: suspend () -> T,
     ): T {
+        check(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            "Managed upstream cloud is not available in this personal app. Configure your own provider."
+        }
         val snapshot = synchronized(this) { Triple(development, baseUrl, token to configurationRevision.get()) }
         val connection = if (snapshot.first) NaCloudConnection(snapshot.second, developmentToken = snapshot.third.first)
             else NaCloudConnection.managed(BuildConfig.CLOUD_URL, NaCloudEnvironment.developmentAvailable, OmniAccount.repository())

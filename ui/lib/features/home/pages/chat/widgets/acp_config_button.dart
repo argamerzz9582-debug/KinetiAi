@@ -16,23 +16,23 @@ String acpConfigLabel(Map<String, dynamic> option, {bool english = false}) {
   final name = option['name']?.toString() ?? option['id'].toString();
   if (english) return name;
   final category = option['category'];
-  if (category == 'thought_level') return '思考强度';
-  if (category == 'model') return '模型';
-  if (category == 'mode') return '运行模式';
+  if (category == 'thought_level') return 'Reasoning effort';
+  if (category == 'model') return 'Model';
+  if (category == 'mode') return 'Run mode';
   return const <String, String>{
-        'reasoning_effort': '思考强度',
-        'thinking_budget': '思考预算',
-        'enable_thinking': '启用思考',
-        'temperature': '回答随机性',
-        'top_p': '采样范围',
-        'max_tokens': '最大输出长度',
-        'max_output_tokens': '最大输出长度',
-        'max_completion_tokens': '最大输出长度',
-        'model': '模型',
-        'mode': '运行模式',
-        'approval_policy': '操作确认方式',
-        'sandbox_mode': '执行权限',
-        'collaboration_mode': '协作模式',
+        'reasoning_effort': 'Reasoning effort',
+        'thinking_budget': 'Thinking budget',
+        'enable_thinking': 'Enable thinking',
+        'temperature': 'Temperature',
+        'top_p': 'Top-p sampling',
+        'max_tokens': 'Maximum output tokens',
+        'max_output_tokens': 'Maximum output tokens',
+        'max_completion_tokens': 'Maximum output tokens',
+        'model': 'Model',
+        'mode': 'Run mode',
+        'approval_policy': 'Approval policy',
+        'sandbox_mode': 'Execution permissions',
+        'collaboration_mode': 'Collaboration mode',
       }[option['id']] ??
       name;
 }
@@ -43,11 +43,12 @@ List<Map<String, dynamic>> acpConfigOptions(Map<String, dynamic> response) =>
         .map((option) => Map<String, dynamic>.from(option))
         .toList();
 
-typedef AcpConfigWriter = Future<Map<String, dynamic>> Function(
-  String sessionId,
-  String configId,
-  Object value,
-);
+typedef AcpConfigWriter =
+    Future<Map<String, dynamic>> Function(
+      String sessionId,
+      String configId,
+      Object value,
+    );
 
 class AcpConfigButton extends StatefulWidget {
   const AcpConfigButton({
@@ -198,9 +199,7 @@ class AcpConfigButtonState extends State<AcpConfigButton> {
     final rawLabel = (_returnedModelLabel ?? widget.modelLabel ?? '').trim();
     // Provider prefixes are redundant in this narrow control; the complete
     // value remains available to accessibility and in the configuration panel.
-    final label = rawLabel.isEmpty
-        ? (english ? 'Model' : '模型')
-        : rawLabel.split('/').last;
+    final label = rawLabel.isEmpty ? ('Model') : rawLabel.split('/').last;
     final palette = context.omniPalette;
     return TextFieldTapRegion(
       child: FlClashPopupSource(
@@ -209,7 +208,7 @@ class AcpConfigButtonState extends State<AcpConfigButton> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         builder: (anchor) => Tooltip(
           message: rawLabel.isEmpty
-              ? (english ? 'Model & settings' : '模型与参数')
+              ? (english ? 'Model & settings' : 'Model & parameters')
               : (english ? 'Model & settings: $rawLabel' : '模型与参数：$rawLabel'),
           child: InkWell(
             key: const ValueKey('chat-acp-config-button'),
@@ -451,7 +450,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
         showVendorIcons: selected['category'] == 'model',
         showSearchField: selected['category'] == 'model',
         emptyMatchesLabel: _loading
-            ? (_english ? 'Loading models…' : '正在实时获取模型…')
+            ? (_english ? 'Loading models…' : 'Fetching models…')
             : null,
         onSelectValue: _loading || _saving || widget.readOnly
             ? null
@@ -507,7 +506,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                         child: Text(
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          _english ? 'Model & settings' : '模型与参数',
+                          _english ? 'Model & settings' : 'Model & parameters',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -518,8 +517,10 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                       const SizedBox(width: 8),
                       Text(
                         widget.readOnly
-                            ? (_english ? 'Running' : '运行中')
-                            : (_english ? 'Next turn' : '下一轮生效'),
+                            ? ('Running')
+                            : (_english
+                                  ? 'Next turn'
+                                  : 'Applies to the next turn'),
                         style: TextStyle(
                           fontSize: 11,
                           color: palette.textTertiary,
@@ -542,7 +543,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                     child: Text(
                       _english
                           ? 'This Agent exposes no configurable options'
-                          : '当前 Agent 未提供可调整参数',
+                          : 'This agent has no adjustable parameters',
                       style: TextStyle(
                         fontSize: 12,
                         color: palette.textSecondary,
@@ -576,13 +577,11 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                       children: [
                         const Icon(LucideIcons.brain),
                         const SizedBox(width: OmniMenuStyle.iconGap),
-                        Expanded(
-                          child: Text(_english ? 'Reasoning effort' : '思考强度'),
-                        ),
+                        Expanded(child: Text('Reasoning effort')),
                         const SizedBox(width: 8),
                         Flexible(
                           child: Text(
-                            _english ? 'Model default' : '模型默认',
+                            'Model default',
                             style: TextStyle(color: palette.textSecondary),
                           ),
                         ),
@@ -606,13 +605,13 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                     enabled: !widget.readOnly,
                     onTap: widget.readOnly ? null : widget.configureModel,
                     leading: const Icon(LucideIcons.sparkles),
-                    label: _english ? 'Choose model' : '选择模型',
+                    label: 'Choose model',
                   ),
                 if (_error != null && _options.isEmpty)
                   OmniMenuItem(
                     onTap: _load,
                     leading: const Icon(LucideIcons.refreshCw),
-                    label: _english ? 'Reload' : '重新加载',
+                    label: 'Reload',
                   ),
               ],
             ),

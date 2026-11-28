@@ -90,7 +90,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
         _loading = false;
         _error = _t(
           context,
-          '存储分析失败，请重试',
+          'Storage analysis failed, please try again',
           'Storage analysis failed, please try again',
         );
       });
@@ -137,7 +137,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
               ? _t(context, '部分清理失败：$hint', 'Some cleanup failed: $hint')
               : _t(
                   context,
-                  '部分文件清理失败，请稍后重试',
+                  'Some files failed to clean up, please try again later',
                   'Some files failed to clean up, please try again later',
                 ),
           type: ToastType.error,
@@ -146,7 +146,11 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     } catch (_) {
       if (!mounted) return;
       showToast(
-        _t(context, '清理失败，请稍后重试', 'Cleanup failed, please try again later'),
+        _t(
+          context,
+          'Cleanup failed, please try again later',
+          'Cleanup failed, please try again later',
+        ),
         type: ToastType.error,
       );
     } finally {
@@ -187,7 +191,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                     category.cleanupHint ??
                         _t(
                           dialogContext,
-                          '确认清理该分类数据吗？',
+                          'Confirm cleanup of this category?',
                           'Confirm cleanup for this category?',
                         ),
                     style: TextStyle(color: palette.textSecondary),
@@ -195,7 +199,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                   if (canRetention) ...[
                     const SizedBox(height: 12),
                     Text(
-                      _t(dialogContext, '清理范围', 'Cleanup scope'),
+                      _t(dialogContext, 'Cleanup Scope', 'Cleanup scope'),
                       style: TextStyle(
                         color: palette.textPrimary,
                         fontWeight: FontWeight.w600,
@@ -206,17 +210,21 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                       spacing: 8,
                       children: [
                         ChoiceChip(
-                          label: Text(_t(dialogContext, '全部', 'All')),
+                          label: Text(_t(dialogContext, 'All', 'All')),
                           selected: selected == 0,
                           onSelected: (_) => setDialogState(() => selected = 0),
                         ),
                         ChoiceChip(
-                          label: Text(_t(dialogContext, '7天前', '7 days ago')),
+                          label: Text(
+                            _t(dialogContext, '7 days ago', '7 days ago'),
+                          ),
                           selected: selected == 7,
                           onSelected: (_) => setDialogState(() => selected = 7),
                         ),
                         ChoiceChip(
-                          label: Text(_t(dialogContext, '30天前', '30 days ago')),
+                          label: Text(
+                            _t(dialogContext, '30 days ago', '30 days ago'),
+                          ),
                           selected: selected == 30,
                           onSelected: (_) =>
                               setDialogState(() => selected = 30),
@@ -229,7 +237,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(null),
-                  child: Text(_t(dialogContext, '取消', 'Cancel')),
+                  child: Text(_t(dialogContext, 'Cancel', 'Cancel')),
                 ),
                 FilledButton(
                   onPressed: () => Navigator.of(dialogContext).pop(selected),
@@ -267,7 +275,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(_t(dialogContext, '取消', 'Cancel')),
+              child: Text(_t(dialogContext, 'Cancel', 'Cancel')),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
@@ -322,7 +330,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
       showToast(
         _t(
           context,
-          '策略执行失败，请稍后重试',
+          'Strategy failed, please try again later',
           'Cleanup strategy failed, please try again later',
         ),
         type: ToastType.error,
@@ -343,7 +351,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _t(context, '存储占用', 'Storage Usage'),
+        title: _t(context, 'Storage Usage', 'Storage Usage'),
         primary: true,
       ),
       body: OmniContentWidth(
@@ -411,13 +419,13 @@ class _StorageUsagePageState extends State<StorageUsagePage>
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            _error ?? _t(context, '加载失败', 'Load failed'),
+            _error ?? _t(context, 'Failed to load', 'Load failed'),
             style: TextStyle(color: palette.textSecondary),
           ),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _loadSummary,
-            child: Text(_t(context, '重新分析', 'Analyze again')),
+            child: Text(_t(context, 'Reanalyze', 'Analyze again')),
           ),
         ],
       ),
@@ -445,7 +453,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _t(context, '总占用', 'Total usage'),
+                    _t(context, 'Total Usage', 'Total usage'),
                     style: TextStyle(
                       fontSize: 12,
                       color: palette.textSecondary,
@@ -466,23 +474,23 @@ class _StorageUsagePageState extends State<StorageUsagePage>
             TextButton.icon(
               onPressed: _loadSummary,
               icon: const Icon(LucideIcons.refreshCw, size: 16),
-              label: Text(_t(context, '重新分析', 'Analyze again')),
+              label: Text(_t(context, 'Reanalyze', 'Analyze again')),
             ),
           ],
         ),
         const SizedBox(height: 12),
         _buildOverviewMetricRow(
-          _t(context, '应用大小', 'App size'),
+          _t(context, 'App Size', 'App size'),
           _formatBytes(summary.appBinaryBytes),
         ),
         _buildSectionDivider(),
         _buildOverviewMetricRow(
-          _t(context, '用户数据', 'User data'),
+          _t(context, 'User Data', 'User data'),
           _formatBytes(summary.userDataBytes),
         ),
         _buildSectionDivider(),
         _buildOverviewMetricRow(
-          _t(context, '可清理', 'Cleanable'),
+          _t(context, 'Cleanable', 'Cleanable'),
           _formatBytes(summary.cleanableBytes),
           valueColor: summary.cleanableBytes > 0 ? palette.accentPrimary : null,
         ),
@@ -542,7 +550,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                       )
                     : _t(
                         context,
-                        '这是首次分析，后续将展示占用变化趋势',
+                        'This is the first analysis. Usage trends will be shown in future analyses.',
                         'This is the first analysis. Trend data will appear next time.',
                       ),
                 style: TextStyle(
@@ -661,7 +669,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                             ),
                           ),
                         )
-                      : Text(_t(context, '执行', 'Run')),
+                      : Text(_t(context, 'Execute', 'Run')),
                 ),
               ],
             ),
@@ -954,7 +962,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                       ),
                     ),
                   )
-                : Text(_t(context, '清理', 'Clean')),
+                : Text(_t(context, 'Clean', 'Clean')),
           ),
         ],
       ],
@@ -1018,22 +1026,22 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     late final Color fgColor;
     switch (riskLevel) {
       case 'safe':
-        text = _t(context, '低风险', 'Low risk');
+        text = _t(context, 'Low Risk', 'Low risk');
         bgColor = isDark ? const Color(0xFF1D4C38) : const Color(0xFFE6F8F0);
         fgColor = isDark ? const Color(0xFF7CE2B4) : const Color(0xFF0E9F6E);
         break;
       case 'caution':
-        text = _t(context, '谨慎', 'Caution');
+        text = _t(context, 'Caution', 'Caution');
         bgColor = isDark ? const Color(0xFF4E3C1E) : const Color(0xFFFFF4E5);
         fgColor = isDark ? const Color(0xFFFFD37A) : const Color(0xFFB76E00);
         break;
       case 'dangerous':
-        text = _t(context, '高风险', 'High risk');
+        text = _t(context, 'High Risk', 'High risk');
         bgColor = isDark ? const Color(0xFF4C2225) : const Color(0xFFFFECEC);
         fgColor = isDark ? const Color(0xFFFF9A9A) : const Color(0xFFCC3C3C);
         break;
       default:
-        text = _t(context, '只读', 'Read-only');
+        text = _t(context, 'Read only', 'Read-only');
         bgColor = context.omniPalette.surfaceSecondary;
         fgColor = context.omniPalette.textSecondary;
         break;
@@ -1096,7 +1104,11 @@ class _StorageUsagePageState extends State<StorageUsagePage>
           colorMap[item.id] ?? fallbackColor,
         ),
       ),
-      _PieChartSegment(_t(context, '其他', 'Others'), tailBytes, fallbackColor),
+      _PieChartSegment(
+        _t(context, 'Other', 'Others'),
+        tailBytes,
+        fallbackColor,
+      ),
     ];
   }
 
@@ -1111,12 +1123,16 @@ class _StorageUsagePageState extends State<StorageUsagePage>
       case 'system_storage_stats':
         return _t(
           context,
-          '系统统计（与系统设置更接近）',
+          'System statistics (closer to system settings)',
           'System stats (closer to Settings)',
         );
       case 'filesystem_estimate':
       default:
-        return _t(context, '目录扫描估算', 'Directory scan estimate');
+        return _t(
+          context,
+          'Directory scan estimate',
+          'Directory scan estimate',
+        );
     }
   }
 

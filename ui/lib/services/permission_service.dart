@@ -21,10 +21,10 @@ class PermissionService {
         iconHeight: 32,
         name: LegacyTextLocalizer.isEnglish
             ? 'Accessibility Permission'
-            : '无障碍权限',
+            : 'Accessibility Permission',
         description: LegacyTextLocalizer.isEnglish
             ? 'Observe the screen and perform taps, swipes, and text input'
-            : '读取页面并执行点击、滑动和输入等 GUI 操作',
+            : 'Observe the screen and perform taps, swipes, and text input',
       ),
       kWorkspaceStoragePermissionId => _PermissionDisplaySpec(
         id: kWorkspaceStoragePermissionId,
@@ -33,10 +33,10 @@ class PermissionService {
         iconHeight: 32,
         name: LegacyTextLocalizer.isEnglish
             ? 'Built-in workspace'
-            : '内置 workspace',
+            : 'Built-in workspace',
         description: LegacyTextLocalizer.isEnglish
             ? 'Omnibot maintains `/workspace` internally; public storage permission is usually unnecessary'
-            : 'Omnibot 会在应用内部维护 `/workspace`，通常无需再单独授予公共存储权限',
+            : 'Kinetix AI maintains `/workspace` internally; public storage permission is usually unnecessary',
       ),
       kPublicStoragePermissionId => _PermissionDisplaySpec(
         id: kPublicStoragePermissionId,
@@ -45,10 +45,10 @@ class PermissionService {
         iconHeight: 32,
         name: LegacyTextLocalizer.isEnglish
             ? 'Public Storage Access'
-            : '公共文件访问',
+            : 'Public Storage Access',
         description: LegacyTextLocalizer.isEnglish
             ? 'Allow agent to read/write files in public storage'
-            : '允许 agent 读取和操作安卓公共存储中的文件与文件夹',
+            : 'Allow agent to read/write files in public storage',
       ),
       kShizukuPermissionId => _PermissionDisplaySpec(
         id: kShizukuPermissionId,
@@ -57,10 +57,10 @@ class PermissionService {
         iconHeight: 32,
         name: LegacyTextLocalizer.isEnglish
             ? 'Shizuku Permission'
-            : 'Shizuku 权限',
+            : 'Shizuku Permission',
         description: LegacyTextLocalizer.isEnglish
             ? 'Optional advanced system actions for the agent'
-            : '可选的高级系统能力，用于扩展 agent 的系统级操作边界',
+            : 'Optional advanced system actions for the agent',
       ),
       _ => null,
     };
@@ -316,10 +316,10 @@ class PermissionService {
               iconHeight: 32,
               name: LegacyTextLocalizer.isEnglish
                   ? 'Overlay Permission'
-                  : '悬浮窗权限',
+                  : 'Overlay Permission',
               description: LegacyTextLocalizer.isEnglish
                   ? 'Desktop overlay for quick access'
-                  : '桌面悬浮显示，快速唤起小万',
+                  : 'Desktop overlay for quick access',
               onAuthorize: () async {},
               checkAuthorization: () async => false,
             ),
@@ -330,10 +330,10 @@ class PermissionService {
               iconHeight: 32,
               name: LegacyTextLocalizer.isEnglish
                   ? 'Installed Apps Access'
-                  : '应用列表读取',
+                  : 'Installed Apps Access',
               description: LegacyTextLocalizer.isEnglish
                   ? 'Identify installed apps for app context'
-                  : '识别已安装应用并提供应用上下文',
+                  : 'Identify installed apps for app context',
               onAuthorize: () async {},
               checkAuthorization: () async => false,
             ),
@@ -344,10 +344,10 @@ class PermissionService {
               iconHeight: 32,
               name: LegacyTextLocalizer.isEnglish
                   ? 'Shizuku Permission'
-                  : 'Shizuku 权限',
+                  : 'Shizuku Permission',
               description: LegacyTextLocalizer.isEnglish
                   ? 'Optional advanced system actions for the agent'
-                  : '可选的高级系统能力，用于扩展 agent 的系统级操作边界',
+                  : 'Optional advanced system actions for the agent',
               onAuthorize: () async {},
               checkAuthorization: () async => false,
             ),

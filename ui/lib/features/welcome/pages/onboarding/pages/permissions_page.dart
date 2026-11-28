@@ -42,40 +42,48 @@ class OnboardingPermissionsPage extends StatelessWidget {
         _PermissionRow(
           tapKey: const ValueKey('tutorial-permission-battery'),
           icon: LucideIcons.batteryCharging,
-          title: onbTr(context, '后台运行权限', 'Background running'),
+          title: onbTr(
+            context,
+            'Background run permission',
+            'Background running',
+          ),
           subtitle: onbTr(
             context,
             '减少系统回收，让消息、定时任务和本机服务在后台稳定继续。',
             'Reduce system cleanup so messages, scheduled tasks, and local services can continue reliably.',
           ),
           granted: controller.backgroundRunning,
-          actionLabel: onbTr(context, '去开启', 'Enable'),
+          actionLabel: onbTr(context, 'Enable', 'Enable'),
           onTap: controller.openBatterySettings,
         ),
         _PermissionRow(
           tapKey: const ValueKey('tutorial-permission-overlay'),
           icon: LucideIcons.pictureInPicture2,
-          title: onbTr(context, '悬浮窗权限', 'Floating window'),
+          title: onbTr(context, 'Overlay Permission', 'Floating window'),
           subtitle: onbTr(
             context,
             '允许小万在其他应用上方显示宠物、半屏聊天和任务提醒。',
             'Allow Kinetix AI to show the pet, half-screen chat, and task reminders above other apps.',
           ),
           granted: controller.overlay,
-          actionLabel: onbTr(context, '去开启', 'Enable'),
+          actionLabel: onbTr(context, 'Enable', 'Enable'),
           onTap: controller.openOverlaySettings,
         ),
         _PermissionRow(
           tapKey: const ValueKey('tutorial-permission-apps'),
           icon: LucideIcons.layoutGrid,
-          title: onbTr(context, '应用列表读取', 'Installed apps access'),
+          title: onbTr(
+            context,
+            'Installed Apps Access',
+            'Installed apps access',
+          ),
           subtitle: onbTr(
             context,
             '用于识别设备已安装应用，并提供应用上下文。',
             'Used to identify installed apps and provide app context.',
           ),
           granted: controller.installedApps,
-          actionLabel: onbTr(context, '去开启', 'Enable'),
+          actionLabel: onbTr(context, 'Enable', 'Enable'),
           onTap: controller.openInstalledAppsSettings,
         ),
         const SizedBox(height: 26),
@@ -91,13 +99,13 @@ class OnboardingPermissionsPage extends StatelessWidget {
             'Allow Kinetix AI to read and manage files in shared device storage for file tasks and downloads.',
           ),
           granted: controller.publicStorage,
-          actionLabel: onbTr(context, '去开启', 'Enable'),
+          actionLabel: onbTr(context, 'Enable', 'Enable'),
           onTap: controller.openStorageSettings,
         ),
         _PermissionRow(
           tapKey: const ValueKey('tutorial-permission-shizuku'),
           icon: LucideIcons.shieldPlus,
-          title: onbTr(context, 'Shizuku 权限', 'Shizuku access'),
+          title: onbTr(context, 'Shizuku Permission', 'Shizuku access'),
           subtitle: controller.shizukuStatus.localizedGuide,
           granted: controller.shizukuStatus.isGranted,
           actionLabel: controller.shizukuStatus.localizedStatusLabel,
@@ -362,7 +370,11 @@ class _NotificationRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      onbTr(context, '接收消息通知', 'Receive notifications'),
+                      onbTr(
+                        context,
+                        'Receive message notifications',
+                        'Receive notifications',
+                      ),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: palette.textPrimary,
                         fontWeight: FontWeight.w600,

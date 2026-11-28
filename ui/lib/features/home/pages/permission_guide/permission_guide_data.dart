@@ -60,25 +60,25 @@ class PermissionGuideRepository {
   static const List<PermissionGuideBrandInfo> brands = [
     PermissionGuideBrandInfo(
       id: 'huawei',
-      name: '华为',
+      name: 'Huawei',
       osLabel: 'HarmonyOS 4.0',
       aliases: ['huawei'],
     ),
     PermissionGuideBrandInfo(
       id: 'honor',
-      name: '荣耀',
+      name: 'Honor',
       osLabel: 'MagicOS 8.0',
       aliases: ['honor', 'honour'],
     ),
     PermissionGuideBrandInfo(
       id: 'xiaomi',
-      name: '小米',
+      name: 'Xiaomi',
       osLabel: 'HyperOS 2.0',
       aliases: ['xiaomi', 'redmi'],
     ),
     PermissionGuideBrandInfo(
       id: 'oppo',
-      name: 'OPPO / 一加 / realme',
+      name: 'OPPO / OnePlus / realme',
       osLabel: 'ColorOS 16',
       aliases: ['oppo', 'oneplus', 'realme'],
     ),
@@ -90,13 +90,13 @@ class PermissionGuideRepository {
     ),
     PermissionGuideBrandInfo(
       id: 'meizu',
-      name: '魅族',
+      name: 'Meizu',
       osLabel: 'Flyme 10',
       aliases: ['meizu', '魅族'],
     ),
     PermissionGuideBrandInfo(
       id: 'other',
-      name: '其他品牌',
+      name: 'Other brands',
       osLabel: 'Android',
       aliases: [],
     ),
@@ -105,175 +105,213 @@ class PermissionGuideRepository {
   static const List<PermissionGuideTopicInfo> _topics = [
     PermissionGuideTopicInfo(
       id: 'overlay',
-      title: '悬浮窗权限',
-      subtitle: '允许小万显示在其他应用上层，便于随时唤起。',
+      title: 'Overlay Permission',
+      subtitle: 'Allow Kinetix AI to appear over other apps for quick access.',
       iconPath: 'assets/welcome/permission_overlay.svg',
       openMethod: 'openOverlaySettings',
       brandSteps: {
         'oppo': [
           PermissionGuideStep(
-            title: '点击“悬浮窗权限”',
-            description: '在小万的权限引导页点击该权限，系统会跳转到对应设置页。',
+            title: 'Open the overlay permission settings',
+            description:
+                'Tap this permission in Kinetix AI to open the corresponding Android settings.',
           ),
           PermissionGuideStep(
-            title: '选择“小万”',
-            description: '在“显示在其他应用的上层”列表中找到并点击小万。',
+            title: 'Select Kinetix AI',
+            description: 'Find Kinetix AI in the Display over other apps list.',
           ),
           PermissionGuideStep(
-            title: '打开“在其他应用上方显示”开关',
-            description: '开启后小万才能稳定显示在前台。',
+            title: 'Enable Display over other apps',
+            description:
+                'This allows the floating assistant to appear above other apps.',
           ),
         ],
         'huawei': [
           PermissionGuideStep(
-            title: '点击“悬浮窗权限”',
-            description: '在小万的权限引导页点击该权限，系统会跳转到对应设置页。',
+            title: 'Open the overlay permission settings',
+            description:
+                'Tap this permission in Kinetix AI to open the corresponding Android settings.',
           ),
           PermissionGuideStep(
-            title: '找到“小万”',
-            description: '在悬浮窗管理列表中找到小万并开启权限。',
+            title: 'Find Kinetix AI',
+            description:
+                'Find Kinetix AI in the floating-window manager and allow access.',
           ),
         ],
         'honor': [
           PermissionGuideStep(
-            title: '点击“悬浮窗权限”',
-            description: '在小万的权限引导页点击该权限，系统会跳转到设置页。',
+            title: 'Open the overlay permission settings',
+            description:
+                'Tap this permission in Kinetix AI to open Android settings.',
           ),
-          PermissionGuideStep(title: '开启悬浮窗权限', description: '找到小万，打开悬浮窗开关。'),
+          PermissionGuideStep(
+            title: 'Allow overlay access',
+            description: 'Find Kinetix AI and enable floating windows.',
+          ),
         ],
         'xiaomi': [
           PermissionGuideStep(
-            title: '点击“悬浮窗权限”',
-            description: '在小万的权限引导页点击该权限，系统会跳转到设置页。',
+            title: 'Open the overlay permission settings',
+            description:
+                'Tap this permission in Kinetix AI to open Android settings.',
           ),
           PermissionGuideStep(
-            title: '开启悬浮窗权限',
-            description: '找到小万，打开“显示悬浮窗”开关。',
+            title: 'Allow overlay access',
+            description: 'Find Kinetix AI and enable Show floating windows.',
           ),
         ],
         'vivo': [
           PermissionGuideStep(
-            title: '点击“悬浮窗权限”',
-            description: '在小万的权限引导页点击该权限，系统会跳转到设置页。',
+            title: 'Open the overlay permission settings',
+            description:
+                'Tap this permission in Kinetix AI to open Android settings.',
           ),
           PermissionGuideStep(
-            title: '允许显示在其他应用上层',
-            description: '找到小万，开启悬浮窗权限。',
+            title: 'Allow display over other apps',
+            description: 'Find Kinetix AI and allow overlay access.',
           ),
         ],
         'other': [
-          PermissionGuideStep(title: '打开系统设置', description: '进入手机“设置”应用。'),
-          PermissionGuideStep(title: '进入应用管理', description: '找到“应用”或“应用管理”入口。'),
           PermissionGuideStep(
-            title: '开启悬浮窗权限',
-            description: '找到小万，在权限设置中开启“悬浮窗”或“显示在其他应用上层”。',
+            title: 'Open Android settings',
+            description: 'Open the Settings app on your phone.',
+          ),
+          PermissionGuideStep(
+            title: 'Open app management',
+            description: 'Look for Apps or App management.',
+          ),
+          PermissionGuideStep(
+            title: 'Allow overlay access',
+            description:
+                'Select Kinetix AI, then allow Floating windows or Display over other apps.',
           ),
         ],
       },
     ),
     PermissionGuideTopicInfo(
       id: 'battery',
-      title: '后台运行 / 电池优化',
-      subtitle: '防止系统过早回收小万，保证后台运行和唤起稳定性。',
+      title: 'Background activity & battery optimization',
+      subtitle:
+          'Review power restrictions if background tasks stop unexpectedly. Allowing background activity can increase battery use.',
       iconPath: 'assets/welcome/permission_battery.svg',
       openMethod: 'openBatteryOptimizationSettings',
       supportedBrands: {'oppo', 'xiaomi', 'vivo', 'meizu', 'other'},
       brandSteps: {
         'oppo': [
-          PermissionGuideStep(title: '打开设置', description: '进入手机“设置”应用。'),
           PermissionGuideStep(
-            title: '进入“电池”设置',
-            description: '在设置页面中找到并点击“电池”选项。',
+            title: 'Open Settings',
+            description: 'Open the Settings app on your phone.',
           ),
           PermissionGuideStep(
-            title: '点击“更多电池设置”',
-            description: '向下滑动，找到“更多电池设置”选项。',
+            title: 'Open Battery settings',
+            description: 'Find and tap Battery in Android settings.',
           ),
           PermissionGuideStep(
-            title: '进入“优化应用电量使用”',
-            description: '点击“优化应用电量使用”进入应用列表。',
+            title: 'Open More battery settings',
+            description: 'Scroll to More battery settings.',
           ),
           PermissionGuideStep(
-            title: '设置小万为“不优化”',
-            description: '找到小万，将其设置为“不优化”，系统就不会轻易限制后台运行。',
+            title: 'Open app battery optimization',
+            description: 'Open Optimize battery use to see the app list.',
+          ),
+          PermissionGuideStep(
+            title: 'Set Kinetix AI to Not optimized',
+            description:
+                'Select Kinetix AI and choose Not optimized to reduce background restrictions.',
           ),
         ],
         'xiaomi': [
-          PermissionGuideStep(title: '打开设置', description: '进入手机“设置”应用。'),
           PermissionGuideStep(
-            title: '进入“应用设置”',
-            description: '点击“应用设置”并继续进入“应用管理”。',
+            title: 'Open Settings',
+            description: 'Open the Settings app on your phone.',
           ),
-          PermissionGuideStep(title: '找到小万', description: '在应用列表中找到并点击小万。'),
           PermissionGuideStep(
-            title: '设置“省电策略”',
-            description: '点击“省电策略”，选择“无限制”。',
+            title: 'Open app settings',
+            description: 'Tap App settings, then Manage apps.',
+          ),
+          PermissionGuideStep(
+            title: 'Find Kinetix AI',
+            description: 'Find and select Kinetix AI in the app list.',
+          ),
+          PermissionGuideStep(
+            title: 'Review Battery saver',
+            description:
+                'Tap Battery saver and choose No restrictions if background access is needed.',
           ),
         ],
         'vivo': [
-          PermissionGuideStep(title: '打开设置', description: '进入手机“设置”应用。'),
           PermissionGuideStep(
-            title: '进入“电池”设置',
-            description: '点击“电池”，再进入“后台耗电管理”。',
+            title: 'Open Settings',
+            description: 'Open the Settings app on your phone.',
           ),
           PermissionGuideStep(
-            title: '设置小万为“允许高耗电”',
-            description: '找到小万，选择“允许高耗电后台运行”。',
+            title: 'Open Battery settings',
+            description:
+                'Tap Battery, then Background power consumption management.',
+          ),
+          PermissionGuideStep(
+            title: 'Allow background power use for Kinetix AI',
+            description:
+                'Find Kinetix AI and allow background activity. This may increase battery use.',
           ),
         ],
         'other': [
-          PermissionGuideStep(title: '打开系统设置', description: '进入手机“设置”应用。'),
           PermissionGuideStep(
-            title: '找到电池或电量管理',
-            description: '查找“电池”“电量管理”或“后台管理”。',
+            title: 'Open Android settings',
+            description: 'Open the Settings app on your phone.',
           ),
           PermissionGuideStep(
-            title: '允许后台运行',
-            description: '找到小万，设置为后台允许运行、不优化或无限制，建议同时检查自启动权限。',
+            title: 'Find battery or power management',
+            description:
+                'Look for Battery, Power management, or Background activity.',
+          ),
+          PermissionGuideStep(
+            title: 'Allow background running',
+            description:
+                'Find Kinetix AI and allow background activity or remove optimization. Review autostart permissions too.',
           ),
         ],
       },
     ),
     PermissionGuideTopicInfo(
       id: 'appLaunch',
-      title: '应用启动管理',
-      subtitle: '华为 / 荣耀机型常见的额外保活设置，建议和后台运行权限一起检查。',
+      title: 'App launch management',
+      subtitle:
+          'Huawei and Honor devices may also restrict app launches. Review these settings if background tasks are interrupted.',
       iconPath: 'assets/welcome/permission_autostart.svg',
       openMethod: 'openAutoStartSettings',
       supportedBrands: {'huawei', 'honor'},
       brandSteps: {
         'huawei': [
           PermissionGuideStep(
-            title: '打开设置',
-            description: '进入手机“设置”应用。',
-            imageAssetPath: 'assets/welcome/auto_start_guide_1.png',
+            title: 'Open Settings',
+            description: 'Open the Settings app on your phone.',
           ),
           PermissionGuideStep(
-            title: '搜索“应用启动管理”',
-            description: '通过搜索或在“应用和服务”里找到“应用启动管理”。',
-            imageAssetPath: 'assets/welcome/auto_start_guide_2.png',
+            title: 'Search for App launch management',
+            description:
+                'Search for App launch management or look under Apps & services.',
           ),
           PermissionGuideStep(
-            title: '将小万设为手动管理',
-            description: '关闭自动管理，并开启允许自启动、允许关联启动、允许后台活动。',
-            imageAssetPath: 'assets/welcome/auto_start_guide_3.png',
+            title: 'Manage Kinetix AI manually',
+            description:
+                'Disable automatic management, then allow autostart, secondary launch, and background activity as needed.',
           ),
         ],
         'honor': [
           PermissionGuideStep(
-            title: '打开设置',
-            description: '进入手机“设置”应用。',
-            imageAssetPath: 'assets/welcome/auto_start_guide_1.png',
+            title: 'Open Settings',
+            description: 'Open the Settings app on your phone.',
           ),
           PermissionGuideStep(
-            title: '搜索“应用启动管理”',
-            description: '通过搜索或在系统管理入口中找到“应用启动管理”。',
-            imageAssetPath: 'assets/welcome/auto_start_guide_2.png',
+            title: 'Search for App launch management',
+            description:
+                'Search for App launch management in Android settings.',
           ),
           PermissionGuideStep(
-            title: '关闭自动管理并全部放开',
-            description: '找到小万后关闭自动管理，确保所有后台活动相关开关都已开启。',
-            imageAssetPath: 'assets/welcome/auto_start_guide_3.png',
+            title: 'Review manual launch permissions',
+            description:
+                'Select Kinetix AI, disable automatic management, and allow the background activity required by your tasks.',
           ),
         ],
       },

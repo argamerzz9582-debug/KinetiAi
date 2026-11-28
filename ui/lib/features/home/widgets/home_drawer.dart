@@ -261,11 +261,9 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
     super.initState();
     if (widget.conversationSidebar) _homeFilter = _HomeConversationFilter.all;
     if (widget.homePage) {
-      unawaited(AppUpdateService.initialize());
       unawaited(_syncPetOverlayState());
       _homeAppLifecycleListener = AppLifecycleListener(
         onResume: () {
-          unawaited(AppUpdateService.refreshIfNeeded());
           unawaited(_syncPetOverlayState());
         },
       );

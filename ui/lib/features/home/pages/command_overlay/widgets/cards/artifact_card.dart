@@ -75,7 +75,7 @@ class ArtifactCard extends StatelessWidget {
                       mimeType: mimeType,
                     );
                   },
-                  child: const Text('保存'),
+                  child: const Text('Save'),
                 ),
             ],
           ),

@@ -217,7 +217,9 @@ class _AppBackgroundPreviewState extends State<AppBackgroundPreview> {
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
-                          LegacyTextLocalizer.isEnglish ? 'Drag or pinch to zoom' : '拖动与双指缩放图片',
+                          LegacyTextLocalizer.isEnglish
+                              ? 'Drag or pinch to zoom'
+                              : 'Drag or pinch to zoom',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -551,7 +553,9 @@ class _BackgroundLoadFailurePlaceholder extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
-          LegacyTextLocalizer.isEnglish ? 'Image load failed' : '图片加载失败',
+          LegacyTextLocalizer.isEnglish
+              ? 'Image load failed'
+              : 'Failed to load image',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 12,

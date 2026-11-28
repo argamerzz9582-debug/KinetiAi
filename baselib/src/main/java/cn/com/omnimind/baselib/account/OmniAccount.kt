@@ -27,6 +27,13 @@ object OmniAccount {
         cloudServiceAccessProvider: () -> CloudServiceAccessState =
             CloudServiceAccessState::allowedByDefault,
     ) {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            configuredBaseUrl = ""
+            configuredPlatformGatewayUrl = ""
+            configuredRepository = null
+            configuredCloudServiceAccessProvider = CloudServiceAccessState::allowedByDefault
+            return
+        }
         configuredCloudServiceAccessProvider = cloudServiceAccessProvider
         val normalized = baseUrl.trim().takeIf(String::isNotEmpty)?.let {
             OfficialEndpointSecurity.normalizeBaseUrl(

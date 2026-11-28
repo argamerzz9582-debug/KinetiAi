@@ -205,7 +205,7 @@ class _ResultDialogState extends State<_ResultDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('关闭'),
+          child: const Text('Off'),
         ),
       ],
     );

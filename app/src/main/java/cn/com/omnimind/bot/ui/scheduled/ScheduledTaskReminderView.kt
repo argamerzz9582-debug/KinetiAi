@@ -103,7 +103,7 @@ class ScheduledTaskReminderView @JvmOverloads constructor(
         }
 
         val cancelButton = TextView(context).apply {
-            text = t("取消", "Cancel")
+            text = t("Cancel", "Cancel")
             textSize = 12f
             setTextColor(0xFF6B6B6B.toInt())
             setPadding(12.dpToPx(), 6.dpToPx(), 12.dpToPx(), 6.dpToPx())

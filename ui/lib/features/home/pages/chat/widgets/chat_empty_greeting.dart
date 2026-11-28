@@ -8,14 +8,14 @@ import 'package:ui/services/home_greeting_settings_service.dart';
 import 'package:ui/theme/theme_context.dart';
 
 const List<String> _kChatGreetingWordsZh = <String>[
-  '聊天',
-  '执行',
+  'Chat',
+  'Execute',
   '构建',
   '探索',
   '规划',
-  '总结',
+  'Summary',
   '检索',
-  '记忆',
+  'Memory',
 ];
 
 const List<String> _kChatGreetingWordsEn = <String>[
@@ -66,12 +66,12 @@ class ChatEmptyGreeting extends StatelessWidget {
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final resolvedAgentName = agentName?.trim() ?? '';
     final displayAgentName = resolvedAgentName.isEmpty
-        ? (isEnglish ? 'Kinetix AI' : '小万')
+        ? ('Kinetix AI')
         : resolvedAgentName;
     final headline = isEnglish
         ? "Hi 👋, I'm $displayAgentName"
         : '你好👋，我是$displayAgentName';
-    final prefix = isEnglish ? 'I can help you' : '我可以帮助你';
+    final prefix = 'I can help you';
     final workspaceName = agentWorkspaceName?.trim() ?? '';
     final useAgentWorkspaceGreeting = workspaceName.isNotEmpty;
     final words = isEnglish ? _kChatGreetingWordsEn : _kChatGreetingWordsZh;
@@ -161,10 +161,7 @@ class ChatEmptyGreeting extends StatelessWidget {
                         spacing: 5,
                         runSpacing: 2,
                         children: [
-                          Text(
-                            isEnglish ? 'What can we do in' : '可以在',
-                            style: helperStyle,
-                          ),
+                          Text('What can we do in', style: helperStyle),
                           _AgentWorkspaceNameButton(
                             label: workspaceName,
                             style: keywordStyle,

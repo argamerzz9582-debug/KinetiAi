@@ -44,13 +44,30 @@ The downloader is a file/network service, not another chat controller or Agent l
 
 ## Compatibility decisions
 
-The Android application ID/namespace, Kotlin package names, Flutter module identifiers, MethodChannel names, database schemas, provider IDs, chat IDs, and existing preference keys are intentionally unchanged.
+The Android application ID is now **`ai.kinetix.app`**. Flutter module IDs are `ai.kinetix.flutter` and `ai.kinetix.flutterModule`. This is a separate installation/private-storage sandbox, not an in-place upstream update. Upstream Room/MMKV/preferences/credentials/model files are not automatically imported. Android backup is disabled. Use your own trusted signing configuration; no upstream signing identity is implied.
 
-Changing the Android application ID creates a separate private-storage sandbox. It does not preserve existing Room/MMKV/preferences/model files automatically. Shipping a new ID requires a separately implemented, tested export/import migration and release/signing plan. Renaming binding identifiers without that plan would break the requested compatibility.
+Kotlin namespaces, class names, MethodChannel names, database schemas, provider IDs, and plugin/protocol IDs are retained to keep native bindings and ACP ownership intact. Host-package privilege protection now recognizes the new application ID, including its force-stop command guard.
 
-Existing provider credentials remain owned by `ModelProviderSecretStore` and its encrypted storage. The new model service takes no provider API key. Hugging Face tokens/gated models are not supported; arbitrary query parameters are rejected so credentials are not written into resume metadata.
+Existing provider credentials remain owned by `ModelProviderSecretStore` and its encrypted storage. The model file service takes no provider API key. Hugging Face tokens/gated models are not supported; arbitrary query parameters are rejected so credentials are not written into resume metadata.
 
-Upstream update/distribution/documentation endpoints have not been retargeted to an invented Kinetix service. They require an explicit release decision before publishing a fork.
+### Upstream service separation
+
+- Inherited vendor Gradle/environment URL and credential overrides cannot reactivate account, managed-cloud, updater, image-service defaults, or bundled provider bootstrap.
+- Native account initialization deliberately leaves the vendor repository unconfigured; existing BYOK resolution remains available. No fake authenticated identity is substituted.
+- Startup no longer checks an account or minimum-version policy. Old account links lead to local workspace/provider settings. Embedded legacy auth surfaces explain the personal-provider setup rather than collect passwords.
+- Na is retired using the existing catalog migration, not reassigned to another conversation owner. Reception stops at startup and its runtime refuses new connections.
+- Periodic updater scheduling, silent/manual checks, cached update banners, and both native/Dart APK-install entry points are disabled. Legacy scheduled update work is cancelled. Updater device-stat reporting is no longer reached through these paths.
+- Vendor feedback and model-catalog endpoints have no defaults. Optional self-hosted HTTPS feedback/catalog endpoints must use `KINETIX_FEEDBACK_API_URL` / `KINETIX_MODELS_CATALOG_URL`; known upstream endpoints are rejected. No feedback upload UI is exposed in the personal build.
+- Remote plugin catalog refresh/overlay and official skills synchronization are disabled. Required runtime plugins use checked-in packaged sources; removed remote URLs and their paired checksums cannot invalidate runtime-spec validation. Packaged archives are checksum-checked by repository tests.
+- Every currently detected native OkHttp builder in app/baselib/assists has an initial-URL interceptor, redirect/network interceptor, and vendor-host DNS guard. Tests cover the fixed identity, known hosts/repository paths, trailing-dot/case handling, and independent provider URLs.
+
+**Boundary:** this is not an OS firewall, strict Offline Only chat policy, or a network-capture certification. Dart provider integrations, webviews, user terminal commands, third-party scripts, explicitly requested downloads, LAN bridges, and chosen providers can access the network. No claim is made that every indirect transport or subprocess has been sandboxed. Source-only checks cannot establish that no packet reaches a vendor; perform a cold-start/network capture and native integration tests before shipping.
+
+### Personal workspace and About
+
+The old account/quota landing screen is replaced by a responsive device-local workspace: editable display name/avatar, persisted haptic preferences with save errors, model-provider configuration, GGUF library, storage, and local logs. About exposes actual device-reported version (or an honest unavailable state), copyable app identity, privacy boundaries, local diagnostics, and licenses. It has no upstream documentation/update/beta/distribution actions.
+
+Fallback raster launcher assets and the default assistant avatar now use the cyan/violet K mark. Permission guidance is English text rather than bundled Chinese settings screenshots. Original licensing notices are bundled verbatim and registered with Flutter's license registry; original-language legal content is intentionally preserved rather than rewritten as product copy.
 
 ## What already existed (not newly implemented or re-certified)
 
@@ -83,7 +100,7 @@ python3 scripts/audit_kinetix_localization.py --scope repository --json
 
 The `reports/` directory is ignored by Git. The full strict audit is expected to exit nonzero while findings remain.
 
-At the time of this change, the runtime inventory reports **11,036 lines containing Han characters across 507 files**. These include hardcoded UI, native tools, legacy catalogs, comments, sample text, and terminal resources. English defaults do **not** prove there are no Chinese screens or error paths. The complete zero-Chinese requirement is unfulfilled.
+The earlier foundation inventory reported **11,036 lines containing Han characters across 507 files**. This pass translated roughly 2,400 literal occurrences, synchronized legacy ARB/generated locale catalogs with English, translated permission instructions, and removed obsolete account UI. Run the audit above for the current exact count (also recorded in `docs/kinetix-personal-validation.md`). These include hardcoded UI, native tools, legacy catalogs, comments, sample text, and terminal resources. English defaults do **not** prove there are no Chinese screens or error paths. The complete zero-Chinese requirement is unfulfilled.
 
 The audit checks both literal Han characters and `\\u`/`\\U` escaped literals. It does not silently exempt old files. Han text can also be Japanese, protocol fixtures, user examples, punctuation handling, or attribution; each finding needs contextual review. Do not corrupt user input, remove Unicode support, translate persisted protocol keys, or erase attribution just to make a scan pass.
 

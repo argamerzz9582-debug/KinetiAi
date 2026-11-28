@@ -262,7 +262,7 @@ object ManualRecordingControlOverlay {
     fun offerInput(target: ManualInputTarget) {
         if (target.password) {
             showTransientStatus(
-                localizedText("密码输入不录制", "Password input is not recorded"),
+                localizedText("Password input is not recorded", "Password input is not recorded"),
                 1_400L,
             )
             return
@@ -396,7 +396,7 @@ object ManualRecordingControlOverlay {
         })
         val title = TextView(context).apply {
             tag = "manual_recording_title"
-            text = localizedText(context, "录制", "Record")
+            text = localizedText(context, "Recording", "Record")
             setTextColor(Color.WHITE)
             textSize = 11f
             typeface = Typeface.DEFAULT_BOLD
@@ -405,10 +405,10 @@ object ManualRecordingControlOverlay {
         }
         val pauseButton = TextView(context).apply {
             tag = "manual_recording_pause_action"
-            text = localizedText(context, "暂停", "Pause")
+            text = localizedText(context, "Pause", "Pause")
             contentDescription = localizedText(
                 context,
-                "暂停手动录制",
+                "Pause manual recording",
                 "Pause manual recording",
             )
             setTextColor(Color.WHITE)
@@ -497,7 +497,7 @@ object ManualRecordingControlOverlay {
         }
         val cancelButton = TextView(context).apply {
             tag = "manual_recording_cancel_action"
-            text = localizedText(context, "取消", "Cancel")
+            text = localizedText(context, "Cancel", "Cancel")
             contentDescription = localizedText(
                 context,
                 "取消手动录制",
@@ -522,7 +522,7 @@ object ManualRecordingControlOverlay {
         }
         val finishButton = TextView(context).apply {
             tag = "manual_recording_finish_action"
-            text = localizedText(context, "完成", "Finish")
+            text = localizedText(context, "Done", "Finish")
             contentDescription = localizedText(
                 context,
                 "结束手动录制",
@@ -664,7 +664,7 @@ object ManualRecordingControlOverlay {
                     localizedText(context, "按回车", "Press Enter"),
                     localizedText(context, "按返回", "Press Back"),
                     localizedText(context, "回到桌面", "Go Home"),
-                    localizedText(context, "等待", "Wait"),
+                    localizedText(context, "Wait", "Wait"),
                 )
                 val dialog = AlertDialog.Builder(context)
                     .setTitle(localizedText(context, "补录动作", "Add action"))
@@ -674,7 +674,7 @@ object ManualRecordingControlOverlay {
                                 inputTarget?.password == true -> finishManualActionDialog(
                                     localizedText(
                                         context,
-                                        "密码输入不录制",
+                                        "Password input is not recorded",
                                         "Password input is not recorded",
                                     ),
                                 )
@@ -687,7 +687,7 @@ object ManualRecordingControlOverlay {
                             else -> finishManualActionDialog()
                         }
                     }
-                    .setNegativeButton(localizedText(context, "取消", "Cancel")) { _, _ ->
+                    .setNegativeButton(localizedText(context, "Cancel", "Cancel")) { _, _ ->
                         finishManualActionDialog()
                     }
                     .create()
@@ -731,11 +731,11 @@ object ManualRecordingControlOverlay {
                 } ?: localizedText(context, "输入文字", "Enter text"),
             )
             .setView(input)
-            .setPositiveButton(localizedText(context, "输入", "Enter"), null)
+            .setPositiveButton(localizedText(context, "Input", "Enter"), null)
             .setNeutralButton(localizedText(context, "输入并回车", "Enter and submit"), null)
             .setNegativeButton(
                 if (inputTarget == null) {
-                    localizedText(context, "取消", "Cancel")
+                    localizedText(context, "Cancel", "Cancel")
                 } else {
                     localizedText(context, "仅保留点击", "Keep tap only")
                 },
@@ -788,7 +788,7 @@ object ManualRecordingControlOverlay {
             .setTitle("wait")
             .setView(input)
             .setPositiveButton(localizedText(context, "执行并记录", "Run and record"), null)
-            .setNegativeButton(localizedText(context, "取消", "Cancel")) { _, _ ->
+            .setNegativeButton(localizedText(context, "Cancel", "Cancel")) { _, _ ->
                 finishManualActionDialog()
             }
             .create()
@@ -862,7 +862,7 @@ object ManualRecordingControlOverlay {
                             draft = text,
                             errorMessage = localizedText(
                                 context,
-                                "输入失败，内容已保留，请重试",
+                                "Input failed. Text was kept; try again.",
                                 "Input failed. Text was kept; try again.",
                             ),
                         )
@@ -870,18 +870,18 @@ object ManualRecordingControlOverlay {
                     !recorded -> finishManualActionDialog(
                         localizedText(
                             context,
-                            "输入失败：未找到可用输入框",
+                            "Input failed: no usable input field",
                             "Input failed: no usable input field",
                         ),
                     )
                     !enterRecorded -> finishManualActionDialog(
-                        localizedText(context, "文字已输入，回车失败", "Text entered; submit failed"),
+                        localizedText(context, "Text entered; submit failed", "Text entered; submit failed"),
                     )
                     pressEnter -> finishManualActionDialog(
-                        localizedText(context, "已输入并回车", "Text entered and submitted"),
+                        localizedText(context, "Text entered and submitted", "Text entered and submitted"),
                     )
                     else -> finishManualActionDialog(
-                        localizedText(context, "已输入", "Text entered"),
+                        localizedText(context, "Text entered", "Text entered"),
                     )
                 }
             }
@@ -1157,25 +1157,25 @@ object ManualRecordingControlOverlay {
             .map { container.getChildAt(it) }
             .firstOrNull { it.tag == "manual_recording_cancel_action" } as? TextView
         title?.text = when (state) {
-            State.PREPARING -> localizedText(context, "准备", "Preparing")
-            State.READY -> localizedText(context, "待机", "Ready")
-            State.RECORDING -> localizedText(context, "录制", "Recording")
-            State.PAUSED -> localizedText(context, "暂停", "Paused")
+            State.PREPARING -> localizedText(context, "Preparing", "Preparing")
+            State.READY -> localizedText(context, "Ready", "Ready")
+            State.RECORDING -> localizedText(context, "Recording", "Recording")
+            State.PAUSED -> localizedText(context, "Pause", "Paused")
         }
         pauseButton?.apply {
             visibility = if (state == State.PREPARING) View.GONE else View.VISIBLE
             isEnabled = state != State.PREPARING
             text = when (state) {
-                State.PREPARING -> localizedText(context, "暂停", "Pause")
-                State.READY -> localizedText(context, "开始", "Start")
-                State.RECORDING -> localizedText(context, "暂停", "Pause")
-                State.PAUSED -> localizedText(context, "继续", "Resume")
+                State.PREPARING -> localizedText(context, "Pause", "Pause")
+                State.READY -> localizedText(context, "Start", "Start")
+                State.RECORDING -> localizedText(context, "Pause", "Pause")
+                State.PAUSED -> localizedText(context, "Continue", "Resume")
             }
             contentDescription = when (state) {
-                State.PREPARING -> localizedText(context, "暂停手动录制", "Pause manual recording")
-                State.READY -> localizedText(context, "开始手动录制", "Start manual recording")
-                State.RECORDING -> localizedText(context, "暂停手动录制", "Pause manual recording")
-                State.PAUSED -> localizedText(context, "继续手动录制", "Resume manual recording")
+                State.PREPARING -> localizedText(context, "Pause manual recording", "Pause manual recording")
+                State.READY -> localizedText(context, "Start manual recording", "Start manual recording")
+                State.RECORDING -> localizedText(context, "Pause manual recording", "Pause manual recording")
+                State.PAUSED -> localizedText(context, "Resume manual recording", "Resume manual recording")
             }
         }
         manualActionButton?.apply {
@@ -1191,13 +1191,13 @@ object ManualRecordingControlOverlay {
         cancelButton?.apply {
             visibility = View.VISIBLE
             isEnabled = true
-            text = localizedText(context, "取消", "Cancel")
+            text = localizedText(context, "Cancel", "Cancel")
             contentDescription = localizedText(context, "取消手动录制", "Cancel manual recording")
         }
         button?.apply {
             visibility = if (state == State.PREPARING) View.GONE else View.VISIBLE
             isEnabled = state != State.PREPARING
-            text = localizedText(context, "完成", "Finish")
+            text = localizedText(context, "Done", "Finish")
             contentDescription = localizedText(
                 context,
                 "完成并保存手动录制",

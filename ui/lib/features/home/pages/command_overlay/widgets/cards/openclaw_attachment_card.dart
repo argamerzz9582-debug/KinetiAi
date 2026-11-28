@@ -146,7 +146,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
                       size: 16,
                     ),
                     label: Text(
-                      _saved ? '已保存' : (_downloading ? '保存中' : '下载保存'),
+                      _saved ? 'Saved' : (_downloading ? '保存中' : '下载保存'),
                     ),
                   ),
                 ],

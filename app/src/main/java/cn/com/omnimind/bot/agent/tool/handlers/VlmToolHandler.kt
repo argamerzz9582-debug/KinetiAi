@@ -137,7 +137,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
             }
             val content = firstNonBlank(result["finished_content"])
             if (doneReason == "waiting_input") {
-                val question = content.ifBlank { "请提供继续执行所需的信息。" }
+                val question = content.ifBlank { "Please provide the information required to continue." }
                 return ToolExecutionResult.Error(
                     OmniVlmPlugin.RUN_LOG_TOOL,
                     "视觉任务需要额外输入，当前未提供交互通道：$question",

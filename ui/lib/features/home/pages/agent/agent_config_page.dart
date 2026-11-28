@@ -408,7 +408,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text(_text('Cancel', 'Cancel')),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -416,7 +416,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
               foregroundColor: const Color(0xFFE05252),
             ),
             onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(_text('删除', 'Delete')),
+            child: Text(_text('Delete', 'Delete')),
           ),
         ],
       ),
@@ -830,7 +830,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           minLines: 5,
           maxLines: 10,
           decoration: InputDecoration(
-            labelText: _text('环境变量', 'Environment variables'),
+            labelText: _text('Environment variables', 'Environment variables'),
             hintText: 'KEY=VALUE',
           ),
         ),
@@ -886,10 +886,7 @@ class _ErrorState extends StatelessWidget {
           children: [
             Text(error, textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            FilledButton(
-              onPressed: onRetry,
-              child: Text(english ? 'Retry' : '重试'),
-            ),
+            FilledButton(onPressed: onRetry, child: Text('Retry')),
           ],
         ),
       ),

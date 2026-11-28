@@ -497,6 +497,9 @@ internal object SandboxProjectConnectorRegistry {
         private const val DEFAULT_MAX_ITEMS = 100
         private val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
         private val client = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             .connectTimeout(5, TimeUnit.SECONDS)
             .readTimeout(8, TimeUnit.SECONDS)
             .callTimeout(10, TimeUnit.SECONDS)

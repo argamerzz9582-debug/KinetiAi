@@ -44,7 +44,7 @@ extension _ChatInputAgentControls on _ChatInputAreaStateBase {
             onPointerDown: (_) => settings.onPointerDown?.call(),
             child: Tooltip(
               message: modelId.isEmpty
-                  ? (english ? 'Select Provider / model' : '选择 Provider / 模型')
+                  ? ('Select Provider / model')
                   : (english
                         ? 'Switch Provider / model: $modelId'
                         : '切换服务商 / 模型：$modelId'),
@@ -106,8 +106,9 @@ extension _ChatInputAgentControls on _ChatInputAreaStateBase {
       final opened = widget.onAgentRunSettingsOpened;
       if (opened != null) {
         unawaited(
-          Future<void>.sync(opened)
-              .catchError((Object error, StackTrace stackTrace) {}),
+          Future<void>.sync(
+            opened,
+          ).catchError((Object error, StackTrace stackTrace) {}),
         );
       }
       if (!mounted) {
@@ -133,10 +134,10 @@ extension _ChatInputAgentControls on _ChatInputAreaStateBase {
       );
       final effortOptions = refreshedSettings.reasoningEffortOptions;
       final disabledModelLabel = refreshedSettings.isLoadingModels
-          ? (english ? 'Loading...' : '正在获取模型...')
+          ? ('Loading...')
           : (refreshedSettings.modelListError?.trim().isNotEmpty ?? false)
-          ? (english ? 'Load failed' : '模型获取失败')
-          : (english ? 'No models available' : '未获取到可用模型');
+          ? ('Load failed')
+          : ('No models available');
       final handle = showOverlayGlassPopup<_AgentRunSettingsMenuAction>(
         context: anchorContext,
         sourceContext: anchorContext,
@@ -145,10 +146,10 @@ extension _ChatInputAgentControls on _ChatInputAreaStateBase {
         builder: (handle) => _AgentRunSettingsMenuContent(
           width: 280,
           maxHeight: 420,
-          modelHeader: english ? 'Model' : '模型',
-          reasoningHeader: english ? 'Reasoning' : '推理强度',
-          searchHint: english ? 'Search models' : '搜索模型',
-          noMatchesLabel: english ? 'No matching models' : '没有匹配的模型',
+          modelHeader: 'Model',
+          reasoningHeader: 'Reasoning',
+          searchHint: 'Search models',
+          noMatchesLabel: 'No matching models',
           emptyModelsLabel: disabledModelLabel,
           modelOptions: modelOptions,
           currentModelId: refreshedModelId,
@@ -271,7 +272,7 @@ extension _ChatInputAgentControls on _ChatInputAreaStateBase {
     final value = effort.trim();
     if (value.isNotEmpty) return value;
     final english = Localizations.localeOf(context).languageCode == 'en';
-    return english ? 'Reasoning' : '推理';
+    return 'Reasoning';
   }
 
   List<String> _agentRunSettingsOptions({
@@ -419,10 +420,10 @@ extension _ChatInputAgentControls on _ChatInputAreaStateBase {
   String _agentPermissionLabel(AgentPermissionMode mode) {
     final english = Localizations.localeOf(context).languageCode == 'en';
     return switch (mode) {
-      AgentPermissionMode.readOnly => english ? 'Read only' : '只读',
-      AgentPermissionMode.defaultMode => english ? 'Workspace write' : '工作区读写',
-      AgentPermissionMode.autoReview => english ? 'Auto review' : '自动审查',
-      AgentPermissionMode.fullAccess => english ? 'Full access' : '完全访问权限',
+      AgentPermissionMode.readOnly => 'Read only',
+      AgentPermissionMode.defaultMode => 'Workspace write',
+      AgentPermissionMode.autoReview => 'Auto review',
+      AgentPermissionMode.fullAccess => 'Full access',
     };
   }
 

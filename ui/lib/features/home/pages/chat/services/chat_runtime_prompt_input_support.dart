@@ -135,14 +135,15 @@ extension ChatRuntimePromptInputSupport on ChatConversationRuntimeCoordinator {
     }
 
     late final Future<void> next;
-    next = (previous == null
-            ? write()
-            : previous.catchError((Object _) {}).then((_) => write()))
-        .whenComplete(() {
-          if (identical(_promptQueuePersistenceTails[key], next)) {
-            _promptQueuePersistenceTails.remove(key);
-          }
-        });
+    next =
+        (previous == null
+                ? write()
+                : previous.catchError((Object _) {}).then((_) => write()))
+            .whenComplete(() {
+              if (identical(_promptQueuePersistenceTails[key], next)) {
+                _promptQueuePersistenceTails.remove(key);
+              }
+            });
     _promptQueuePersistenceTails[key] = next;
     return next;
   }
@@ -341,9 +342,7 @@ extension ChatRuntimePromptInputSupport on ChatConversationRuntimeCoordinator {
     final retrying = prior != null && prior.text == text;
     if (prior != null && !retrying) {
       throw StateError(
-        _isEnglish
-            ? 'Review the unconfirmed follow-up before adding another.'
-            : '请先查看待确认的补充，再添加新要求。',
+        'Review the unconfirmed follow-up before adding another.',
       );
     }
     if (retrying && _hasSteeringEcho(runtime, prior.id)) {

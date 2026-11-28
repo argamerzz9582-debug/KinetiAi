@@ -261,6 +261,9 @@ object HttpController {
 
     private val sceneCompletionClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             .connectTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
             // Model completion may legitimately spend longer than three
             // minutes before the response is complete.  Cancellation is
@@ -2846,6 +2849,9 @@ object HttpController {
     // on Request, and share only the transport across Provider calls.
     private val openAIStreamingClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             // The Agent transport owns bounded inference retries. OkHttp must
             // not independently replay POSTs outside that budget/output gate.
             .retryOnConnectionFailure(false)
@@ -4469,7 +4475,10 @@ object HttpController {
                 "[provider availability openai model=$normalizedModel]",
                 request.headers.toMultimap().mapValues { it.value.joinToString(",") }
             )
-            val response = OkHttpClient().newCall(request).execute()
+            val response = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard).build().newCall(request).execute()
             val responseBody = response.body?.string()
             if (!response.isSuccessful) {
                 return@withContext ModelAvailabilityCheckResult(
@@ -4684,7 +4693,10 @@ object HttpController {
         )
 
         return@withContext try {
-            val response = OkHttpClient().newCall(request).execute()
+            val response = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard).build().newCall(request).execute()
             val responseBody = response.body?.string()
             if (!response.isSuccessful) {
                 return@withContext ModelAvailabilityCheckResult(

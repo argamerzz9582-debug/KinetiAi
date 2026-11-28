@@ -24,6 +24,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   String? nickname;
   bool isLoading = true;
   bool _isSaving = false;
+  String? _loadError;
 
   static const presetAvatars = [
     'assets/avatar/default_avatar1.png',
@@ -41,25 +42,43 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Future<void> _loadUserData() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!mounted) return;
-    final savedIndex = widget.initialAvatarIndex ?? prefs.getInt('avatarIndex');
     setState(() {
-      selectedAvatarIndex =
-          savedIndex != null &&
-              savedIndex >= 0 &&
-              savedIndex < presetAvatars.length
-          ? savedIndex
-          : 0;
-      nickname = widget.initialNickname ?? prefs.getString('nickname') ?? '';
-      isLoading = false;
+      isLoading = true;
+      _loadError = null;
     });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      final savedIndex =
+          widget.initialAvatarIndex ?? prefs.getInt('avatarIndex');
+      setState(() {
+        selectedAvatarIndex =
+            savedIndex != null &&
+                savedIndex >= 0 &&
+                savedIndex < presetAvatars.length
+            ? savedIndex
+            : 0;
+        nickname = widget.initialNickname ?? prefs.getString('nickname') ?? '';
+        isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        isLoading = false;
+        _loadError = 'Unable to read your profile. Please try again.';
+      });
+    }
   }
 
   Future<void> _saveUserData() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('avatarIndex', selectedAvatarIndex!);
-    await prefs.setString('nickname', nickname!);
+    final avatarSaved = await prefs.setInt('avatarIndex', selectedAvatarIndex!);
+    final nameSaved = await prefs.setString(
+      'nickname',
+      (nickname ?? '').trim(),
+    );
+    if (!avatarSaved || !nameSaved)
+      throw StateError('Profile could not be saved.');
   }
 
   Future<void> _saveAndClose() async {
@@ -72,6 +91,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
         'avatarIndex': selectedAvatarIndex,
         'nickname': nickname,
       });
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Unable to save your profile. Please try again.'),
+          ),
+        );
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -80,10 +106,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode == 'en';
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: const CommonAppBar(title: '编辑个人信息', primary: true),
+      appBar: const CommonAppBar(title: 'Edit local profile', primary: true),
       body: SafeArea(
         top: false,
         bottom: false,
@@ -92,6 +117,23 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ? Center(
                   child: CircularProgressIndicator(
                     color: palette.accentPrimary,
+                  ),
+                )
+              : _loadError != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(_loadError!),
+                        const SizedBox(height: 16),
+                        OutlinedButton(
+                          onPressed: _loadUserData,
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    ),
                   ),
                 )
               : SingleChildScrollView(
@@ -109,8 +151,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         onBackgroundImageError: (_, _) {},
                       ),
                       const SizedBox(height: 24),
+                      TextFormField(
+                        initialValue: nickname,
+                        enabled: !_isSaving,
+                        maxLength: 64,
+                        textCapitalization: TextCapitalization.words,
+                        decoration: const InputDecoration(
+                          labelText: 'Display name',
+                          hintText: 'What should we call you?',
+                        ),
+                        onChanged: (value) => nickname = value,
+                      ),
+                      const SizedBox(height: 24),
                       Text(
-                        english ? 'Choose an avatar' : '选择头像',
+                        'Choose an avatar',
                         style: TextStyle(
                           color: palette.textPrimary,
                           fontSize: 16,
@@ -131,9 +185,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               ),
                           itemCount: presetAvatars.length,
                           itemBuilder: (context, index) => Semantics(
-                            label: english
-                                ? 'Avatar ${index + 1}'
-                                : '头像 ${index + 1}',
+                            label: 'Avatar ${index + 1}',
                             selected: selectedAvatarIndex == index,
                             child: Material(
                               color: Colors.transparent,
@@ -183,7 +235,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
               minimum: const EdgeInsets.fromLTRB(22, 12, 22, 16),
               child: FilledButton(
                 key: const ValueKey('profile-save'),
-                onPressed: isLoading || _isSaving ? null : _saveAndClose,
+                onPressed: isLoading || _isSaving || _loadError != null
+                    ? null
+                    : _saveAndClose,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
                   backgroundColor: palette.accentPrimary,
@@ -193,7 +247,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
                 child: Text(
-                  LegacyTextLocalizer.localize(_isSaving ? '保存中...' : '保存'),
+                  LegacyTextLocalizer.localize(
+                    _isSaving ? 'Saving...' : 'Save',
+                  ),
                 ),
               ),
             ),

@@ -695,7 +695,9 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
 
     if (mounted) {
       showToast(
-        LegacyTextLocalizer.localize('请先配置ai服务商和模型'),
+        LegacyTextLocalizer.localize(
+          'Please configure an AI provider and model first',
+        ),
         type: ToastType.warning,
       );
     }
@@ -1005,7 +1007,9 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
     if (!handled &&
         mounted &&
         _currentDispatchTurnId == messageIds.aiMessageId) {
-      handleAgentError('统一 Agent 启动失败，请检查模型提供商与场景模型配置。');
+      handleAgentError(
+        'Failed to start unified Agent. Please check model provider and scene model config.',
+      );
     }
   }
 
@@ -1631,14 +1635,14 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
     final agentTurnId =
         runtimeIdentity?.normalizedTurnId ?? _activeAgentTurnId?.trim();
     final normalSessionId =
-        _runtimeForMode(ChatPageMode.normal)
-            ?.activeRunIdentity
-            ?.normalizedSessionId ??
+        _runtimeForMode(
+          ChatPageMode.normal,
+        )?.activeRunIdentity?.normalizedSessionId ??
         _normalAcpSessionId?.trim();
     final normalTurnId =
-        _runtimeForMode(ChatPageMode.normal)
-            ?.activeRunIdentity
-            ?.normalizedTurnId ??
+        _runtimeForMode(
+          ChatPageMode.normal,
+        )?.activeRunIdentity?.normalizedTurnId ??
         _normalAcpTurnId?.trim();
     if (_activeConversationMode == ChatPageMode.normal &&
         activeConversationModeValue != ConversationMode.chatOnly) {
@@ -1691,8 +1695,9 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
           runtimeIdentity?.normalizedSessionId ?? _activeAgentThreadId?.trim();
       final agentTurnId =
           runtimeIdentity?.normalizedTurnId ?? _activeAgentTurnId?.trim();
-      final normalIdentity = _runtimeForMode(ChatPageMode.normal)
-          ?.activeRunIdentity;
+      final normalIdentity = _runtimeForMode(
+        ChatPageMode.normal,
+      )?.activeRunIdentity;
       final normalSessionId =
           normalIdentity?.normalizedSessionId ?? _normalAcpSessionId?.trim();
       final normalTurnId =
@@ -1795,7 +1800,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
       return;
     }
     final messageId = '$normalizedTaskId-cancelled';
-    final text = LegacyTextLocalizer.localize('任务已取消');
+    final text = LegacyTextLocalizer.localize('Task canceled');
     final streamMeta = ensureAgentStreamMessageMeta(
       null,
       seq: 1000000000,

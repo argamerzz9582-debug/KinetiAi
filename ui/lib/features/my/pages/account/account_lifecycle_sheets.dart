@@ -69,7 +69,7 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
         key: const ValueKey('refresh-platform-usage'),
         style: settingsDetailSheetActionStyle(context),
         onPressed: _entries == null ? null : _load,
-        child: Text(_text('刷新', 'Refresh')),
+        child: Text(_text('Reload', 'Refresh')),
       ),
       body: _buildBody(),
     );
@@ -81,7 +81,7 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
       return _SheetMessage(
         icon: LucideIcons.circleAlert,
         message: error,
-        actionLabel: _text('重试', 'Retry'),
+        actionLabel: _text('Retry', 'Retry'),
         onAction: _load,
       );
     }
@@ -200,7 +200,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.pop(sheetContext, false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text(_text('Cancel', 'Cancel')),
           ),
           TextButton(
             key: const ValueKey('confirm-revoke-session'),
@@ -264,7 +264,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.pop(sheetContext, false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text(_text('Cancel', 'Cancel')),
           ),
           TextButton(
             key: const ValueKey('confirm-revoke-other-sessions'),
@@ -344,7 +344,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
           key: const ValueKey('refresh-account-sessions'),
           style: settingsDetailSheetActionStyle(context),
           onPressed: sessions == null || _busy ? null : _load,
-          child: Text(_text('刷新', 'Refresh')),
+          child: Text(_text('Reload', 'Refresh')),
         ),
         if (hasOtherSessions)
           TextButton.icon(
@@ -374,7 +374,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
       return _SheetMessage(
         icon: LucideIcons.circleAlert,
         message: _error!,
-        actionLabel: _text('重试', 'Retry'),
+        actionLabel: _text('Retry', 'Retry'),
         onAction: _load,
       );
     }
@@ -423,7 +423,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
                           dimension: 17,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(_text('退出', 'Sign out')),
+                      : Text(_text('Exit', 'Sign out')),
                 ),
         );
       }),
@@ -555,12 +555,12 @@ class _PlatformUsageRow extends StatelessWidget {
                   children: [
                     _UsageMetric(
                       icon: LucideIcons.arrowDownToLine,
-                      label: _text('输入', 'Input'),
+                      label: _text('Input', 'Input'),
                       value: promptTokens,
                     ),
                     _UsageMetric(
                       icon: LucideIcons.arrowUpFromLine,
-                      label: _text('输出', 'Output'),
+                      label: _text('Output', 'Output'),
                       value: completionTokens,
                     ),
                     _UsageMetric(

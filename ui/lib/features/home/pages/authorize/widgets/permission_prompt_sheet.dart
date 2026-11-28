@@ -110,7 +110,7 @@ class _PermissionPromptSheetState extends State<PermissionPromptSheet>
                     widget.title ??
                         (LegacyTextLocalizer.isEnglish
                             ? 'Please check the permission below'
-                            : '请检查下列权限'),
+                            : 'Please check the permission below'),
                     style: TextStyle(
                       color: palette.textPrimary,
                       fontSize: 17,
@@ -159,9 +159,9 @@ class _PermissionPromptSheetState extends State<PermissionPromptSheet>
                                   child: Text(
                                     widget.actionLabel,
                                     style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
                                       fontSize: 15,
                                       fontFamily: 'PingFang SC',
                                       fontWeight: FontWeight.w600,

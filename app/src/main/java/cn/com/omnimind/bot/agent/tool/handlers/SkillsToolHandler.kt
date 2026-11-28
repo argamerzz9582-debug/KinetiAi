@@ -93,7 +93,7 @@ class SkillsToolHandler(
             )
             ToolExecutionResult.ContextResult(
                 toolName = toolName,
-                summaryText = helper.localized(if (items.isEmpty()) "当前没有匹配的 skills" else "共找到 ${items.size} 个 skill"),
+                summaryText = helper.localized(if (items.isEmpty()) "No matching skills found" else "共找到 ${items.size} 个 skill"),
                 previewJson = helper.encodeLocalizedPayload(payload),
                 rawResultJson = helper.encodeLocalizedPayload(payload),
                 success = true, workspaceId = workspace.id

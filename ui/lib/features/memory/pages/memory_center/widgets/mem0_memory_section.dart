@@ -92,24 +92,30 @@ class _Mem0MemorySectionState extends State<Mem0MemorySection> {
           else if (!widget.snapshot.configured)
             _buildPlaceholder(
               icon: Icons.cloud_off_outlined,
-              title: LegacyTextLocalizer.localize('长期记忆未就绪'),
+              title: LegacyTextLocalizer.localize(
+                'Long-term memory is not ready',
+              ),
               subtitle: LegacyTextLocalizer.localize(
-                '完成记忆初始化后，这里会展示跨会话沉淀的偏好与事实。',
+                'After memory initialization, cross-session preferences and facts will appear here.',
               ),
             )
           else if (widget.snapshot.errorMessage != null &&
               !widget.snapshot.hasData)
             _buildPlaceholder(
               icon: Icons.error_outline_rounded,
-              title: LegacyTextLocalizer.localize('长期记忆暂时不可用'),
+              title: LegacyTextLocalizer.localize(
+                'Long-term memory is temporarily unavailable',
+              ),
               subtitle: widget.snapshot.errorMessage!,
             )
           else if (filteredItems.isEmpty)
             _buildPlaceholder(
               icon: Icons.auto_awesome_outlined,
-              title: LegacyTextLocalizer.localize('长期记忆还是空的'),
+              title: LegacyTextLocalizer.localize(
+                'Long-term memory is still empty',
+              ),
               subtitle: LegacyTextLocalizer.localize(
-                '当 Agent 主动写入长期偏好后，这里会逐渐丰富起来。',
+                'After the Agent writes long-term preferences, this section will gradually fill up.',
               ),
             )
           else
@@ -134,7 +140,7 @@ class _Mem0MemorySectionState extends State<Mem0MemorySection> {
     return Row(
       children: [
         Text(
-          LegacyTextLocalizer.localize('长期记忆'),
+          LegacyTextLocalizer.localize('Long-term Memory'),
           style: TextStyle(
             color: palette.textPrimary,
             fontSize: 15,
@@ -165,7 +171,7 @@ class _Mem0MemorySectionState extends State<Mem0MemorySection> {
             splashRadius: 18,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            tooltip: LegacyTextLocalizer.localize('新增长期记忆'),
+            tooltip: LegacyTextLocalizer.localize('Add Long-term Memory'),
           ),
         if (widget.snapshot.configured || widget.snapshot.hasData)
           IconButton(
@@ -182,7 +188,7 @@ class _Mem0MemorySectionState extends State<Mem0MemorySection> {
             splashRadius: 18,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            tooltip: LegacyTextLocalizer.localize('刷新长期记忆'),
+            tooltip: LegacyTextLocalizer.localize('Refresh long-term memory'),
           ),
       ],
     );
@@ -395,7 +401,7 @@ class _Mem0MemorySectionState extends State<Mem0MemorySection> {
       ..sort((a, b) => b.value.compareTo(a.value));
 
     return <(String, int, String)>[
-      (_allCategory, 0, LegacyTextLocalizer.localize('全部')),
+      (_allCategory, 0, LegacyTextLocalizer.localize('All')),
       ...categories.take(6).map((entry) => (entry.key, entry.value, entry.key)),
     ];
   }
@@ -411,12 +417,12 @@ class _Mem0MemorySectionState extends State<Mem0MemorySection> {
 
   String _formatTime(DateTime? dateTime) {
     if (dateTime == null) {
-      return LegacyTextLocalizer.localize('长期记忆');
+      return LegacyTextLocalizer.localize('Long-term Memory');
     }
     final now = DateTime.now();
     final diff = now.difference(dateTime);
     if (diff.inMinutes < 1) {
-      return LegacyTextLocalizer.localize('刚刚');
+      return LegacyTextLocalizer.localize('Just now');
     }
     if (diff.inHours < 1) {
       return LegacyTextLocalizer.localize('${diff.inMinutes} 分钟前');

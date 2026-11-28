@@ -290,14 +290,14 @@ mixin _ChatPageOpenClawMixin on _ChatPageStateBase {
 
     final parts = trimmed.split(RegExp(r'\s+'));
     if (parts.length < 2) {
-      _showSnackBar('格式: /openclaw <baseurl> --token <token> <userid>');
+      _showSnackBar('Format: /openclaw <baseurl> --token <token> <userid>');
       return true;
     }
 
     final baseUrl = parts[1];
     final tokenIndex = parts.indexOf('--token');
     if (tokenIndex == -1) {
-      _showSnackBar('请在命令中显式包含 --token');
+      _showSnackBar('Please include --token explicitly in the command');
       return true;
     }
     String token = '';
@@ -313,7 +313,7 @@ mixin _ChatPageOpenClawMixin on _ChatPageStateBase {
     }
 
     if (baseUrl.trim().isEmpty) {
-      _showSnackBar('OpenClaw baseurl 不能为空');
+      _showSnackBar('OpenClaw baseurl cannot be empty');
       return true;
     }
 
@@ -326,7 +326,7 @@ mixin _ChatPageOpenClawMixin on _ChatPageStateBase {
     _messageController.clear();
     _inputFocusNode.unfocus();
     _hideSlashCommandPanel();
-    _showSnackBar('OpenClaw 已配置并启用');
+    _showSnackBar('OpenClaw configured and enabled');
     return true;
   }
 

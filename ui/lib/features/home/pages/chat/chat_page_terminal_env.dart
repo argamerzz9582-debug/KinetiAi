@@ -326,7 +326,7 @@ class _TerminalEnvironmentEditorContentState
             ),
             const SizedBox(width: 8),
             _buildIconAction(
-              tooltip: '编辑',
+              tooltip: 'Edit',
               icon: Icons.edit_outlined,
               onTap: () {
                 _handleEdit(item);
@@ -334,7 +334,7 @@ class _TerminalEnvironmentEditorContentState
             ),
             const SizedBox(width: 2),
             _buildIconAction(
-              tooltip: '删除',
+              tooltip: 'Delete',
               icon: Icons.delete_outline_rounded,
               onTap: () {
                 _handleDelete(item);
@@ -419,13 +419,13 @@ class _TerminalEnvironmentEditorContentState
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildIconAction(
-                  tooltip: '保存',
+                  tooltip: 'Save',
                   icon: Icons.check_rounded,
                   onTap: _handleSaveEdit,
                 ),
                 const SizedBox(height: 6),
                 _buildIconAction(
-                  tooltip: '取消',
+                  tooltip: 'Cancel',
                   icon: Icons.close_rounded,
                   onTap: _handleCancelEdit,
                 ),

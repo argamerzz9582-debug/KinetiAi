@@ -73,7 +73,7 @@ class AgentAlarmRingingService : Service() {
             return START_NOT_STICKY
         }
 
-        val title = intent.getStringExtra(EXTRA_ALARM_TITLE).orEmpty().ifBlank { "提醒" }
+        val title = intent.getStringExtra(EXTRA_ALARM_TITLE).orEmpty().ifBlank { "Reminder" }
         val message = intent.getStringExtra(EXTRA_ALARM_MESSAGE).orEmpty().ifBlank { "闹钟响了" }
 
         ensureChannel()
@@ -134,7 +134,7 @@ class AgentAlarmRingingService : Service() {
             .setOngoing(true)
             .setAutoCancel(false)
             .setContentIntent(openAppPendingIntent)
-            .addAction(0, "关闭", closePendingIntent)
+            .addAction(0, "Off", closePendingIntent)
             .addAction(0, "5分钟后再提醒", snoozePendingIntent)
             .build()
     }

@@ -150,7 +150,7 @@ class _FunctionDetailSheetState extends State<FunctionDetailSheet> {
                         ),
                       ),
                       IconButton(
-                        tooltip: _text(context, '关闭', 'Close'),
+                        tooltip: _text(context, 'Off', 'Close'),
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.close_rounded),
                       ),
@@ -226,7 +226,7 @@ class _FunctionDetailSheetState extends State<FunctionDetailSheet> {
                             ),
                             TextButton(
                               onPressed: _load,
-                              child: Text(_text(context, '重试', 'Retry')),
+                              child: Text(_text(context, 'Retry', 'Retry')),
                             ),
                           ],
                         ),
@@ -269,7 +269,7 @@ class _FunctionDetailSheetState extends State<FunctionDetailSheet> {
                         onPressed: functionId.isEmpty
                             ? null
                             : () => _closeAndRun(widget.onDelete),
-                        tooltip: _text(context, '删除', 'Delete'),
+                        tooltip: _text(context, 'Delete', 'Delete'),
                         icon: const Icon(
                           Icons.delete_outline_rounded,
                           size: 18,
@@ -297,7 +297,7 @@ class _FunctionDetailSheetState extends State<FunctionDetailSheet> {
                               ? null
                               : () => _closeAndRun(widget.onReplay),
                           icon: const Icon(Icons.play_arrow_rounded, size: 19),
-                          label: Text(_text(context, '执行', 'Run')),
+                          label: Text(_text(context, 'Execute', 'Run')),
                         ),
                       ),
                     ],
@@ -363,7 +363,7 @@ Widget _stepRow(BuildContext context, Map<String, dynamic> step, int index) {
   final tool =
       _string(action['tool']).nullIfEmpty ??
       _string(action['type']).nullIfEmpty ??
-      _text(context, '操作', 'Action');
+      _text(context, 'Action', 'Action');
   return ListTile(
     dense: true,
     contentPadding: EdgeInsets.zero,
@@ -403,13 +403,13 @@ Map<String, dynamic> _functionFromPayload(Map<String, dynamic> payload) {
 }
 
 String _toolTitle(BuildContext context, String tool) => switch (tool) {
-  'open_app' => _text(context, '打开应用', 'Open app'),
-  'click' => _text(context, '点击', 'Tap'),
-  'long_press' => _text(context, '长按', 'Long press'),
-  'input_text' || 'type' => _text(context, '输入文本', 'Enter text'),
-  'swipe' => _text(context, '滑动', 'Swipe'),
+  'open_app' => _text(context, 'Open app', 'Open app'),
+  'click' => _text(context, 'Click', 'Tap'),
+  'long_press' => _text(context, 'Long press', 'Long press'),
+  'input_text' || 'type' => _text(context, 'Input text', 'Enter text'),
+  'swipe' => _text(context, 'Swipe', 'Swipe'),
   'press_key' => _text(context, '系统按键', 'Press key'),
-  'wait' => _text(context, '等待', 'Wait'),
+  'wait' => _text(context, 'Wait', 'Wait'),
   _ => tool,
 };
 

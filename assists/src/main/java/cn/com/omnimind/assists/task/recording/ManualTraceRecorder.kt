@@ -271,7 +271,7 @@ class ManualTraceRecorder(
             command(
                 tool = OobActionSchema.TOOL_INPUT_TEXT,
                 args = manualInputTextActionArgs(text, target),
-                title = "输入文本",
+                title = "Input text",
                 summary = "输入文本：${text.take(MAX_TEXT_SUMMARY_CHARS)}",
                 source = MANUAL_CONTROL_SOURCE,
                 screenCoordinates = true,
@@ -361,7 +361,7 @@ class ManualTraceRecorder(
             return command(
                 tool = OobActionSchema.TOOL_PRESS_KEY,
                 args = manualPressKeyActionArgs("back"),
-                title = "返回",
+                title = "Back",
                 summary = "侧滑返回",
                 source = OVERLAY_TOUCH_SOURCE,
                 startedAtMs = startedAtMs,

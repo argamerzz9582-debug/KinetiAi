@@ -518,7 +518,7 @@ class MessageBubble extends StatelessWidget {
     final sizeText = item['deleted'] == true
         ? (Localizations.localeOf(context).languageCode == 'en'
               ? 'Deleted'
-              : '已删除')
+              : 'Deleted')
         : _formatAttachmentSize(item['size']);
 
     return Container(
@@ -615,9 +615,8 @@ class MessageBubble extends StatelessWidget {
         ? _resolvedUserPrimaryTextColor(context).withValues(alpha: 0.82)
         : _resolvedAiSecondaryTextColor(context);
     final statusLabel = switch (preview.status) {
-      ChatLinkPreview.statusLoading => isEnglish ? 'Loading preview' : '加载预览中',
-      ChatLinkPreview.statusFailed =>
-        isEnglish ? 'Preview unavailable' : '预览暂不可用',
+      ChatLinkPreview.statusLoading => 'Loading preview',
+      ChatLinkPreview.statusFailed => 'Preview unavailable',
       _ => '',
     };
 
@@ -750,9 +749,8 @@ class MessageBubble extends StatelessWidget {
     final metaColor = secondaryBaseColor.withValues(alpha: 0.82);
     final secondaryColor = secondaryBaseColor.withValues(alpha: 0.94);
     final statusLabel = switch (preview.status) {
-      ChatLinkPreview.statusLoading => isEnglish ? 'Loading preview' : '加载预览中',
-      ChatLinkPreview.statusFailed =>
-        isEnglish ? 'Preview unavailable' : '预览暂不可用',
+      ChatLinkPreview.statusLoading => 'Loading preview',
+      ChatLinkPreview.statusFailed => 'Preview unavailable',
       _ => '',
     };
 
@@ -951,7 +949,7 @@ class MessageBubble extends StatelessWidget {
         return segments.last;
       }
     }
-    return '附件';
+    return 'Attachment';
   }
 
   /// Cache decoded data-URL bytes so that repeated [build] calls reuse
@@ -1013,8 +1011,9 @@ class MessageBubble extends StatelessWidget {
     if (onEditTap == null || message.isHistoryPayloadOffloaded) {
       return textWidget;
     }
-    final underlineColor = _resolvedUserPrimaryTextColor(context)
-        .withValues(alpha: 0.52);
+    final underlineColor = _resolvedUserPrimaryTextColor(
+      context,
+    ).withValues(alpha: 0.52);
     return Semantics(
       button: true,
       label: context.trLegacy('编辑消息'),
@@ -1157,8 +1156,9 @@ class MessageBubble extends StatelessWidget {
             '${speed.toStringAsFixed(1)} tok/s',
             style: TextStyle(
               fontSize: 11,
-              color: _resolvedAiSecondaryTextColor(context)
-                  .withValues(alpha: 0.6),
+              color: _resolvedAiSecondaryTextColor(
+                context,
+              ).withValues(alpha: 0.6),
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -1191,16 +1191,16 @@ class MessageBubble extends StatelessWidget {
     final showStop = isPlaying || isPaused;
 
     final tooltip = isBusy
-        ? (english ? 'Preparing speech' : '语音生成中')
+        ? ('Preparing speech')
         : hasError && state.error.isNotEmpty
         ? state.error
         : hasError
-        ? (english ? 'Playback failed · Retry' : '播放失败 · 点击重试')
+        ? ('Playback failed · Retry')
         : isPlaying
-        ? (english ? 'Pause speech' : '暂停朗读')
+        ? ('Pause speech')
         : isPaused
-        ? (english ? 'Resume speech' : '继续朗读')
-        : (english ? 'Read aloud' : '朗读回复');
+        ? ('Resume speech')
+        : ('Read aloud');
 
     final secondaryText = _resolvedAiSecondaryTextColor(context);
     final useCustomSurface = !_usesThemeDrivenText();
@@ -1306,9 +1306,9 @@ class MessageBubble extends StatelessWidget {
               color: foregroundColor.withValues(alpha: 0.22),
             ),
             Tooltip(
-              message: english ? 'Stop' : '停止朗读',
+              message: 'Stop',
               child: Semantics(
-                label: english ? 'Stop' : '停止朗读',
+                label: 'Stop',
                 button: true,
                 child: Material(
                   color: Colors.transparent,
@@ -1415,7 +1415,7 @@ class MessageBubble extends StatelessWidget {
             child: TextButton.icon(
               onPressed: onRetryAgentMessage,
               icon: const Icon(Icons.refresh_rounded, size: 16),
-              label: Text(LegacyTextLocalizer.isEnglish ? 'Retry' : '重试本轮'),
+              label: Text(LegacyTextLocalizer.isEnglish ? 'Retry' : 'Retry'),
               style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
                 visualDensity: VisualDensity.compact,
@@ -1455,8 +1455,9 @@ class MessageBubble extends StatelessWidget {
       if (!hasUsageMetrics && voiceAction == null) {
         return const SizedBox.shrink();
       }
-      final textColor = _resolvedAiSecondaryTextColor(context)
-          .withValues(alpha: 0.72);
+      final textColor = _resolvedAiSecondaryTextColor(
+        context,
+      ).withValues(alpha: 0.72);
       final ended = endedAt == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(endedAt).toLocal();

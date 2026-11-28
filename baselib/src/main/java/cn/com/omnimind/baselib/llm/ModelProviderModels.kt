@@ -159,7 +159,7 @@ data class SceneVoiceConfig(
     @field:SerializedName(value = "voiceId", alternate = ["b"])
     val voiceId: String = "default_zh",
     @field:SerializedName(value = "stylePreset", alternate = ["c"])
-    val stylePreset: String = "默认",
+    val stylePreset: String = "Default",
     @field:SerializedName(value = "customStyle", alternate = ["d"])
     val customStyle: String = "",
     @field:SerializedName(value = "ttsMode", alternate = ["e"])

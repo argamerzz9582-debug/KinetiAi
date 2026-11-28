@@ -56,7 +56,7 @@ object TermuxCommandBuilder {
 
     fun buildWrappedCommand(spec: TermuxCommandSpec): String {
         val normalizedCommand = spec.command.trim()
-        require(normalizedCommand.isNotEmpty()) { "command 不能为空" }
+        require(normalizedCommand.isNotEmpty()) { "`command` cannot be empty" }
         val workingDirectory = spec.workingDirectory?.trim().orEmpty()
         return if (workingDirectory.isBlank()) {
             normalizedCommand

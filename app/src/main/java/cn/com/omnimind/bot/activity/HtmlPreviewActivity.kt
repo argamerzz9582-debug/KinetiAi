@@ -76,11 +76,11 @@ class HtmlPreviewActivity : ComponentActivity() {
                             source.inputStream().use { it.copyTo(output) }
                         } ?: error("Cannot open destination")
                     }
-                    toast(text("已保存到设备", "Saved to device"))
+                    toast(text("Saved to device", "Saved to device"))
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {
-                    toast(text("保存失败", "Save failed"))
+                    toast(text("Save failed", "Save failed"))
                 }
             }
         }
@@ -150,10 +150,10 @@ class HtmlPreviewActivity : ComponentActivity() {
             marginStart = dp(56); marginEnd = dp(56)
         })
         toolbar.addView(iconButton(R.drawable.ic_html_preview_back,
-            text("返回", "Back"), foreground) { finish() },
+            text("Back", "Back"), foreground) { finish() },
             FrameLayout.LayoutParams(dp(48), dp(48), Gravity.START or Gravity.CENTER_VERTICAL))
         val more = iconButton(R.drawable.ic_html_preview_more,
-            text("更多操作", "More actions"), foreground) { showMenu(it) }
+            text("More actions", "More actions"), foreground) { showMenu(it) }
         more.background = android.graphics.drawable.GradientDrawable().apply {
             setColor(if (dark) Color.rgb(33, 33, 33) else Color.WHITE)
             cornerRadius = dp(22).toFloat()
@@ -272,11 +272,11 @@ class HtmlPreviewActivity : ComponentActivity() {
     private fun showMenu(anchor: View) {
         actionMenu?.dispose()
         actionMenu = FlClashPopupMenu(anchor, dark, listOf(
-            FlClashPopupMenu.Item(text("重新加载", "Reload")) { reload() },
-            FlClashPopupMenu.Item(text("在浏览器打开", "Open in browser")) { exportFile(2) },
-            FlClashPopupMenu.Item(text("保存到设备", "Save to device")) { saveDocument.launch(source.name) },
-            FlClashPopupMenu.Item(text("系统打开", "Open with system")) { exportFile(4) },
-            FlClashPopupMenu.Item(text("分享文件", "Share file")) { exportFile(5) },
+            FlClashPopupMenu.Item(text("Reload", "Reload")) { reload() },
+            FlClashPopupMenu.Item(text("Open in browser", "Open in browser")) { exportFile(2) },
+            FlClashPopupMenu.Item(text("Save to device", "Save to device")) { saveDocument.launch(source.name) },
+            FlClashPopupMenu.Item(text("Open with system", "Open with system")) { exportFile(4) },
+            FlClashPopupMenu.Item(text("Share file", "Share file")) { exportFile(5) },
         )).also { it.show() }
     }
 
@@ -303,7 +303,7 @@ class HtmlPreviewActivity : ComponentActivity() {
                     startActivity(target)
                 } else {
                     startActivity(Intent.createChooser(target, if (action == 5)
-                        text("分享文件", "Share file") else text("打开文件", "Open file")))
+                        text("Share file", "Share file") else text("Open file", "Open file")))
                 }
             } catch (error: CancellationException) {
                 throw error

@@ -7,7 +7,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'No adjustable context threshold for this conversation'
-            : '当前对话还没有可调整的上下文阈值',
+            : 'No adjustable context threshold for this conversation',
       );
       return;
     }
@@ -26,8 +26,9 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
             ? conversation.latestPromptTokens
             : null,
         onThresholdSaved: (nextThreshold) async {
-          final trackedConversation = _modeState(conversationMode)
-              .currentConversation;
+          final trackedConversation = _modeState(
+            conversationMode,
+          ).currentConversation;
           final activeConversation = _currentConversation;
           final ConversationModel latestConversation;
           if (trackedConversation?.id == conversation.id) {
@@ -87,7 +88,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'No actionable text in this user message'
-            : '这条用户消息没有可操作的文本',
+            : 'No actionable text in this user message',
         type: ToastType.warning,
       );
       return;
@@ -110,7 +111,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
           showToast(
             LegacyTextLocalizer.isEnglish
                 ? 'No text to copy in this user message'
-                : '这条用户消息没有可复制的文本',
+                : 'No text to copy in this user message',
             type: ToastType.warning,
           );
           return;
@@ -336,7 +337,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
         showToast(
           LegacyTextLocalizer.isEnglish
               ? 'Unable to submit the Agent response'
-              : '无法提交 Agent 的输入回复',
+              : 'Unable to submit the Agent response',
           type: ToastType.warning,
         );
       }
@@ -561,7 +562,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'Wait for the current response to finish first'
-            : '请先等待当前回复结束',
+            : 'Wait for the current response to finish first',
         type: ToastType.warning,
       );
       return false;
@@ -597,7 +598,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
           showToast(
             LegacyTextLocalizer.isEnglish
                 ? 'Could not save the edit. Please try again.'
-                : '保存修改失败，请稍后重试',
+                : 'Could not save the edit. Please try again.',
             type: ToastType.error,
           );
         }
@@ -627,8 +628,10 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
     if (!mounted) return;
     showToast(
       success
-          ? (LegacyTextLocalizer.isEnglish ? 'Message copied' : '已复制消息内容')
-          : (LegacyTextLocalizer.isEnglish ? 'Copy failed' : '复制失败'),
+          ? (LegacyTextLocalizer.isEnglish
+                ? 'Message copied'
+                : 'Message copied')
+          : (LegacyTextLocalizer.isEnglish ? 'Copy failed' : 'Copy failed'),
       type: success ? ToastType.success : ToastType.error,
     );
   }
@@ -641,7 +644,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'No content to retry in this user message'
-            : '这条用户消息没有可重试的内容',
+            : 'No content to retry in this user message',
         type: ToastType.warning,
       );
       return;
@@ -652,7 +655,9 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
             ? (_isAiResponding
                   ? 'Wait for the current response to finish first'
                   : 'Only the latest user message can be retried')
-            : (_isAiResponding ? '请先等待当前回复结束' : '只有最新一条用户消息支持重试'),
+            : (_isAiResponding
+                  ? 'Wait for the current response to finish first'
+                  : 'Wait for the current response to finish first'),
         type: ToastType.warning,
       );
       return;
@@ -690,7 +695,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'This reply can no longer be retried'
-            : '这条回复当前无法继续重试',
+            : 'This reply can no longer be retried',
         type: ToastType.warning,
       );
       return;
@@ -703,7 +708,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'Wait for the current response to finish first'
-            : '请先等待当前回复结束',
+            : 'Wait for the current response to finish first',
         type: ToastType.warning,
       );
       return;
@@ -714,7 +719,7 @@ extension _ChatPageUserMessageActions on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'The original user message is unavailable for retry'
-            : '找不到原始用户消息，无法重试',
+            : 'The original user message is unavailable for retry',
         type: ToastType.warning,
       );
       return;
