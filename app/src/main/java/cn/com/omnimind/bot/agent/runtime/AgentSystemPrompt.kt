@@ -25,14 +25,14 @@ object AgentSystemPrompt {
             .sortedBy { it.id.lowercase() }
         val installedSkillSection = if (visibleInstalledSkills.isEmpty()) {
             LocalizedText(
-                zhCN = "当前未安装额外 skills。",
+                zhCN = "No additional skills are installed right now.",
                 enUS = "No additional skills are installed right now."
             ).resolve(locale)
         } else {
             buildString {
                 appendLine(
                     LocalizedText(
-                        zhCN = "已安装 skills 索引：",
+                        zhCN = "Installed skills index:",
                         enUS = "Installed skills index:"
                     ).resolve(locale)
                 )
@@ -45,7 +45,7 @@ object AgentSystemPrompt {
                         .trim()
                         .ifBlank {
                             LocalizedText(
-                                zhCN = "无描述",
+                                zhCN = "No description",
                                 enUS = "No description"
                             ).resolve(locale)
                         }
@@ -75,7 +75,7 @@ object AgentSystemPrompt {
                     """.trimIndent()
                 }
             } ?: LocalizedText(
-                zhCN = "未配置 Agent 灵魂，请按默认安全策略执行。",
+                zhCN = "No Agent soul is configured. Follow the default safe operating policy.",
                 enUS = "No Agent soul is configured. Follow the default safe operating policy."
             ).resolve(locale)
 

@@ -1026,7 +1026,7 @@ class _OmniSettingsPopoverCardState<T>
                           Padding(
                             padding: OmniMenuStyle.contentPadding,
                             child: Text(
-                              context.trLegacy('没有匹配的选项'),
+                              context.trLegacy('No matching options'),
                               style: TextStyle(
                                 color: context.omniPalette.textTertiary,
                               ),

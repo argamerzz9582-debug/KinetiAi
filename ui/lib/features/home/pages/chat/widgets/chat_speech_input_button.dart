@@ -79,8 +79,8 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
     reverseDuration: const Duration(milliseconds: 150),
   );
 
-  late final Animation<double> _pressScale = Tween<double>(begin: 1.0, end: 0.90)
-      .animate(
+  late final Animation<double> _pressScale =
+      Tween<double>(begin: 1.0, end: 0.90).animate(
         CurvedAnimation(
           parent: _pressController,
           curve: Curves.easeOutCubic,
@@ -118,7 +118,8 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
   bool _pendingOverlayHide = false;
 
   bool get _english => Localizations.localeOf(context).languageCode == 'en';
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) == true;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) == true;
 
   @override
   void initState() {
@@ -282,11 +283,7 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
             'requestPermission',
           );
           if (permission == 'granted' && mounted) {
-            showToast(
-              _english
-                  ? 'Use the microphone again to record'
-                  : '已授权，请再次操作麦克风开始录音',
-            );
+            showToast('Use the microphone again to record');
           }
         }
         return;
@@ -428,20 +425,22 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
       secondaryFgColor = colors.onError;
     } else {
       bgColor = palette.surfacePrimary;
-      borderColor = palette.borderSubtle.withValues(alpha: isDark ? 0.85 : 0.95);
+      borderColor = palette.borderSubtle.withValues(
+        alpha: isDark ? 0.85 : 0.95,
+      );
       fgColor = palette.textPrimary;
       secondaryFgColor = palette.textSecondary;
     }
 
     final statusText = transcribing
-        ? (_english ? 'Transcribing...' : '正在转写...')
+        ? ('Transcribing...')
         : cancel
-        ? (_english ? 'Release to cancel' : '松开取消')
+        ? ('Release to cancel')
         : snapshot.beyondLimit
-        ? (_english ? 'Limit reached' : '已达时长上限')
+        ? ('Limit reached')
         : snapshot.hold
-        ? (_english ? 'Release to send · Slide out to cancel' : '松开发送 · 移开取消')
-        : (_english ? 'Tap to finish' : '点击结束');
+        ? ('Release to send · Slide out to cancel')
+        : ('Tap to finish');
 
     // Positioned with explicit left/top gives the follower loose constraints so
     // the pill wraps to its intrinsic size instead of expanding to the overlay.
@@ -580,14 +579,14 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
     final listening = recording?.phase == _SpeechInputPhase.recording;
     final cancel = listening && recording!.draggingOut;
     final label = transcribing
-        ? (_english ? 'Transcribing' : '正在转写')
+        ? ('Transcribing')
         : cancel
-        ? (_english ? 'Release to cancel' : '松开取消')
+        ? ('Release to cancel')
         : listening
         ? recording!.hold
-              ? (_english ? 'Release to send' : '松开发送')
-              : (_english ? 'Tap to finish' : '点击结束录音')
-        : (_english ? 'Dictate. Hold to talk.' : '点击听写，长按说话');
+              ? ('Release to send')
+              : ('Tap to finish')
+        : ('Dictate. Hold to talk.');
     final icon = cancel
         ? LucideIcons.x
         : listening && recording?.hold != true

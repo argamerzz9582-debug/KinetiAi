@@ -453,7 +453,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
             key: Key('agent-uninstall-cancel-${agent.id}'),
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text(_text('Cancel', 'Cancel')),
           ),
           TextButton(
             key: Key('agent-uninstall-confirm-action-${agent.id}'),
@@ -462,7 +462,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
               foregroundColor: Theme.of(sheetContext).colorScheme.error,
             ),
             onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(_text('卸载', 'Uninstall')),
+            child: Text(_text('Uninstall', 'Uninstall')),
           ),
         ],
       ),
@@ -527,14 +527,14 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
               key: Key('agent-uninstall-result-close-${agent.id}'),
               style: settingsDetailSheetActionStyle(sheetContext),
               onPressed: () => Navigator.of(sheetContext).pop(false),
-              child: Text(_text('关闭', 'Close')),
+              child: Text(_text('Off', 'Close')),
             ),
             if (!ok)
               TextButton(
                 key: Key('agent-uninstall-retry-${agent.id}'),
                 style: settingsDetailSheetActionStyle(sheetContext),
                 onPressed: () => Navigator.of(sheetContext).pop(true),
-                child: Text(_text('重试', 'Retry')),
+                child: Text(_text('Retry', 'Retry')),
               ),
           ],
         ),
@@ -799,7 +799,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
                           const SizedBox(height: 12),
                           FilledButton(
                             onPressed: _load,
-                            child: Text(_text('重试', 'Retry')),
+                            child: Text(_text('Retry', 'Retry')),
                           ),
                         ],
                       ),
@@ -824,17 +824,17 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
         options: [
           OmniSegmentedOption(
             value: _AgentFilter.all,
-            label: '${_text('全部', 'All')} ${_countFor(_AgentFilter.all)}',
+            label: '${_text('All', 'All')} ${_countFor(_AgentFilter.all)}',
           ),
           OmniSegmentedOption(
             value: _AgentFilter.available,
             label:
-                '${_text('可用', 'Available')} ${_countFor(_AgentFilter.available)}',
+                '${_text('Available', 'Available')} ${_countFor(_AgentFilter.available)}',
           ),
           OmniSegmentedOption(
             value: _AgentFilter.unavailable,
             label:
-                '${_text('不可用', 'Unavailable')} ${_countFor(_AgentFilter.unavailable)}',
+                '${_text('Down', 'Unavailable')} ${_countFor(_AgentFilter.unavailable)}',
           ),
         ],
         onChanged: (value) => setState(() => _filter = value),
@@ -946,10 +946,10 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
       OmniSettingsTile(
         tileKey: const Key('agent-remote-bridge'),
         icon: LucideIcons.monitorSmartphone,
-        title: _text('远程 PC Bridge', 'Remote PC Bridge'),
+        title: _text('Remote PC Bridge', 'Remote PC Bridge'),
         subtitle: _remoteBridgeEnabled
-            ? _text('已启用', 'Enabled')
-            : _text('未启用', 'Not enabled'),
+            ? _text('Enabled', 'Enabled')
+            : _text('Disabled', 'Not enabled'),
         translateText: false,
         onTap: () async {
           await GoRouterManager.pushForResult<Object?>(
@@ -993,7 +993,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
               : agent.installed == true ||
                     agent.packageVersion?.installedVersion != null
               ? _text('重新安装', 'Reinstall')
-              : _text('安装', 'Install')
+              : _text('Install', 'Install')
         : _text('重新检测', 'Check again');
     final action = agent.managedAdapter ? _prepare : _test;
     final needsAttention =
@@ -1039,11 +1039,13 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
       actionKey: Key('agent-check-${agent.id}'),
       quietAction: !needsAttention,
       onAction: canTest ? () => action(agent) : null,
-      secondaryActionLabel: canUninstall ? _text('卸载', 'Uninstall') : null,
+      secondaryActionLabel: canUninstall
+          ? _text('Uninstall', 'Uninstall')
+          : null,
       secondaryActionKey: Key('agent-uninstall-${agent.id}'),
       onSecondaryAction: canUninstall ? () => _uninstall(agent) : null,
       navigationLabel: agent.id == 'na-cloud' || agent.configurationAvailable
-          ? _text('配置', 'Configure')
+          ? _text('Config', 'Configure')
           : null,
       navigationKey: Key('agent-navigation-${agent.id}'),
       busy: busy,
@@ -1093,7 +1095,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
     if (current == null) {
       return version.latestVersion == null
           ? null
-          : '${_text('最新版本', 'Latest')} ${version.latestVersion}';
+          : '${_text('Latest version', 'Latest')} ${version.latestVersion}';
     }
     return version.checkedAt == null
         ? current
@@ -1135,7 +1137,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
           icon: LucideIcons.download,
           title: _checkingUpdates
               ? _text('正在检查', 'Checking')
-              : _text('检查更新', 'Check updates'),
+              : _text('Check for updates', 'Check updates'),
           subtitle: timeLabel,
           translateText: false,
           showChevron: false,
@@ -1231,7 +1233,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
       fallback: action.description,
     );
     final statusLabel = switch (status) {
-      AgentWebStatus.running => _text('运行中', 'Running'),
+      AgentWebStatus.running => _text('Running', 'Running'),
       AgentWebStatus.starting => _text('启动中', 'Starting'),
       _ => null,
     };
@@ -1266,7 +1268,9 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              child: Text(active ? _text('停止', 'Stop') : _text('打开', 'Open')),
+              child: Text(
+                active ? _text('Stop', 'Stop') : _text('Open', 'Open'),
+              ),
             ),
       onTap: disabled ? null : () => _invokePluginAction(action),
     );
@@ -1319,7 +1323,7 @@ class _AddCustomAgentDialogState extends State<_AddCustomAgentDialog> {
     final command = _command.trim();
     if (name.isEmpty) {
       showToast(
-        _text('名称不能为空', 'Agent name is required'),
+        _text('Name is required', 'Agent name is required'),
         type: ToastType.warning,
       );
       return;
@@ -1357,7 +1361,7 @@ class _AddCustomAgentDialogState extends State<_AddCustomAgentDialog> {
               TextField(
                 onChanged: (value) => _name = value,
                 decoration: InputDecoration(
-                  labelText: _text('名称', 'Name'),
+                  labelText: _text('Name', 'Name'),
                   hintText: 'My ACP Agent',
                 ),
               ),
@@ -1418,9 +1422,9 @@ class _AddCustomAgentDialogState extends State<_AddCustomAgentDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(_text('取消', 'Cancel')),
+          child: Text(_text('Cancel', 'Cancel')),
         ),
-        FilledButton(onPressed: _save, child: Text(_text('保存', 'Save'))),
+        FilledButton(onPressed: _save, child: Text(_text('Save', 'Save'))),
       ],
     );
   }
@@ -1734,18 +1738,9 @@ Map<String, String> _parseEnvironment(String source) {
   Color inactiveColor,
 ) {
   return switch (status) {
-    'online' => (
-      label: english ? 'Available' : '可用',
-      color: const Color(0xFF2EAF67),
-    ),
-    'missing' => (
-      label: english ? 'Not installed' : '未安装',
-      color: inactiveColor,
-    ),
-    'offline' => (
-      label: english ? 'Could not start' : '启动失败',
-      color: const Color(0xFFE05252),
-    ),
-    _ => (label: english ? 'Unchecked' : '未检测', color: const Color(0xFFE3A52B)),
+    'online' => (label: 'Available', color: const Color(0xFF2EAF67)),
+    'missing' => (label: 'Not installed', color: inactiveColor),
+    'offline' => (label: 'Could not start', color: const Color(0xFFE05252)),
+    _ => (label: 'Unchecked', color: const Color(0xFFE3A52B)),
   };
 }

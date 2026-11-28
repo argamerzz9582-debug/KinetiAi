@@ -98,6 +98,9 @@ object OkHttpManager {
 
     private fun buildClient(): OkHttpClient {
         val builder = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             .connectTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
@@ -221,6 +224,9 @@ object OkHttpManager {
     // 流式执行请求 - 协程方式，基于SSE实现
     suspend fun enqueueWithStream(request: Request, event: EventSourceListener): EventSource {
         val streamClient = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             .connectTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
             .readTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(DEFAULT_TIMEOUT, TimeUnit.SECONDS)

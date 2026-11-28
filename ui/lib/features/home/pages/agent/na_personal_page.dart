@@ -36,7 +36,7 @@ class NaPersonalPage extends StatefulWidget {
 
 class _NaPersonalPageState extends State<NaPersonalPage>
     with WidgetsBindingObserver {
-  static const _labels = ['收件箱', '连接应用', '记忆', '职责', '资料'];
+  static const _labels = ['收件箱', '连接应用', 'Memory', '职责', '资料'];
   String? _owner;
   String? _dataOwner;
   Set<String> _capabilities = {};
@@ -265,8 +265,9 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       final message =
           result['warning']?.toString() ??
           (action['status'] == 'unknown' ? '操作结果待核实，请先到对应应用检查，勿重复执行。' : '已更新。');
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
       await _load();
     } catch (error) {
       if (mounted) setState(() => _error = _message(error));
@@ -278,7 +279,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
   Future<bool> _confirm(
     String title,
     Widget content, {
-    String confirm = '确认',
+    String confirm = 'Confirm',
   }) async {
     final displayedOwner = _dataOwner;
     final confirmed =
@@ -291,7 +292,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('取消'),
+                child: const Text('Cancel'),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
@@ -397,7 +398,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
           padding: const EdgeInsets.only(right: 12),
           child: OmniCircleButton(
             key: const Key('na-personal-refresh'),
-            tooltip: '刷新',
+            tooltip: 'Reload',
             onPressed: _loading || _busy ? null : () => _load(),
             icon: LucideIcons.refreshCw,
           ),
@@ -573,10 +574,10 @@ class _NaPersonalPageState extends State<NaPersonalPage>
 
   static const _actionStatusLabels = {
     'pending': '等待确认',
-    'executing': '执行中',
+    'executing': 'Executing',
     'completed': '已完成',
     'unknown': '结果待核实',
-    'failed': '执行失败',
+    'failed': 'Failed',
     'rejected': '已拒绝',
   };
 
@@ -595,7 +596,11 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     final status = action['status']?.toString() ?? '';
     final accountId = account['id']?.toString();
     var accountLabel = '—';
-    for (final candidate in [account['label'], account['email'], account['alias']]) {
+    for (final candidate in [
+      account['label'],
+      account['email'],
+      account['alias'],
+    ]) {
       final text = candidate?.toString();
       if (text != null && text.isNotEmpty && text != accountId) {
         accountLabel = text;
@@ -691,7 +696,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                           'actions.reject',
                           id: action['id'].toString(),
                         ),
-                  child: const Text('拒绝'),
+                  child: const Text('Decline'),
                 ),
               ],
             ),
@@ -729,12 +734,12 @@ class _NaPersonalPageState extends State<NaPersonalPage>
   }
 
   static const _connectionStatusLabels = {
-    'ACTIVE': '已连接',
+    'ACTIVE': 'Connected',
     'DISABLED': '已停用',
     'EXPIRED': '授权已过期',
     'INITIATED': '等待授权',
     'INITIALIZING': '准备授权',
-    'FAILED': '连接失败',
+    'FAILED': 'Connection failed',
     'REVOKED': '已撤销',
   };
 
@@ -797,9 +802,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
           onSave: _saveComposioSettings,
         ),
       if (composio['configured'] != true)
-        _note(
-          settings['enabled'] == false ? '连接服务已关闭，可在上方开启。' : '请先保存项目密钥。',
-        )
+        _note(settings['enabled'] == false ? '连接服务已关闭，可在上方开启。' : '请先保存项目密钥。')
       else ...[
         for (final account in accounts)
           _record(
@@ -851,10 +854,10 @@ class _NaPersonalPageState extends State<NaPersonalPage>
   }
 
   Future<void> _editMemory([Map<String, dynamic>? memory]) async {
-    final result = await _edit(memory == null ? '新增记忆' : '编辑记忆', [
+    final result = await _edit(memory == null ? 'Edit Memory' : 'Edit Memory', [
       (
         key: 'key',
-        label: '名称',
+        label: 'Name',
         value: memory?['key']?.toString() ?? '',
         lines: 1,
       ),
@@ -876,11 +879,11 @@ class _NaPersonalPageState extends State<NaPersonalPage>
 
   List<Widget> _memories() => [
     _heading(
-      '长期记忆',
+      'Long-term Memory',
       trailing: TextButton.icon(
         onPressed: _disabled ? null : _editMemory,
         icon: const Icon(LucideIcons.plus, size: 16),
-        label: const Text('新增'),
+        label: const Text('Add'),
       ),
     ),
     OmniSettingsSearchField(
@@ -915,7 +918,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                   onPressed: _disabled || memory['truncated'] == true
                       ? null
                       : () => _editMemory(memory),
-                  child: const Text('编辑'),
+                  child: const Text('Edit'),
                 ),
                 TextButton(
                   onPressed: _disabled
@@ -973,7 +976,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                       'scenarios.activate',
                       id: scenario['id'].toString(),
                     ),
-              child: Text(scenario['enabled'] == true ? '已启用' : '启用此职责'),
+              child: Text(scenario['enabled'] == true ? 'Enabled' : 'Enabled'),
             ),
           ],
         ),
@@ -983,7 +986,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       trailing: TextButton.icon(
         onPressed: _disabled ? null : () => _editRoutine(),
         icon: const Icon(LucideIcons.plus, size: 16),
-        label: const Text('新增'),
+        label: const Text('Add'),
       ),
     ),
     for (final routine in _list(_data['routines']))
@@ -1029,7 +1032,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                 ),
                 TextButton(
                   onPressed: _disabled ? null : () => _editRoutine(routine),
-                  child: const Text('编辑'),
+                  child: const Text('Edit'),
                 ),
                 TextButton(
                   onPressed: _disabled
@@ -1046,7 +1049,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                             );
                           }
                         },
-                  child: const Text('删除'),
+                  child: const Text('Delete'),
                 ),
               ],
             ),
@@ -1121,7 +1124,9 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             _note(user['about']?.toString() ?? ''),
             _note(user['goals']?.toString() ?? ''),
             const Divider(),
-            Text('${agent['name'] ?? 'Na'} · ${agent['role'] ?? '个人助理'}'),
+            Text(
+              '${agent['name'] ?? 'Na'} · ${agent['role'] ?? 'Personal assistant'}',
+            ),
             _note(agent['tone']?.toString() ?? ''),
             _note(agent['instructions']?.toString() ?? ''),
           ],
@@ -1197,7 +1202,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       for (final field in [
         ('name', '你的称呼'),
         ('timezone', '时区（如 Asia/Shanghai）'),
-        ('locale', '语言'),
+        ('locale', 'Language'),
         ('about', '关于你'),
         ('goals', '当前目标'),
       ])
@@ -1302,14 +1307,14 @@ class _NaPersonalEditDialogState extends State<_NaPersonalEditDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Cancel'),
       ),
       FilledButton(
         onPressed: () => Navigator.pop(context, {
           for (final field in widget.fields)
             field.key: _controllers[field.key]!.text.trim(),
         }),
-        child: const Text('保存'),
+        child: const Text('Save'),
       ),
     ],
   );

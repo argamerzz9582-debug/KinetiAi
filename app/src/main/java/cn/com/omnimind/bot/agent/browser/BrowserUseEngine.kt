@@ -3461,7 +3461,7 @@ class BrowserUseEngine(
             if (request?.isForMainFrame == false) return
             tab.isLoading = false
             tab.currentUrl = request?.url?.toString() ?: tab.currentUrl
-            tab.lastError = error?.description?.toString() ?: "页面加载失败"
+            tab.lastError = error?.description?.toString() ?: "Page load failed"
             tab.loadWaiter?.takeIf { it.isActive }?.complete(
                 LoadSnapshot(
                     url = tab.currentUrl,

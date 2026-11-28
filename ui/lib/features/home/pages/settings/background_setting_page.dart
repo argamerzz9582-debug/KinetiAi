@@ -13,8 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/l10n/app_language_mode.dart';
-import 'package:ui/l10n/app_locale_controller.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/services/app_background_service.dart';
 import 'package:ui/services/overlay_service.dart';
@@ -68,32 +66,32 @@ class _OverlayPetOption {
 const List<_AppearanceTextColorPreset> _kAppearanceTextColorPresets =
     <_AppearanceTextColorPreset>[
       _AppearanceTextColorPreset(
-        label: '白',
+        label: 'White',
         hex: '#FFFFFF',
         color: Color(0xFFFFFFFF),
       ),
       _AppearanceTextColorPreset(
-        label: '深灰',
+        label: 'Dark Gray',
         hex: '#353E53',
         color: Color(0xFF353E53),
       ),
       _AppearanceTextColorPreset(
-        label: '浅蓝',
+        label: 'Light Blue',
         hex: '#DCEBFF',
         color: Color(0xFFDCEBFF),
       ),
       _AppearanceTextColorPreset(
-        label: '藏蓝',
+        label: 'Navy',
         hex: '#1D3E7B',
         color: Color(0xFF1D3E7B),
       ),
       _AppearanceTextColorPreset(
-        label: '青绿',
+        label: 'Teal',
         hex: '#2F7A4A',
         color: Color(0xFF2F7A4A),
       ),
       _AppearanceTextColorPreset(
-        label: '暖黄',
+        label: 'Warm Yellow',
         hex: '#F59E0B',
         color: Color(0xFFF59E0B),
       ),
@@ -130,8 +128,8 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   List<_OverlayPetOption> _petOptions = const [
     _OverlayPetOption(
       id: 'builtin:xiaowan',
-      name: '小万',
-      description: '默认的桌面悬浮窗宠物',
+      name: 'Kinetix AI',
+      description: 'Default desktop floating pet',
       imagePath: '',
       isBuiltin: true,
     ),
@@ -609,16 +607,14 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         final glass = ref.watch(liquidGlassSettingsProvider);
         final notifier = ref.read(liquidGlassSettingsProvider.notifier);
         return OmniSettingsGroup(
-          title: english ? 'Interface' : '界面',
+          title: 'Interface',
           children: [
             _buildThemeSettingCard(),
             _buildLanguageSettingCard(),
             OmniSettingsTile(
               icon: LucideIcons.droplets,
-              title: english ? 'Liquid glass' : '液态玻璃',
-              subtitle: english
-                  ? 'Translucent surfaces with flowing light'
-                  : '通透的表面与流动的光影',
+              title: 'Liquid glass',
+              subtitle: 'Translucent surfaces with flowing light',
               translateText: false,
               onTap: () => notifier.setEnabled(!glass.enabled),
               trailing: OmniSettingsSwitch(
@@ -629,7 +625,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
             ),
             OmniSettingsTile(
               icon: LucideIcons.sparkles,
-              title: english ? 'Effect quality' : '效果质量',
+              title: 'Effect quality',
               translateText: false,
               trailing: OmniSettingsDropdown<LiquidGlassQuality>(
                 dropdownKey: const ValueKey('appearance-liquid-glass-quality'),
@@ -637,11 +633,11 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                 options: [
                   OmniSettingsOption(
                     value: LiquidGlassQuality.standard,
-                    label: english ? 'Standard' : '标准',
+                    label: 'Standard',
                   ),
                   OmniSettingsOption(
                     value: LiquidGlassQuality.ultra,
-                    label: english ? 'Ultra' : '极致',
+                    label: 'Ultra',
                   ),
                 ],
                 onChanged: glass.enabled
@@ -797,8 +793,9 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
           // The miniature is a fixed-scale canvas; its own chat-size control
           // scales the preview without enlarging its fixed-height bubbles.
           MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.noScaling),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.noScaling),
             child: AppBackgroundPreview(
               config: _previewConfig,
               kind: _previewKind,
@@ -821,96 +818,10 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildLanguageSettingCard() {
-    return Consumer(
-      builder: (context, ref, child) {
-        final mode = ref.watch(appLanguageModeProvider);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            OmniSettingsTile(
-              icon: LucideIcons.languages,
-              title: context.l10n.languageTitle,
-              subtitle: context.l10n.languageSubtitle,
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (constraints.maxWidth <
-                      440 * MediaQuery.textScalerOf(context).scale(1)) {
-                    return Align(
-                      alignment: Alignment.centerLeft,
-                      child: OmniSettingsDropdown<AppLanguageMode>(
-                        dropdownKey: const ValueKey(
-                          'appearance-language-dropdown',
-                        ),
-                        value: mode,
-                        options: [
-                          OmniSettingsOption(
-                            value: AppLanguageMode.system,
-                            label: context.l10n.languageFollowSystem,
-                          ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.zhHans,
-                            label: context.l10n.languageZhHans,
-                          ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.en,
-                            label: context.l10n.languageEnglish,
-                          ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.ptBr,
-                            label: context.l10n.languagePortugueseBr,
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            ref
-                                .read(appLanguageModeProvider.notifier)
-                                .setLanguageMode(value);
-                          }
-                        },
-                      ),
-                    );
-                  }
-                  return OmniSegmentedSlider<AppLanguageMode>(
-                    key: const ValueKey('language-mode-slider'),
-                    value: mode,
-                    keyPrefix: 'language-mode-option',
-                    options: [
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.system,
-                        label: context.l10n.languageFollowSystem,
-                        id: 'system',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.zhHans,
-                        label: context.l10n.languageZhHans,
-                        id: 'zhHans',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.en,
-                        label: context.l10n.languageEnglish,
-                        id: 'en',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.ptBr,
-                        label: context.l10n.languagePortugueseBr,
-                        id: 'ptBr',
-                      ),
-                    ],
-                    onChanged: (nextMode) {
-                      ref
-                          .read(appLanguageModeProvider.notifier)
-                          .setLanguageMode(nextMode);
-                    },
-                  );
-                },
-              ),
-            ),
-          ],
-        );
-      },
+    return const OmniSettingsTile(
+      icon: LucideIcons.languages,
+      title: 'Language',
+      subtitle: 'English',
     );
   }
 
@@ -1162,8 +1073,8 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     final options = <_OverlayPetOption>[
       const _OverlayPetOption(
         id: 'builtin:xiaowan',
-        name: '小万',
-        description: '默认的桌面悬浮窗宠物',
+        name: 'Kinetix AI',
+        description: 'Default desktop floating pet',
         imagePath: '',
         isBuiltin: true,
       ),
@@ -1251,8 +1162,9 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     }
     final customOptions = dedupedDiscovered.values.toList()
       ..sort((left, right) {
-        final timeCompare = _petSortTimestamp(left)
-            .compareTo(_petSortTimestamp(right));
+        final timeCompare = _petSortTimestamp(
+          left,
+        ).compareTo(_petSortTimestamp(right));
         if (timeCompare != 0) {
           return timeCompare;
         }
@@ -1335,7 +1247,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       isBuiltin: false,
       animationLabel:
           _looksLikePetAtlas(_sourceFileForGeneratedPetPreview(file).path)
-          ? 'Codex 动态宠物 · 7 类动作'
+          ? 'Codex animated pet · 7 action types'
           : '',
     );
   }
@@ -1369,7 +1281,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       'pet_type',
       'type',
       '宠物类型',
-      '类型',
+      'Type',
     ]);
     final visualStyle = _firstMetadataValue(metadata, [
       'visualStyle',
@@ -1524,7 +1436,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       try {
         final text = await candidate.readAsString();
         final displayName =
-            _firstMarkdownValue(text, ['名称', '名字', 'name']) ??
+            _firstMarkdownValue(text, ['Name', '名字', 'name']) ??
             _petNameForFile(file, workspaceRoot ?? file.parent.path);
         final description =
             _firstMarkdownValue(text, [
@@ -1532,7 +1444,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
               '描述',
               'description',
               '视觉风格',
-              '类型',
+              'Type',
             ]) ??
             _petDescriptionForFile(file, workspaceRoot ?? file.parent.path);
         return {'displayName': displayName, 'description': description};
@@ -2194,7 +2106,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         : parentSegments.last;
     final fileBaseName = _petIdentityBaseName(displayFile);
     final rawName = parentName.isEmpty
-        ? (fileBaseName == 'current' ? '自定义宠物' : fileBaseName)
+        ? (fileBaseName == 'current' ? 'Custom Pet' : fileBaseName)
         : parentName;
     return rawName
         .replaceAll(RegExp(r'[-_]+'), ' ')
@@ -2264,16 +2176,15 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   String _baseNameWithoutExtension(File file) {
-    return _displayFileNameForPetImage(file)
-        .replaceAll(RegExp(r'\.[^.]+$'), '')
-        .trim();
+    return _displayFileNameForPetImage(
+      file,
+    ).replaceAll(RegExp(r'\.[^.]+$'), '').trim();
   }
 
   String _pathBaseName(String path) {
-    final segments = _normalizePath(path)
-        .split('/')
-        .where((segment) => segment.isNotEmpty)
-        .toList();
+    final segments = _normalizePath(
+      path,
+    ).split('/').where((segment) => segment.isNotEmpty).toList();
     return segments.isEmpty ? '' : segments.last;
   }
 
@@ -2358,14 +2269,17 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       }
       await _applyPetSelection(installedOption);
       if (!mounted) return;
-      showToast(context.trLegacy('宠物已导入并选中'), type: ToastType.success);
+      showToast(
+        context.trLegacy('Pet imported and selected'),
+        type: ToastType.success,
+      );
     } catch (error) {
       if (!mounted) return;
       final message = error is PetPackageException
           ? error.message
           : error.toString();
       showToast(
-        '${context.trLegacy('导入宠物失败')}：$message',
+        '${context.trLegacy('Failed to import pet')}：$message',
         type: ToastType.error,
       );
     } finally {
@@ -2385,7 +2299,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       selectedId: selectedOption.id,
     );
     if (!mounted) return;
-    showToast(context.trLegacy('宠物列表已刷新'), type: ToastType.success);
+    showToast(context.trLegacy('Pet list refreshed'), type: ToastType.success);
   }
 
   Future<void> _selectPet(_OverlayPetOption option) async {
@@ -2395,7 +2309,10 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       await _applyPetSelection(option);
     } catch (error) {
       if (!mounted) return;
-      showToast(context.trLegacy('选择宠物失败'), type: ToastType.error);
+      showToast(
+        context.trLegacy('Failed to select pet'),
+        type: ToastType.error,
+      );
     } finally {
       if (mounted) setState(() => _petBusy = false);
     }
@@ -2455,7 +2372,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            context.trLegacy('宠物'),
+                            context.trLegacy('Pet'),
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -2464,7 +2381,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            '${context.trLegacy('已选')}：${selectedOption.name}',
+                            '${context.trLegacy('Selected')}：${selectedOption.name}',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: palette.textSecondary,
@@ -2475,7 +2392,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                     ),
                     const SizedBox(width: 8),
                     OmniCircleButton(
-                      tooltip: context.trLegacy('刷新'),
+                      tooltip: context.trLegacy('Reload'),
                       onPressed: _petBusy ? null : _refreshPetOptions,
                       icon: LucideIcons.refreshCw,
                       foregroundColor: palette.textSecondary,
@@ -2525,7 +2442,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.trLegacy('导入 Codex 宠物包'),
+                  context.trLegacy('Import Codex Pet Package'),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -2535,7 +2452,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                 const SizedBox(height: 3),
                 Text(
                   context.trLegacy(
-                    '支持 .codex-pet.zip（pet.json + spritesheet.webp）',
+                    'Supports .codex-pet.zip (pet.json + spritesheet.webp)',
                   ),
                   style: TextStyle(fontSize: 12, color: palette.textSecondary),
                 ),
@@ -2547,7 +2464,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
             key: const ValueKey('pet-package-import-button'),
             onPressed: _petBusy ? null : _importPetPackage,
             icon: const Icon(LucideIcons.fileUp, size: 18),
-            label: Text(context.trLegacy('上传压缩包')),
+            label: Text(context.trLegacy('Upload Package')),
           ),
         ],
       ),
@@ -2606,7 +2523,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
             const SizedBox(width: 12),
             FilledButton.tonal(
               onPressed: selected || _petBusy ? null : () => _selectPet(option),
-              child: Text(context.trLegacy(selected ? '已选' : '选择')),
+              child: Text(context.trLegacy(selected ? 'Selected' : 'Select')),
             ),
           ],
         ),

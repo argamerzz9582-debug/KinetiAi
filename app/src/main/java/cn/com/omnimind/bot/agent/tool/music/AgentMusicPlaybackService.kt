@@ -294,7 +294,7 @@ class AgentMusicPlaybackService : Service() {
                     startProgressUpdates()
                     notificationManager.notify(NOTIFICATION_ID, buildNotification())
                 }.onFailure { error ->
-                    handlePlaybackError("开始播放失败：${error.message ?: "未知错误"}")
+                    handlePlaybackError("开始播放失败：${error.message ?: "Unknown error"}")
                 }
             }
             setOnCompletionListener { completed ->
@@ -320,7 +320,7 @@ class AgentMusicPlaybackService : Service() {
             mediaPlayer = player
         }.onFailure { error ->
             runCatching { player.release() }
-            handlePlaybackError("无法打开音频：${error.message ?: "未知错误"}")
+            handlePlaybackError("无法打开音频：${error.message ?: "Unknown error"}")
         }
     }
 
@@ -401,7 +401,7 @@ class AgentMusicPlaybackService : Service() {
             startProgressUpdates()
             notificationManager.notify(NOTIFICATION_ID, buildNotification())
         }.onFailure { error ->
-            handlePlaybackError("恢复播放失败：${error.message ?: "未知错误"}")
+            handlePlaybackError("恢复播放失败：${error.message ?: "Unknown error"}")
         }
     }
 
@@ -422,7 +422,7 @@ class AgentMusicPlaybackService : Service() {
             )
             notificationManager.notify(NOTIFICATION_ID, buildNotification())
         }.onFailure { error ->
-            handlePlaybackError("跳转播放进度失败：${error.message ?: "未知错误"}")
+            handlePlaybackError("跳转播放进度失败：${error.message ?: "Unknown error"}")
         }
     }
 
@@ -499,7 +499,7 @@ class AgentMusicPlaybackService : Service() {
                 true
             }
         }.getOrElse { error ->
-            handlePlaybackError("无法开始音频播放：${error.message ?: "未知错误"}")
+            handlePlaybackError("无法开始音频播放：${error.message ?: "Unknown error"}")
             false
         }
     }
@@ -600,21 +600,21 @@ class AgentMusicPlaybackService : Service() {
                 requestCode = 811002,
                 action = ACTION_PAUSE,
                 iconRes = android.R.drawable.ic_media_pause,
-                title = "暂停"
+                title = "Pause"
             )
         } else {
             compactActions += buildNotificationAction(
                 requestCode = 811003,
                 action = ACTION_RESUME,
                 iconRes = android.R.drawable.ic_media_play,
-                title = "继续"
+                title = "Continue"
             )
         }
         compactActions += buildNotificationAction(
             requestCode = 811004,
             action = ACTION_STOP,
             iconRes = android.R.drawable.ic_menu_close_clear_cancel,
-            title = "停止"
+            title = "Stop"
         )
 
         val builder = Notification.Builder(this, CHANNEL_ID)

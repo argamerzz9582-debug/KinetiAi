@@ -282,7 +282,7 @@ class FileToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "读取文件失败")
+            helper.errorResult(toolName, e.message, "Failed to read file")
         }
     }
 
@@ -310,13 +310,13 @@ class FileToolHandler(
         return try {
             val path = args["path"]?.jsonPrimitive?.content?.trim().orEmpty()
             val content = args["content"]?.jsonPrimitive?.content
-                ?: throw IllegalArgumentException("缺少 content")
+                ?: throw IllegalArgumentException("Missing content")
             helper.requireWorkspaceStorageAccess(callback)?.let { return it }
             helper.requirePublicStorageAccessIfNeeded(
                 callback,
                 path
             )?.let { return it }
-            helper.reportToolProgress(callback, toolName, "正在写入文件")
+            helper.reportToolProgress(callback, toolName, "Writing file")
             val file = workspaceManager.resolvePath(
                 inputPath = path,
                 workspace = workspace,
@@ -355,7 +355,7 @@ class FileToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "写入文件失败")
+            helper.errorResult(toolName, e.message, "Failed to write file")
         }
     }
 
@@ -371,18 +371,18 @@ class FileToolHandler(
                 callback,
                 args["path"]?.jsonPrimitive?.contentOrNull
             )?.let { return it }
-            helper.reportToolProgress(callback, toolName, "正在编辑文件")
+            helper.reportToolProgress(callback, toolName, "Editing file")
             val file = workspaceManager.resolvePath(
                 inputPath = args["path"]?.jsonPrimitive?.content?.trim().orEmpty(),
                 workspace = workspace,
                 allowPublicStorage = true
             )
             require(file.exists() && file.isFile) { "目标文件不存在：${file.absolutePath}" }
-            val oldText = args["oldText"]?.jsonPrimitive?.content ?: throw IllegalArgumentException("缺少 oldText")
+            val oldText = args["oldText"]?.jsonPrimitive?.content ?: throw IllegalArgumentException("Missing oldText")
             val newText = args["newText"]?.jsonPrimitive?.content ?: ""
             val replaceAll = args["replaceAll"]?.jsonPrimitive?.contentOrNull?.toBooleanStrictOrNull() ?: false
             val original = file.readText()
-            require(original.contains(oldText)) { "文件中未找到 oldText" }
+            require(original.contains(oldText)) { "oldText was not found in the file" }
             val updated = if (replaceAll) {
                 original.replace(oldText, newText)
             } else {
@@ -409,7 +409,7 @@ class FileToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "编辑文件失败")
+            helper.errorResult(toolName, e.message, "Failed to edit file")
         }
     }
 
@@ -455,14 +455,14 @@ class FileToolHandler(
                 success = true,
                 workspaceId = workspace.id,
                 actions = listOf(
-                    helper.buildOpenDirectoryAction(workspaceManager, workspace, directory, "打开目录")
+                    helper.buildOpenDirectoryAction(workspaceManager, workspace, directory, "Open Directory")
                 )
             )
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "列目录失败")
+            helper.errorResult(toolName, e.message, "Failed to list directory")
         }
     }
 
@@ -475,7 +475,7 @@ class FileToolHandler(
         return try {
             helper.requireWorkspaceStorageAccess(callback)?.let { return it }
             val query = args["query"]?.jsonPrimitive?.content?.trim().orEmpty()
-            require(query.isNotEmpty()) { "缺少 query" }
+            require(query.isNotEmpty()) { "Missing query" }
             val pathArg = args["path"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
             helper.requirePublicStorageAccessIfNeeded(callback, pathArg)?.let { return it }
             val directory = if (pathArg.isBlank()) {
@@ -520,7 +520,7 @@ class FileToolHandler(
             )
             ToolExecutionResult.ContextResult(
                 toolName = toolName,
-                summaryText = helper.localized(if (results.isEmpty()) "未找到匹配结果" else "找到 ${results.size} 个匹配结果"),
+                summaryText = helper.localized(if (results.isEmpty()) "No matching results found" else "找到 ${results.size} 个匹配结果"),
                 previewJson = helper.encodeLocalizedPayload(payload),
                 rawResultJson = helper.encodeLocalizedPayload(payload),
                 success = true,
@@ -530,7 +530,7 @@ class FileToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "搜索文件失败")
+            helper.errorResult(toolName, e.message, "Failed to search files")
         }
     }
 
@@ -584,7 +584,7 @@ class FileToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "查看文件信息失败")
+            helper.errorResult(toolName, e.message, "Failed to inspect file info")
         }
     }
 
@@ -601,7 +601,7 @@ class FileToolHandler(
                 args["sourcePath"]?.jsonPrimitive?.contentOrNull,
                 args["targetPath"]?.jsonPrimitive?.contentOrNull
             )?.let { return it }
-            helper.reportToolProgress(callback, toolName, "正在移动文件")
+            helper.reportToolProgress(callback, toolName, "Moving file")
             val source = workspaceManager.resolvePath(
                 args["sourcePath"]?.jsonPrimitive?.content?.trim().orEmpty(),
                 workspace,
@@ -643,7 +643,7 @@ class FileToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "移动文件失败")
+            helper.errorResult(toolName, e.message, "Failed to move file")
         }
     }
 }

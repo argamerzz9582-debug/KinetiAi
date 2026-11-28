@@ -117,7 +117,7 @@ object WebChatRoutes {
                 val body = call.receiveJson()
                 call.respondJson(
                     conversationService.createConversation(
-                        title = body["title"]?.toString() ?: "新对话",
+                        title = body["title"]?.toString() ?: "New conversation",
                         mode = body["mode"]?.toString() ?: "agent",
                         summary = body["summary"]?.toString(),
                         parentConversationId = (body["parentConversationId"] as? Number)

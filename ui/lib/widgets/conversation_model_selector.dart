@@ -352,7 +352,7 @@ class _ConversationModelSelectorContentState
                   isDense: true,
                   filled: false,
                   fillColor: Colors.transparent,
-                  hintText: LegacyTextLocalizer.localize('搜索模型 ID'),
+                  hintText: LegacyTextLocalizer.localize('Search model ID'),
                   hintStyle: TextStyle(
                     fontSize: 13,
                     color: palette.textTertiary,
@@ -493,7 +493,10 @@ class _ConversationModelSelectorContentState
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
       child: Text(
-        label ?? LegacyTextLocalizer.localize('该 Provider 暂无可选模型'),
+        label ??
+            LegacyTextLocalizer.localize(
+              'No selectable models for this provider',
+            ),
         style: TextStyle(fontSize: 12, color: context.omniPalette.textTertiary),
       ),
     );
@@ -552,7 +555,7 @@ class _ConversationModelSelectorContentState
                       children: [
                         if (choices.isEmpty)
                           _buildMutedMessage(
-                            widget.emptyMatchesLabel ?? '没有匹配的选项',
+                            widget.emptyMatchesLabel ?? 'No matching options',
                           ),
                         for (final model in choices)
                           _buildModelRow(model: model),
@@ -566,7 +569,9 @@ class _ConversationModelSelectorContentState
                     padding: const EdgeInsets.all(16),
                     child: Text(
                       widget.emptyProvidersLabel ??
-                          LegacyTextLocalizer.localize('请先在模型提供商页配置 Provider'),
+                          LegacyTextLocalizer.localize(
+                            'Please configure a provider in Model Providers first',
+                          ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,
@@ -580,7 +585,7 @@ class _ConversationModelSelectorContentState
                     padding: const EdgeInsets.all(16),
                     child: Text(
                       widget.emptyMatchesLabel ??
-                          LegacyTextLocalizer.localize('没有匹配的模型'),
+                          LegacyTextLocalizer.localize('No matching models'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,

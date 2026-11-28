@@ -134,9 +134,9 @@ class TerminalToolHandler(
             helper.reportToolProgress(
                 callback,
                 toolName,
-                "正在调用内嵌终端环境执行命令",
+                "Running a command in the embedded terminal environment",
                 mapOf(
-                    "summary" to "正在调用内嵌终端环境执行命令",
+                    "summary" to "Running a command in the embedded terminal environment",
                     "terminalStreamState" to "starting"
                 ),
                 toolHandle = toolHandle
@@ -168,15 +168,15 @@ class TerminalToolHandler(
                         callback,
                         toolName,
                         if (update.outputDelta.isBlank()) {
-                            "正在调用内嵌终端环境执行命令"
+                            "Running a command in the embedded terminal environment"
                         } else {
-                            "终端输出更新中"
+                            "Updating terminal output"
                         },
                         mapOf<String, Any?>(
                             "summary" to if (update.outputDelta.isBlank()) {
-                                "正在调用内嵌终端环境执行命令"
+                                "Running a command in the embedded terminal environment"
                             } else {
-                                "终端输出更新中"
+                                "Updating terminal output"
                             },
                             "terminalSessionId" to update.sessionId,
                             "terminalOutputDelta" to update.outputDelta,
@@ -196,7 +196,7 @@ class TerminalToolHandler(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            val errorMessage = helper.localized(e.message ?: "终端命令执行失败")
+            val errorMessage = helper.localized(e.message ?: "Terminal command failed")
             ToolExecutionResult.TerminalResult(
                 toolName = toolName,
                 summaryText = errorMessage,
@@ -220,7 +220,7 @@ class TerminalToolHandler(
         val toolName = "terminal_session_start"
         return try {
             helper.requireWorkspaceStorageAccess(callback)?.let { return it }
-            helper.reportToolProgress(callback, toolName, "正在启动内嵌终端会话")
+            helper.reportToolProgress(callback, toolName, "Starting embedded terminal session")
             val parsedArgs = parseTerminalSessionStartArgs(args)
             val workingDirectory = resolveShellWorkingDirectory(parsedArgs.workingDirectory, workspace)
             val result = EmbeddedTerminalRuntime.startSession(
@@ -261,7 +261,7 @@ class TerminalToolHandler(
                 actions = listOf(
                     ArtifactAction(
                         type = "workspace",
-                        label = helper.localized("打开工作区"),
+                        label = helper.localized("Open workspace"),
                         target = workspace.uriRoot,
                         payload = mapOf(
                             "workspaceId" to workspace.id,
@@ -275,7 +275,7 @@ class TerminalToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "终端会话启动失败")
+            helper.errorResult(toolName, e.message, "Failed to start terminal session")
         }
     }
 
@@ -302,9 +302,9 @@ class TerminalToolHandler(
             helper.reportToolProgress(
                 callback,
                 toolName,
-                "正在向终端会话发送命令",
+                "Sending command to terminal session",
                 mapOf(
-                    "summary" to "正在向终端会话发送命令",
+                    "summary" to "Sending command to terminal session",
                     "terminalSessionId" to sessionId,
                     "terminalStreamState" to "starting"
                 ),
@@ -320,7 +320,7 @@ class TerminalToolHandler(
                 workingDirectory = shellWorkingDirectory,
                 environment = terminalEnvironment,
                 onLiveUpdate = { update ->
-                    val summary = update.summary.ifBlank { "终端输出更新中" }
+                    val summary = update.summary.ifBlank { "Updating terminal output" }
                     helper.reportToolProgress(
                         callback,
                         toolName,
@@ -361,11 +361,11 @@ class TerminalToolHandler(
             ToolExecutionResult.TerminalResult(
                 toolName = toolName,
                 summaryText = helper.localized(if (!result.completed) {
-                    result.errorMessage ?: "会话命令仍在运行，请先读取输出确认状态"
+                    result.errorMessage ?: "The session command is still running. Read the output first to confirm its state."
                 } else if (result.errorMessage == null && result.success) {
-                    "会话命令执行完成"
+                    "Session command completed"
                 } else {
-                    result.errorMessage ?: "会话命令执行失败"
+                    result.errorMessage ?: "Session command failed"
                 }),
                 previewJson = helper.encodeLocalizedPayload(rawResult),
                 rawResultJson = helper.encodeLocalizedPayload(rawResult),
@@ -381,7 +381,7 @@ class TerminalToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "终端会话命令执行失败")
+            helper.errorResult(toolName, e.message, "Failed to execute terminal session command")
         }
     }
 
@@ -417,7 +417,7 @@ class TerminalToolHandler(
             )
             ToolExecutionResult.TerminalResult(
                 toolName = toolName,
-                summaryText = helper.localized(if (content.isBlank()) "终端会话暂无输出" else "已读取终端会话输出"),
+                summaryText = helper.localized(if (content.isBlank()) "Terminal session has no output yet" else "Read terminal session output"),
                 previewJson = helper.encodeLocalizedPayload(payload),
                 rawResultJson = helper.encodeLocalizedPayload(payload),
                 success = true,
@@ -432,7 +432,7 @@ class TerminalToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "读取终端会话失败")
+            helper.errorResult(toolName, e.message, "Failed to read terminal session output")
         }
     }
 
@@ -444,9 +444,9 @@ class TerminalToolHandler(
         val toolName = "terminal_session_stop"
         return try {
             helper.requireWorkspaceStorageAccess(callback)?.let { return it }
-            helper.reportToolProgress(callback, toolName, "正在结束终端会话")
+            helper.reportToolProgress(callback, toolName, "Stopping terminal session")
             val sessionId = args["sessionId"]?.jsonPrimitive?.content?.trim().orEmpty()
-            require(sessionId.isNotEmpty()) { "缺少 sessionId" }
+            require(sessionId.isNotEmpty()) { "Missing sessionId" }
             val owned = isOwnedTerminalSession(workspace.id, sessionId)
             val result = if (owned) {
                 EmbeddedTerminalRuntime.stopSession(helper.context, sessionId)
@@ -476,7 +476,7 @@ class TerminalToolHandler(
             throw e
         } catch (e: Exception) {
             helper.workspacePermissionResult(e, callback)?.let { return it }
-            helper.errorResult(toolName, e.message, "结束终端会话失败")
+            helper.errorResult(toolName, e.message, "Failed to stop terminal session")
         }
     }
 
@@ -583,7 +583,7 @@ class TerminalToolHandler(
                 timedOut = false,
                 resultCode = null,
                 errorCode = null,
-                errorMessage = helper.localized(error.message ?: "终端命令执行失败"),
+                errorMessage = helper.localized(error.message ?: "Terminal command failed"),
                 stdout = "",
                 stderr = fallbackSnapshot?.transcript.orEmpty(),
                 rawExtras = mapOf("executionPath" to "terminal_manager_session"),
@@ -620,7 +620,7 @@ class TerminalToolHandler(
                 if (!setupResult.completed || setupResult.timedOut || !setupResult.errorMessage.isNullOrBlank()) {
                     stopDirectTerminalSession(session.id)
                     throw IllegalStateException(
-                        helper.localized(setupResult.errorMessage ?: "终端会话初始化超时，可能仍在后台继续运行。")
+                        helper.localized(setupResult.errorMessage ?: "Terminal session initialization timed out and may still be running in the background.")
                     )
                 }
             }
@@ -642,7 +642,7 @@ class TerminalToolHandler(
         environment: Map<String, String>,
         onLiveUpdate: suspend (String) -> Unit = {}
     ): DirectTerminalCommandResult {
-        require(sessionId.isNotBlank()) { "缺少 sessionId" }
+        require(sessionId.isNotBlank()) { "Missing sessionId" }
         require(isOwnedTerminalSession(sessionId)) { "终端会话不存在或不属于当前 agent：$sessionId" }
         return withLocalTerminalManager { manager ->
             val preSnapshot = captureDirectTerminalSessionSnapshot(manager, sessionId)
@@ -655,7 +655,7 @@ class TerminalToolHandler(
                     transcript = preSnapshot.transcript,
                     currentDirectory = preSnapshot.currentDirectory,
                     commandRunning = true,
-                    errorMessage = helper.localized("当前会话仍有命令在执行，请先读取输出或停止会话。")
+                    errorMessage = helper.localized("A command is still running in the current session. Read its output or stop the session first.")
                 )
             }
             executeDirectCommandInSession(
@@ -669,7 +669,7 @@ class TerminalToolHandler(
     }
 
     private suspend fun readDirectTerminalSession(sessionId: String): DirectTerminalSessionSnapshot {
-        require(sessionId.isNotBlank()) { "缺少 sessionId" }
+        require(sessionId.isNotBlank()) { "Missing sessionId" }
         require(isOwnedTerminalSession(sessionId)) { "终端会话不存在或不属于当前 agent：$sessionId" }
         return withLocalTerminalManager { manager ->
             captureDirectTerminalSessionSnapshot(manager, sessionId)
@@ -718,7 +718,7 @@ class TerminalToolHandler(
                 transcript = snapshot.transcript,
                 currentDirectory = snapshot.currentDirectory,
                 commandRunning = true,
-                errorMessage = "当前会话仍有命令在执行，请先读取输出或停止会话。"
+                errorMessage = "A command is still running in the current session. Read its output or stop the session first."
             )
         }
 
@@ -768,7 +768,7 @@ class TerminalToolHandler(
                 transcript = snapshot.transcript,
                 currentDirectory = snapshot.currentDirectory,
                 commandRunning = snapshot.commandRunning,
-                errorMessage = helper.localized("终端命令等待超时，可能仍在后台继续运行。")
+                errorMessage = helper.localized("Terminal command timed out and may still be running in the background.")
             )
         }
 
@@ -786,7 +786,7 @@ class TerminalToolHandler(
 
     private fun buildDirectShellCommand(command: String, workingDirectory: String?, environment: Map<String, String>): String {
         val normalizedCommand = command.trim()
-        require(normalizedCommand.isNotEmpty()) { "command 不能为空" }
+        require(normalizedCommand.isNotEmpty()) { "`command` cannot be empty" }
         val segments = buildSessionSetupSegments(workingDirectory, environment).toMutableList()
         segments += normalizedCommand
         return segments.joinToString(separator = " && ")
@@ -987,11 +987,11 @@ class TerminalToolHandler(
         args: JsonObject,
     ): TerminalExecuteArgs {
         val command = args["command"]?.jsonPrimitive?.content?.trim().orEmpty()
-        require(command.isNotEmpty()) { "terminal_execute 缺少 command" }
+        require(command.isNotEmpty()) { "`terminal_execute` is missing `command`" }
         val requestedMode = args["executionMode"]?.jsonPrimitive?.contentOrNull?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
         if (requestedMode != null) {
             require(requestedMode == TermuxCommandSpec.EXECUTION_MODE_TERMUX || requestedMode == TermuxCommandSpec.EXECUTION_MODE_PROOT) {
-                "executionMode 仅支持 termux 或 proot"
+                "`executionMode` only supports `termux` or `proot`"
             }
         }
         val executionMode = requestedMode ?: TermuxCommandSpec.EXECUTION_MODE_TERMUX
@@ -1015,8 +1015,8 @@ class TerminalToolHandler(
     private fun parseTerminalSessionExecArgs(args: JsonObject): TerminalSessionExecArgs {
         val sessionId = args["sessionId"]?.jsonPrimitive?.content?.trim().orEmpty()
         val command = args["command"]?.jsonPrimitive?.content?.trim().orEmpty()
-        require(sessionId.isNotEmpty()) { "缺少 sessionId" }
-        require(command.isNotEmpty()) { "缺少 command" }
+        require(sessionId.isNotEmpty()) { "Missing sessionId" }
+        require(command.isNotEmpty()) { "Missing command" }
         return TerminalSessionExecArgs(
             sessionId = sessionId,
             command = command,
@@ -1028,7 +1028,7 @@ class TerminalToolHandler(
         args: JsonObject,
     ): TerminalSessionReadArgs {
         val sessionId = args["sessionId"]?.jsonPrimitive?.content?.trim().orEmpty()
-        require(sessionId.isNotEmpty()) { "缺少 sessionId" }
+        require(sessionId.isNotEmpty()) { "Missing sessionId" }
         return TerminalSessionReadArgs(
             sessionId = sessionId
         )

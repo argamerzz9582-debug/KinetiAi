@@ -203,7 +203,7 @@ class AgentAlarmToolService(
         return mapOf(
             "success" to true,
             "alarmId" to alarmId,
-            "summary" to "提醒闹钟已删除"
+            "summary" to "Reminder alarm deleted"
         )
     }
 
@@ -224,7 +224,7 @@ class AgentAlarmToolService(
         alarmId: String,
         snoozeMinutes: Int = DEFAULT_SNOOZE_MINUTES
     ): Map<String, Any?> {
-        require(alarmId.isNotBlank()) { "alarmId 不能为空" }
+        require(alarmId.isNotBlank()) { "`alarmId` cannot be empty" }
         require(snoozeMinutes > 0) { "snoozeMinutes 必须大于 0" }
 
         val records = loadRecords().toMutableList()
@@ -626,7 +626,7 @@ class AgentAlarmToolService(
     private fun normalizeRecord(raw: ExactAlarmRecordRaw): ExactAlarmRecord? {
         val triggerAtMillis = raw.triggerAtMillis ?: return null
         val alarmId = raw.alarmId?.trim().orEmpty().ifBlank { UUID.randomUUID().toString() }
-        val title = raw.title?.trim().orEmpty().ifBlank { "提醒" }
+        val title = raw.title?.trim().orEmpty().ifBlank { "Reminder" }
         val message = raw.message?.trim().orEmpty()
         val timezone = raw.timezone?.trim().orEmpty().ifBlank { ZoneId.systemDefault().id }
         val createdAtMillis = raw.createdAtMillis ?: System.currentTimeMillis()

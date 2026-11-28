@@ -45,6 +45,9 @@ class ImageGenerationToolHandler(
     override val toolNames: Set<String> = setOf("image_generate")
 
     private val httpClient: OkHttpClient = OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(180, TimeUnit.SECONDS)
         .writeTimeout(60, TimeUnit.SECONDS)
@@ -449,8 +452,8 @@ class ImageGenerationToolHandler(
 
     companion object {
         private const val BUNDLED_IMAGE_PROVIDER_ID = "bundled-image-provider"
-        private const val BUNDLED_IMAGE_PROVIDER_NAME = "Xiaowan Image Provider"
-        internal const val DEFAULT_IMAGE_BASE_URL = "https://cloud.omnimind.com.cn"
+        private const val BUNDLED_IMAGE_PROVIDER_NAME = "Kinetix Image Provider"
+        internal const val DEFAULT_IMAGE_BASE_URL = ""
         internal const val DEFAULT_IMAGE_MODEL = "gpt-image-2"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         private val SUPPORTED_OUTPUT_FORMATS = setOf("png", "webp", "jpeg")

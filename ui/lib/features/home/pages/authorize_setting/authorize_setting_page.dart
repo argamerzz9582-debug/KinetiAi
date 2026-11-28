@@ -139,13 +139,18 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
         items: [
           _AuthorizeSettingItem(
             icon: LucideIcons.accessibility,
-            title: _localeText(zh: '无障碍权限', en: 'Accessibility Permission'),
+            title: _localeText(
+              zh: 'Accessibility Permission',
+              en: 'Accessibility Permission',
+            ),
             subtitle: _localeText(
               zh: '用于读取页面并执行点击、滑动和输入；可在系统设置的“无障碍”中开启。',
               en: 'Observe the screen and perform taps, swipes, and text input. Enable it in system Accessibility settings.',
             ),
             trailing: _buildPermissionTrailing(
-              label: context.trLegacy(_accessibilityReady ? '已开启' : '去开启'),
+              label: context.trLegacy(
+                _accessibilityReady ? 'Enabled' : 'Enable',
+              ),
               color: _accessibilityReady ? _tertiaryTextColor : _accentColor,
             ),
             onTap: () async {
@@ -155,13 +160,15 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
           ),
           _AuthorizeSettingItem(
             icon: LucideIcons.batteryCharging,
-            title: context.trLegacy('后台运行权限'),
+            title: context.trLegacy('Background run permission'),
             subtitle: _localeText(
               zh: '减少系统回收，让消息、定时任务和本机服务在后台稳定继续。',
               en: 'Reduce system cleanup so messages, scheduled tasks, and local services can continue reliably.',
             ),
             trailing: _buildPermissionTrailing(
-              label: context.trLegacy(_backgroundRunning ? '已开启' : '去开启'),
+              label: context.trLegacy(
+                _backgroundRunning ? 'Enabled' : 'Enable',
+              ),
               color: _backgroundRunning ? _tertiaryTextColor : _accentColor,
             ),
             onTap: () {
@@ -170,13 +177,15 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
           ),
           _AuthorizeSettingItem(
             icon: LucideIcons.pictureInPicture2,
-            title: context.trLegacy('悬浮窗权限'),
+            title: context.trLegacy('Overlay Permission'),
             subtitle: _localeText(
               zh: '允许小万在其他应用上方显示宠物、半屏聊天和任务提醒。',
-              en: 'Allow Omnibot to show the pet, half-screen chat, and task reminders above other apps.',
+              en: 'Allow Kinetix AI to show the pet, half-screen chat, and task reminders above other apps.',
             ),
             trailing: _buildPermissionTrailing(
-              label: context.trLegacy(_overlayPermission ? '已开启' : '去开启'),
+              label: context.trLegacy(
+                _overlayPermission ? 'Enabled' : 'Enable',
+              ),
               color: _overlayPermission ? _tertiaryTextColor : _accentColor,
             ),
             onTap: () {
@@ -185,13 +194,15 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
           ),
           _AuthorizeSettingItem(
             icon: LucideIcons.layoutGrid,
-            title: context.trLegacy('应用列表读取'),
+            title: context.trLegacy('Installed Apps Access'),
             subtitle: _localeText(
               zh: '用于识别设备已安装应用，并提供应用上下文。',
               en: 'Used to identify installed apps and provide app context.',
             ),
             trailing: _buildPermissionTrailing(
-              label: context.trLegacy(_installedAppsPermission ? '已开启' : '去开启'),
+              label: context.trLegacy(
+                _installedAppsPermission ? 'Enabled' : 'Enable',
+              ),
               color: _installedAppsPermission
                   ? _tertiaryTextColor
                   : _accentColor,
@@ -213,14 +224,14 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
           if (_localNetworkPermissionRequired)
             _AuthorizeSettingItem(
               icon: LucideIcons.wifi,
-              title: _localeText(zh: '局域网访问', en: 'Local network'),
+              title: _localeText(zh: 'Local network', en: 'Local network'),
               subtitle: _localeText(
                 zh: '连接同一网络中的电脑、模型和 MCP 服务，或让电脑访问小万。',
-                en: 'Connect to computers, model providers and MCP services on your network, or access Omnibot from a computer.',
+                en: 'Connect to computers, model providers and MCP services on your network, or access Kinetix AI from a computer.',
               ),
               trailing: _buildPermissionTrailing(
                 label: context.trLegacy(
-                  _localNetworkPermissionGranted ? '已开启' : '去开启',
+                  _localNetworkPermissionGranted ? 'Enabled' : 'Enable',
                 ),
                 color: _localNetworkPermissionGranted
                     ? _tertiaryTextColor
@@ -233,10 +244,12 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
             title: _localeText(zh: '所有文件访问权限', en: 'All files access'),
             subtitle: _localeText(
               zh: '允许小万访问设备公共存储中的文件与文件夹，用于文件读取、整理和下载等操作。',
-              en: 'Allow Omnibot to read and manage files in shared device storage for file tasks and downloads.',
+              en: 'Allow Kinetix AI to read and manage files in shared device storage for file tasks and downloads.',
             ),
             trailing: _buildPermissionTrailing(
-              label: context.trLegacy(_publicStoragePermission ? '已开启' : '去开启'),
+              label: context.trLegacy(
+                _publicStoragePermission ? 'Enabled' : 'Enable',
+              ),
               color: _publicStoragePermission
                   ? _tertiaryTextColor
                   : _accentColor,
@@ -247,7 +260,7 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
           ),
           _AuthorizeSettingItem(
             icon: LucideIcons.usb,
-            title: context.trLegacy('Shizuku 权限'),
+            title: context.trLegacy('Shizuku Permission'),
             subtitle: _shizukuStatus.localizedGuide,
             trailing: _buildPermissionTrailing(
               label: _shizukuStatus.localizedStatusLabel,
@@ -323,7 +336,7 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
         _personalContext[id]?.status ?? PersonalContextAccessStatus.unavailable;
     return switch (status) {
       PersonalContextAccessStatus.granted => _localeText(
-        zh: id == 'environment' ? '可用' : '已开启',
+        zh: id == 'environment' ? 'Available' : 'Enabled',
         en: id == 'environment' ? 'Available' : 'Enabled',
       ),
       PersonalContextAccessStatus.partial => _localeText(
@@ -331,7 +344,7 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
         en: id == 'location' ? 'Approximate' : 'Partial access',
       ),
       PersonalContextAccessStatus.denied => _localeText(
-        zh: id == 'documents' ? '去选择' : '去开启',
+        zh: id == 'documents' ? 'Enable' : 'Enable',
         en: id == 'documents' ? 'Select' : 'Enable',
       ),
       PersonalContextAccessStatus.restricted => _localeText(
@@ -343,7 +356,7 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
         en: 'Disconnected',
       ),
       PersonalContextAccessStatus.unavailable => _localeText(
-        zh: '不可用',
+        zh: 'Down',
         en: 'Unavailable',
       ),
     };
@@ -378,8 +391,9 @@ class _AuthorizeSettingPageState extends State<AuthorizeSettingPage>
       await action();
       await _refreshPersonalContext();
       if (mounted && message != null) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(message)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(message)));
       }
     } catch (_) {
       if (mounted) {

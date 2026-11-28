@@ -10,11 +10,12 @@ import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/omni_adaptive_layout.dart';
 import 'package:ui/widgets/omni_circle_button.dart';
 
-typedef NaComposioEventsRequest = Future<Map<String, dynamic>> Function(
-  String operation, {
-  String? id,
-  Map<String, dynamic> payload,
-});
+typedef NaComposioEventsRequest =
+    Future<Map<String, dynamic>> Function(
+      String operation, {
+      String? id,
+      Map<String, dynamic> payload,
+    });
 
 /// Server resource management only. The supplied callback owns the Na identity.
 class NaComposioEventsPage extends StatefulWidget {
@@ -136,9 +137,9 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
           request('composio.read'),
           request('routines.list'),
         ]);
-        accounts = _list(data[0]['accounts'])
-            .where((a) => a['status'] == 'ACTIVE')
-            .toList();
+        accounts = _list(
+          data[0]['accounts'],
+        ).where((a) => a['status'] == 'ACTIVE').toList();
         toolkits = (data[0]['toolkits'] as List? ?? [])
             .whereType<String>()
             .toList();
@@ -347,11 +348,11 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('取消'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('确认'),
+              child: const Text('Confirm'),
             ),
           ],
         ),
@@ -413,11 +414,11 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('取消'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, controller.text),
-              child: const Text('保存'),
+              child: const Text('Save'),
             ),
           ],
         ),
@@ -510,7 +511,8 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                   enabled: !_disabled,
                   decoration: const InputDecoration(
                     labelText: '公网 HTTPS 回调 URL',
-                    hintText: 'https://your-na.example/api/integrations/composio/events/receive',
+                    hintText:
+                        'https://your-na.example/api/integrations/composio/events/receive',
                   ),
                 ),
                 const Padding(

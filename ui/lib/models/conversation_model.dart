@@ -40,8 +40,8 @@ enum ConversationMode {
   }
 
   String get displayLabel => switch (this) {
-    ConversationMode.normal => LegacyTextLocalizer.localize('小万'),
-    ConversationMode.chatOnly => LegacyTextLocalizer.localize('纯聊天'),
+    ConversationMode.normal => LegacyTextLocalizer.localize('Kinetix AI'),
+    ConversationMode.chatOnly => LegacyTextLocalizer.localize('Chat'),
     ConversationMode.openclaw => 'OpenClaw',
     ConversationMode.subagent => 'SubAgent',
     ConversationMode.agent => 'Agent',
@@ -241,9 +241,9 @@ class ConversationModel {
     final difference = today.difference(updatedDay).inDays;
 
     if (difference == 0) {
-      return LegacyTextLocalizer.localize('今天');
+      return LegacyTextLocalizer.localize('Today');
     } else if (difference == 1) {
-      return LegacyTextLocalizer.localize('昨天');
+      return LegacyTextLocalizer.localize('Yesterday');
     } else if (difference < 7) {
       // 显示星期几
       final weekdays = LegacyTextLocalizer.isEnglish

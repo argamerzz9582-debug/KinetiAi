@@ -134,10 +134,10 @@ class AppBackgroundVisualProfile {
       usesLightText ? const Color(0xFFA9F0B6) : const Color(0xFF52C41A);
 
   String get previewToneLabel => usesCustomTextColor
-      ? (LegacyTextLocalizer.isEnglish ? 'Custom Color' : '自定义颜色')
+      ? (LegacyTextLocalizer.isEnglish ? 'Custom Color' : 'Custom Color')
       : usesLightText
-      ? (LegacyTextLocalizer.isEnglish ? 'Light Text' : '浅色文本')
-      : (LegacyTextLocalizer.isEnglish ? 'Dark Text' : '深色文本');
+      ? (LegacyTextLocalizer.isEnglish ? 'Light Text' : 'Light Text')
+      : (LegacyTextLocalizer.isEnglish ? 'Dark Text' : 'Dark Text');
 
   static AppBackgroundVisualProfile derive({
     required AppBackgroundConfig config,
@@ -434,7 +434,7 @@ class AppBackgroundService {
       throw Exception(
         LegacyTextLocalizer.isEnglish
             ? 'Selected image does not exist'
-            : '所选图片不存在',
+            : 'Selected image does not exist',
       );
     }
     final directory = await _backgroundDirectory();

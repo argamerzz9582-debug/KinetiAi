@@ -352,7 +352,7 @@ class _SpotlightItem {
 const List<_SpotlightItem> _items = <_SpotlightItem>[
   _SpotlightItem(
     icon: LucideIcons.chevronLeft,
-    titleZh: '返回会话列表',
+    titleZh: 'Back to conversations',
     titleEn: 'Back to conversations',
     descriptionZh: '左上角的返回箭头带你回到首页。在那里可以查看历史会话、新建对话，并从菜单进入设置。',
     descriptionEn:
@@ -368,7 +368,7 @@ const List<_SpotlightItem> _items = <_SpotlightItem>[
   ),
   _SpotlightItem(
     icon: LucideIcons.ellipsis,
-    titleZh: '对话选项',
+    titleZh: 'Conversation options',
     titleEn: 'Conversation options',
     descriptionZh:
         '右上角“…”集中提供工作区文件、上下文用量与阈值、宠物等入口。终端、环境变量和浏览器会按当前模式与可用状态显示；向左滑动聊天页也能查看工作区。',
@@ -377,7 +377,7 @@ const List<_SpotlightItem> _items = <_SpotlightItem>[
   ),
   _SpotlightItem(
     icon: LucideIcons.slidersHorizontal,
-    titleZh: '模型与参数',
+    titleZh: 'Model & parameters',
     titleEn: 'Model and settings',
     descriptionZh: '点按输入框后，输入区会展开。底部右侧的模型名称可打开模型与参数菜单，查看或调整当前模式支持的选项。',
     descriptionEn:

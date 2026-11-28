@@ -176,7 +176,7 @@ class _NaComposioSettingsState extends State<NaComposioSettings> {
             FilledButton(
               key: const Key('na-composio-settings-save'),
               onPressed: disabled ? null : _save,
-              child: Text(_saving ? '正在保存…' : '保存'),
+              child: Text(_saving ? 'Save' : 'Save'),
             ),
             TextButton.icon(
               key: const Key('na-composio-get-key'),

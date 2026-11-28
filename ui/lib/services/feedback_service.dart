@@ -1,3 +1,4 @@
+import 'package:ui/services/personal_app_policy.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:ui/services/account_service.dart';
@@ -46,8 +47,8 @@ class FeedbackService {
           );
 
   static const apiUrl = String.fromEnvironment(
-    'OMNIBOT_FEEDBACK_API_URL',
-    defaultValue: 'https://omnibot.omnimind.com.cn/api/feedback',
+    'KINETIX_FEEDBACK_API_URL',
+    defaultValue: '',
   );
   static const maxFiles = 5;
   static const maxFileSize = 10 * 1024 * 1024;
@@ -83,7 +84,8 @@ class FeedbackService {
         files.map(
           (file) async => FeedbackAttachment(
             name: file.name,
-            size: await file.length() ??
+            size:
+                await file.length() ??
                 (throw const FeedbackException(FeedbackFailure.unreadableFile)),
             identifier: file.uri.toString(),
             readBytes: file.readAsByteStream,
@@ -109,6 +111,11 @@ class FeedbackService {
     List<FeedbackAttachment> attachments = const [],
     CancelToken? cancelToken,
   }) async {
+    if (apiUrl.isEmpty)
+      throw UnsupportedError(
+        'Feedback uploads are not configured in this personal build. Use local diagnostics instead.',
+      );
+    PersonalAppPolicy.requirePersonalEndpoint(apiUrl);
     title = title.trim();
     description = description.trim();
     contact = contact.trim();

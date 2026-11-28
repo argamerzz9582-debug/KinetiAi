@@ -190,19 +190,19 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
       final saved = await WebToolsConfigService.saveConfig(next);
       if (!mounted) return;
       _applyConfig(saved);
-      showToast(_text('已保存', 'Saved'), type: ToastType.success);
+      showToast(_text('Saved', 'Saved'), type: ToastType.success);
     } on PlatformException catch (e) {
       if (!mounted) return;
       final message = e.message?.trim();
       showToast(
         (message != null && message.isNotEmpty)
             ? message
-            : _text('保存失败', 'Failed to save'),
+            : _text('Save failed', 'Failed to save'),
         type: ToastType.error,
       );
     } catch (_) {
       if (!mounted) return;
-      showToast(_text('保存失败', 'Failed to save'), type: ToastType.error);
+      showToast(_text('Save failed', 'Failed to save'), type: ToastType.error);
     } finally {
       if (mounted) {
         setState(() => _saving = false);
@@ -211,7 +211,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
   }
 
   String _searchBackendLabel(WebToolBackend backend) => switch (backend) {
-    WebToolBackend.builtin => _text('内置默认 (DuckDuckGo)', 'Built-in (DuckDuckGo)'),
+    WebToolBackend.builtin => _text(
+      '内置默认 (DuckDuckGo)',
+      'Built-in (DuckDuckGo)',
+    ),
     WebToolBackend.deepseek => 'DeepSeek',
     WebToolBackend.custom => _text('自定义接口', 'Custom API'),
   };
@@ -245,7 +248,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('网页搜索与读取', 'Web Search & Fetch'),
+        title: _text('Web Search & Fetch', 'Web Search & Fetch'),
         primary: true,
       ),
       body: OmniContentWidth(
@@ -280,7 +283,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                       children: [
                         OmniSettingsTile(
                           icon: LucideIcons.search,
-                          title: _text('网页搜索 (web_search)', 'Web search (web_search)'),
+                          title: _text(
+                            '网页搜索 (web_search)',
+                            'Web search (web_search)',
+                          ),
                           translateText: false,
                           trailing: OmniSettingsDropdown<WebToolBackend>(
                             dropdownKey: const Key('web-tools-search-backend'),
@@ -297,7 +303,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                         ),
                         OmniSettingsTile(
                           icon: LucideIcons.fileText,
-                          title: _text('网页读取 (web_fetch)', 'Web fetch (web_fetch)'),
+                          title: _text(
+                            '网页读取 (web_fetch)',
+                            'Web fetch (web_fetch)',
+                          ),
                           translateText: false,
                           trailing: OmniSettingsDropdown<WebToolBackend>(
                             dropdownKey: const Key('web-tools-fetch-backend'),
@@ -349,7 +358,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                                   color: Colors.white,
                                 ),
                               )
-                            : Text(_text('保存', 'Save')),
+                            : Text(_text('Save', 'Save')),
                       ),
                     ),
                   ],
@@ -419,7 +428,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                   context,
                   labelText: _text('API Key（选填）', 'API Key (optional)'),
                   hintText: _hasProviderDeepSeekKey
-                      ? _text('留空则复用 DeepSeek 提供商密钥', 'Leave blank to reuse provider key')
+                      ? _text(
+                          '留空则复用 DeepSeek 提供商密钥',
+                          'Leave blank to reuse provider key',
+                        )
                       : 'sk-xxxx',
                   suffixIcon: IconButton(
                     splashRadius: 18,
@@ -528,7 +540,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     children: [
                       Expanded(
                         child: Text(
-                          _text('请求模板与响应字段', 'Request Template & Field Mapping'),
+                          _text(
+                            '请求模板与响应字段',
+                            'Request Template & Field Mapping',
+                          ),
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w500,
@@ -557,7 +572,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     style: context.omniInputTextStyle,
                     decoration: omniSettingsInputDecoration(
                       context,
-                      labelText: _text('请求体模板 (JSON)', 'Request Body Template (JSON)'),
+                      labelText: _text(
+                        '请求体模板 (JSON)',
+                        'Request Body Template (JSON)',
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -704,7 +722,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     children: [
                       Expanded(
                         child: Text(
-                          _text('请求模板与响应字段', 'Request Template & Field Mapping'),
+                          _text(
+                            '请求模板与响应字段',
+                            'Request Template & Field Mapping',
+                          ),
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w500,
@@ -733,7 +754,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     style: context.omniInputTextStyle,
                     decoration: omniSettingsInputDecoration(
                       context,
-                      labelText: _text('请求体模板 (JSON)', 'Request Body Template (JSON)'),
+                      labelText: _text(
+                        '请求体模板 (JSON)',
+                        'Request Body Template (JSON)',
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),

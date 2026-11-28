@@ -92,7 +92,7 @@ class RunLogOverviewPanel extends StatelessWidget {
               ),
               if (metrics.startedAt != null)
                 _MetricPill(
-                  label: _text(context, '开始', 'Started'),
+                  label: _text(context, 'Start', 'Started'),
                   value: formatRunLogTimestamp(metrics.startedAt!),
                 ),
               if (metrics.durationMs != null)
@@ -102,7 +102,7 @@ class RunLogOverviewPanel extends StatelessWidget {
                 ),
               if (metrics.model != null)
                 _MetricPill(
-                  label: _text(context, '模型', 'Model'),
+                  label: _text(context, 'Model', 'Model'),
                   value: metrics.model!,
                 ),
               if (metrics.callCount != null)
@@ -123,17 +123,17 @@ class RunLogOverviewPanel extends StatelessWidget {
                 ),
               if (usage.promptTokens != null)
                 _MetricPill(
-                  label: _text(context, '输入', 'Prompt'),
+                  label: _text(context, 'Input', 'Prompt'),
                   value: formatRunLogTokens(usage.promptTokens!),
                 ),
               if (usage.completionTokens != null)
                 _MetricPill(
-                  label: _text(context, '输出', 'Completion'),
+                  label: _text(context, 'Output', 'Completion'),
                   value: formatRunLogTokens(usage.completionTokens!),
                 ),
               if (usage.cachedTokens != null)
                 _MetricPill(
-                  label: _text(context, '缓存', 'Cached'),
+                  label: _text(context, 'Cache', 'Cached'),
                   value: formatRunLogTokens(usage.cachedTokens!),
                 ),
             ],
@@ -431,7 +431,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: _text(context, '关闭', 'Close'),
+                        tooltip: _text(context, 'Off', 'Close'),
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.close_rounded),
                       ),
@@ -574,12 +574,12 @@ class RunLogStepDetailSheet extends StatelessWidget {
                               ),
                             if (usage?.promptTokens != null)
                               _MetricPill(
-                                label: _text(context, '输入', 'Prompt'),
+                                label: _text(context, 'Input', 'Prompt'),
                                 value: formatRunLogTokens(usage!.promptTokens!),
                               ),
                             if (usage?.completionTokens != null)
                               _MetricPill(
-                                label: _text(context, '输出', 'Completion'),
+                                label: _text(context, 'Output', 'Completion'),
                                 value: formatRunLogTokens(
                                   usage!.completionTokens!,
                                 ),
@@ -732,7 +732,7 @@ class _RunLogStatus {
     final status = _string(payload['status']).toLowerCase();
     if (status == 'running' || status == 'pending') {
       return _RunLogStatus(
-        title: _text(context, '执行中', 'Execution in progress'),
+        title: _text(context, 'Executing', 'Execution in progress'),
         icon: Icons.timelapse_rounded,
         color: _runningColor(context),
       );
@@ -744,7 +744,7 @@ class _RunLogStatus {
       return _RunLogStatus(
         title: status == 'cancelled'
             ? _text(context, '执行已取消', 'Execution cancelled')
-            : _text(context, '执行失败', 'Execution failed'),
+            : _text(context, 'Failed', 'Execution failed'),
         icon: Icons.error_outline_rounded,
         color: _errorColor(context),
       );
@@ -763,14 +763,14 @@ String _actionTitle(
   Map<String, dynamic> args,
 ) {
   final action = switch (tool) {
-    'open_app' => _text(context, '打开应用', 'Open app'),
-    'click' => _text(context, '点击', 'Tap'),
-    'long_press' => _text(context, '长按', 'Long press'),
-    'input_text' || 'type' => _text(context, '输入文本', 'Enter text'),
-    'swipe' => _text(context, '滑动', 'Swipe'),
+    'open_app' => _text(context, 'Open app', 'Open app'),
+    'click' => _text(context, 'Click', 'Tap'),
+    'long_press' => _text(context, 'Long press', 'Long press'),
+    'input_text' || 'type' => _text(context, 'Input text', 'Enter text'),
+    'swipe' => _text(context, 'Swipe', 'Swipe'),
     'press_key' => _text(context, '系统按键', 'Press key'),
-    'wait' => _text(context, '等待', 'Wait'),
-    _ => tool.isEmpty ? _text(context, '操作', 'Action') : tool,
+    'wait' => _text(context, 'Wait', 'Wait'),
+    _ => tool.isEmpty ? _text(context, 'Action', 'Action') : tool,
   };
   final target = switch (tool) {
     'open_app' => _string(args['package_name']),

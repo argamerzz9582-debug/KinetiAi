@@ -89,7 +89,7 @@ class OmniFlowToolChannel(context: Context) {
         result: MethodChannel.Result,
     ) {
         val arguments = call.arguments.asStringMap()
-        val name = arguments.text("name").ifBlank { "手动录制" }
+        val name = arguments.text("name").ifBlank { "Manual recording" }
         val description = arguments.text("description").ifBlank { name }
         val enableDebugScreenshots = arguments.bool("enable_debug_screenshots")
 

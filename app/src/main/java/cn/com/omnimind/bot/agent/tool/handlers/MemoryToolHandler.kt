@@ -40,9 +40,9 @@ class MemoryToolHandler(
         return try {
             when (toolName) {
                 "memory_search" -> {
-                    helper.reportToolProgress(callback, toolName, "正在检索 workspace 记忆")
+                    helper.reportToolProgress(callback, toolName, "Searching workspace memory")
                     val query = args["query"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
-                    require(query.isNotEmpty()) { "query 不能为空" }
+                    require(query.isNotEmpty()) { "`query` cannot be empty" }
                     val requestedLimit = args["limit"]?.jsonPrimitive?.intOrNull
                     require(requestedLimit == null || requestedLimit > 0) {
                         "limit 必须大于 0"
@@ -71,7 +71,7 @@ class MemoryToolHandler(
                     ToolExecutionResult.ContextResult(
                         toolName = toolName,
                         summaryText = helper.localized(when {
-                            result.hits.isEmpty() -> "未命中相关记忆。"
+                            result.hits.isEmpty() -> "No relevant memory hits found."
                             result.fallbackLexical -> "命中 ${result.hits.size} 条记忆（词法检索）。"
                             else -> "命中 ${result.hits.size} 条记忆。"
                         }),
@@ -79,43 +79,43 @@ class MemoryToolHandler(
                     )
                 }
                 "memory_write_daily" -> {
-                    helper.reportToolProgress(callback, toolName, "正在写入当日记忆")
+                    helper.reportToolProgress(callback, toolName, "Writing daily memory")
                     val text = args["text"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
-                    require(text.isNotEmpty()) { "text 不能为空" }
+                    require(text.isNotEmpty()) { "`text` cannot be empty" }
                     env.workspaceMemoryService.appendDailyMemory(text)
                     val payload = mapOf(
                         "inserted" to true,
-                        "summary" to "已写入当日记忆"
+                        "summary" to "Daily memory written"
                     )
                     val payloadJson = helper.encodeLocalizedPayload(payload)
                     ToolExecutionResult.ContextResult(
                         toolName = toolName,
-                        summaryText = helper.localized("已写入当日短期记忆。"),
+                        summaryText = helper.localized("Short-term memory for today has been written."),
                         previewJson = payloadJson, rawResultJson = payloadJson, success = true
                     )
                 }
                 "memory_upsert_longterm" -> {
-                    helper.reportToolProgress(callback, toolName, "正在沉淀长期记忆")
+                    helper.reportToolProgress(callback, toolName, "Writing long-term memory")
                     val text = args["text"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
-                    require(text.isNotEmpty()) { "text 不能为空" }
+                    require(text.isNotEmpty()) { "`text` cannot be empty" }
                     env.workspaceMemoryService.appendLongTermMemory(text)
-                    val payload = mapOf("inserted" to true, "summary" to "已写入长期记忆")
+                    val payload = mapOf("inserted" to true, "summary" to "Long-term memory written")
                     val payloadJson = helper.encodeLocalizedPayload(payload)
                     ToolExecutionResult.ContextResult(
                         toolName = toolName,
-                        summaryText = helper.localized("已沉淀一条长期记忆。"),
+                        summaryText = helper.localized("One long-term memory entry has been stored."),
                         previewJson = payloadJson, rawResultJson = payloadJson, success = true
                     )
                 }
                 "memory_rollup_day" -> {
-                    helper.reportToolProgress(callback, toolName, "正在整理当日记忆")
+                    helper.reportToolProgress(callback, toolName, "Rolling up daily memory")
                     val dateRaw = args["date"]?.jsonPrimitive?.contentOrNull?.trim()
                     val date = dateRaw?.takeIf { it.isNotEmpty() }?.let { LocalDate.parse(it) } ?: LocalDate.now()
                     val payload = env.workspaceMemoryService.rollupDay(date)
                     val payloadJson = helper.encodeLocalizedPayload(payload)
                     ToolExecutionResult.ContextResult(
                         toolName = toolName,
-                        summaryText = helper.localized(payload["summary"]?.toString().orEmpty().ifBlank { "记忆整理完成" }),
+                        summaryText = helper.localized(payload["summary"]?.toString().orEmpty().ifBlank { "Memory rollup completed" }),
                         previewJson = payloadJson, rawResultJson = payloadJson, success = payload["success"] != false
                     )
                 }

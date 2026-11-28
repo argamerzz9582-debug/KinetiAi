@@ -271,7 +271,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     _persistCurrentConversationSnapshot();
 
     showToast(
-      deleted ? context.trLegacy('已删除') : context.trLegacy('删除失败'),
+      deleted ? context.trLegacy('Deleted') : context.trLegacy('Delete failed'),
       type: deleted ? ToastType.success : ToastType.error,
     );
   }
@@ -286,7 +286,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     );
     if (!mounted) return;
     showToast(
-      copied ? context.trLegacy('已复制对话') : context.trLegacy('复制失败'),
+      copied ? context.trLegacy('已复制对话') : context.trLegacy('Copy failed'),
       type: copied ? ToastType.success : ToastType.error,
     );
   }
@@ -330,7 +330,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     _persistCurrentConversationSnapshot();
 
     showToast(
-      archived ? context.trLegacy('已归档') : context.trLegacy('归档失败'),
+      archived ? context.trLegacy('Archived') : context.trLegacy('归档失败'),
       type: archived ? ToastType.success : ToastType.error,
     );
   }
@@ -457,8 +457,9 @@ extension _HomeDrawerActions on HomeDrawerState {
     }
     final route = ConversationContextMenuRoute<_ConversationContextAction>(
       reduceMotion: MediaQuery.disableAnimationsOf(rowContext),
-      barrierLabel: MaterialLocalizations.of(rowContext)
-          .modalBarrierDismissLabel,
+      barrierLabel: MaterialLocalizations.of(
+        rowContext,
+      ).modalBarrierDismissLabel,
       pageBuilder: (dialogContext, animation, secondaryAnimation) {
         final isEnglish =
             Localizations.localeOf(dialogContext).languageCode != 'zh';
@@ -500,7 +501,7 @@ extension _HomeDrawerActions on HomeDrawerState {
               dialogContext,
               action: _ConversationContextAction.rename,
               icon: LucideIcons.pencil,
-              label: tr('重命名', 'Rename'),
+              label: tr('Rename', 'Rename'),
             ),
             _buildConversationMenuOption(
               dialogContext,
@@ -522,8 +523,8 @@ extension _HomeDrawerActions on HomeDrawerState {
                   ? LucideIcons.archiveRestore
                   : LucideIcons.archive,
               label: conversation.isArchived
-                  ? tr('取消归档', 'Unarchive')
-                  : tr('归档对话', 'Archive'),
+                  ? tr('Unarchive', 'Unarchive')
+                  : tr('Archive', 'Archive'),
             ),
             _buildConversationMenuOption(
               dialogContext,
@@ -616,6 +617,8 @@ extension _HomeDrawerActions on HomeDrawerState {
       return title;
     }
     final summary = (conversation.summary ?? '').trim();
-    return summary.isNotEmpty ? summary : context.trLegacy('未命名对话');
+    return summary.isNotEmpty
+        ? summary
+        : context.trLegacy('Untitled conversation');
   }
 }

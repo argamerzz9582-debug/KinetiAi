@@ -189,7 +189,7 @@ internal class RuntimeLogJournal(private val storage: RuntimeLogStorage) {
 
     private fun unavailable(legacy: Boolean, oversized: Boolean): Loaded {
         val reason = if (oversized) "体积过大" else "格式异常"
-        val source = if (legacy) "旧运行日志" else "运行日志"
+        val source = if (legacy) "旧运行日志" else "Runtime logs"
         return Loaded(
             entries = listOf(
                 RuntimeLogEntry(

@@ -367,7 +367,13 @@ class _ChatToolActivityStripState extends State<ChatToolActivityStrip> {
       }
     });
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(LegacyTextLocalizer.localize('停止工具调用失败，请稍后重试'))),
+      SnackBar(
+        content: Text(
+          LegacyTextLocalizer.localize(
+            'Failed to stop tool call. Please try again later.',
+          ),
+        ),
+      ),
     );
   }
 
@@ -859,7 +865,9 @@ class _ToolStopButton extends StatelessWidget {
         : Colors.white.withValues(alpha: enabled ? 0.9 : 0.72);
 
     return Tooltip(
-      message: LegacyTextLocalizer.localize(enabled ? '停止工具' : '正在停止工具'),
+      message: LegacyTextLocalizer.localize(
+        enabled ? 'Stop tool' : 'Stopping tool',
+      ),
       child: GestureDetector(
         key: kChatToolActivityStopKey,
         behavior: HitTestBehavior.opaque,
@@ -1558,7 +1566,7 @@ class _BrowserThumbnailState extends State<_BrowserThumbnail> {
   Widget build(BuildContext context) {
     final title = _previewTitle.trim().isNotEmpty
         ? _previewTitle.trim()
-        : LegacyTextLocalizer.localize('浏览器');
+        : LegacyTextLocalizer.localize('Browser');
     final host = _resolveHostLabel(_previewUrl);
     return PhysicalModel(
       color: Colors.white,
@@ -1627,7 +1635,7 @@ class _BrowserThumbnailState extends State<_BrowserThumbnail> {
   String _resolveHostLabel(String url) {
     final trimmed = url.trim();
     if (trimmed.isEmpty) {
-      return LegacyTextLocalizer.localize('浏览器');
+      return LegacyTextLocalizer.localize('Browser');
     }
     final uri = Uri.tryParse(trimmed);
     final host = uri?.host.trim() ?? '';

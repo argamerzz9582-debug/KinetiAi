@@ -121,7 +121,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
         setState(() {
           _errorText = LegacyTextLocalizer.isEnglish
               ? 'Please enter a threshold'
-              : '请输入阈值';
+              : 'Please enter a threshold';
         });
       }
       return null;
@@ -131,7 +131,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
       setState(() {
         _errorText = LegacyTextLocalizer.isEnglish
             ? 'Threshold must be an integer'
-            : '阈值必须是整数';
+            : 'Threshold must be an integer';
       });
       return null;
     }
@@ -139,7 +139,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
       setState(() {
         _errorText = LegacyTextLocalizer.isEnglish
             ? 'Threshold must be positive'
-            : '阈值必须为正整数';
+            : 'Threshold must be positive';
       });
       return null;
     }
@@ -198,7 +198,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
         _isSaving = false;
         _saveErrorText = LegacyTextLocalizer.isEnglish
             ? 'Auto-save failed, please try again later'
-            : '自动保存失败，请稍后重试';
+            : 'Auto-save failed, please try again later';
       });
       break;
     }
@@ -257,7 +257,9 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
     final usageRatio = currentUsageTokens == null
         ? null
         : currentUsageTokens / draftThreshold;
-    final noUsageData = LegacyTextLocalizer.isEnglish ? 'No data yet' : '暂无数据';
+    final noUsageData = LegacyTextLocalizer.isEnglish
+        ? 'No data yet'
+        : 'No data yet';
     final dividerColor = isDark
         ? palette.borderSubtle
         : palette.borderSubtle.withValues(alpha: 0.9);
@@ -271,15 +273,17 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
     final pendingAutoSave = _autoSaveTimer?.isActive ?? false;
     final statusText = switch ((_saveErrorText, _isSaving, pendingAutoSave)) {
       (final String message?, _, _) => message,
-      (_, true, _) => LegacyTextLocalizer.isEnglish ? 'Saving…' : '正在自动保存…',
+      (_, true, _) => LegacyTextLocalizer.isEnglish ? 'Saving…' : 'Saving…',
       (_, false, true) =>
-        LegacyTextLocalizer.isEnglish ? 'Pending auto-save' : '即将自动保存',
+        LegacyTextLocalizer.isEnglish
+            ? 'Pending auto-save'
+            : 'Pending auto-save',
       _ =>
         draftThreshold == _lastSavedThreshold
-            ? (LegacyTextLocalizer.isEnglish ? 'Auto-saved' : '已自动保存')
+            ? (LegacyTextLocalizer.isEnglish ? 'Auto-saved' : 'Auto-saved')
             : (LegacyTextLocalizer.isEnglish
                   ? 'Auto-save on change'
-                  : '修改后自动保存'),
+                  : 'Auto-save on change'),
     };
     final statusColor = _saveErrorText != null
         ? warningColor
@@ -338,7 +342,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                       Text(
                         LegacyTextLocalizer.isEnglish
                             ? 'Adjust Context Threshold'
-                            : '调整上下文阈值',
+                            : 'Adjust Context Threshold',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -349,7 +353,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                       Text(
                         LegacyTextLocalizer.isEnglish
                             ? 'Changes are auto-saved. The new threshold takes effect immediately.'
-                            : '修改后自动保存，新的阈值会立刻用于当前对话。',
+                            : 'Changes are auto-saved. The new threshold takes effect immediately.',
                         style: TextStyle(
                           fontSize: 13,
                           height: 1.4,
@@ -371,7 +375,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                               child: _ThresholdMetric(
                                 label: LegacyTextLocalizer.isEnglish
                                     ? 'Current context'
-                                    : '当前上下文',
+                                    : 'Current context',
                                 value: currentUsageTokens == null
                                     ? noUsageData
                                     : _formatTokenCount(currentUsageTokens),
@@ -387,7 +391,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                               child: _ThresholdMetric(
                                 label: LegacyTextLocalizer.isEnglish
                                     ? 'Target threshold'
-                                    : '目标阈值',
+                                    : 'Target threshold',
                                 value: _formatTokenCount(draftThreshold),
                                 accent: accentColor,
                               ),
@@ -401,7 +405,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                               child: _ThresholdMetric(
                                 label: LegacyTextLocalizer.isEnglish
                                     ? 'Usage'
-                                    : '占用比例',
+                                    : 'Usage',
                                 value: usageRatio == null
                                     ? noUsageData
                                     : _formatUsagePercent(usageRatio),
@@ -543,7 +547,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                           if (parsed <= 0) {
                             _autoSaveTimer?.cancel();
                             setState(() {
-                              _errorText = '阈值必须为正整数';
+                              _errorText = 'Threshold must be positive';
                             });
                             return;
                           }

@@ -266,7 +266,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
   ChatPageModeState _modeState(ChatPageMode mode) => _modeStates[mode.index];
   bool _isAwaitingAuthorizeResult = false;
   bool _suppressNextOutsideTapKeyboardHide = false;
-  static const String _openClawWaitingHint = '等待龙虾烹饪';
+  static const String _openClawWaitingHint = 'Waiting for OpenClaw processing';
   static const String _openClawWaitingStatusKey = 'openclaw_waiting';
   static const String _openClawSessionKeyPrefix = 'openclaw';
   static const String _hdPadLeftPaneWidthStorageKey =
@@ -506,7 +506,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
       if (!hasXiaowan)
         const ChatAcpAgentModeOption(
           id: 'xiaowan-acp',
-          name: '小万',
+          name: 'Kinetix AI',
           enabled: true,
           installed: true,
           status: 'online',
@@ -1726,8 +1726,9 @@ abstract class _ChatPageStateBase extends State<ChatPage>
     final nextChromeSignature = _runtimeChromeSignature(runtime);
     final previousChromeSignature = _modeState(mode).runtimeChromeSignature;
     final nextMutationRevision = runtime.messages.lastMutationRevision;
-    final previousMutationRevision = _modeState(mode)
-        .runtimeMessageMutationRevision;
+    final previousMutationRevision = _modeState(
+      mode,
+    ).runtimeMessageMutationRevision;
     final hasChromeChange = nextChromeSignature != previousChromeSignature;
     final hasMessageMutation = nextMutationRevision != previousMutationRevision;
     final historyPage = runtime.historyPage;

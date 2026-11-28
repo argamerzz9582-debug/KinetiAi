@@ -57,7 +57,7 @@ const personalContextLabels = [
     '读取通知与通知历史',
     'Read notifications and history',
     '读取当前通知，并在本地保留授权后观察到的最近 7 天通知，最多 10000 条。与接收小万消息通知的开关独立。',
-    'Read current notifications and keep up to 7 days / 10,000 observed notifications locally. Separate from receiving Omnibot notifications.',
+    'Read current notifications and keep up to 7 days / 10,000 observed notifications locally. Separate from receiving Kinetix AI notifications.',
   ),
   PersonalContextLabel(
     'app_usage',

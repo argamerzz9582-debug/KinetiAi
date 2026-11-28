@@ -122,7 +122,11 @@ class _CommandOverlayState extends State<CommandOverlay> {
 
   Future<void> _setOpenClawEnabled(bool enabled) async {
     if (enabled && _openClawBaseUrl.trim().isEmpty) {
-      AppToast.show(LegacyTextLocalizer.localize('请先使用 /openclaw 配置 OpenClaw'));
+      AppToast.show(
+        LegacyTextLocalizer.localize(
+          'Please configure OpenClaw first using /openclaw',
+        ),
+      );
       _showOpenClawCommandPanel(expand: true);
       return;
     }
@@ -189,7 +193,10 @@ class _CommandOverlayState extends State<CommandOverlay> {
         TextButton.icon(
           onPressed: _showOpenClawConfigDialog,
           icon: Icon(Icons.settings, size: 16, color: labelColor),
-          label: Text('配置', style: TextStyle(fontSize: 12, color: labelColor)),
+          label: Text(
+            'Config',
+            style: TextStyle(fontSize: 12, color: labelColor),
+          ),
           style: TextButton.styleFrom(
             visualDensity: VisualDensity.compact,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -316,14 +323,14 @@ class _CommandOverlayState extends State<CommandOverlay> {
 
     final parts = trimmed.split(RegExp(r'\\s+'));
     if (parts.length < 2) {
-      AppToast.show('格式: /openclaw <baseurl> --token <token> <userid>');
+      AppToast.show('Format: /openclaw <baseurl> --token <token> <userid>');
       return true;
     }
 
     final baseUrl = parts[1];
     final tokenIndex = parts.indexOf('--token');
     if (tokenIndex == -1) {
-      AppToast.show('请在命令中显式包含 --token');
+      AppToast.show('Please include --token explicitly in the command');
       return true;
     }
     String token = '';
@@ -339,7 +346,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
     }
 
     if (baseUrl.trim().isEmpty) {
-      AppToast.show('OpenClaw baseurl 不能为空');
+      AppToast.show('OpenClaw baseurl cannot be empty');
       return true;
     }
 
@@ -352,7 +359,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
     _messageController.clear();
     _inputFocusNode.unfocus();
     _hideSlashCommandPanel();
-    AppToast.show('OpenClaw 已配置并启用');
+    AppToast.show('OpenClaw configured and enabled');
     return true;
   }
 
@@ -613,7 +620,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'OpenClaw 配置',
+                          'OpenClaw Configuration',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -633,8 +640,8 @@ class _CommandOverlayState extends State<CommandOverlay> {
                         TextField(
                           controller: _openClawTokenController,
                           decoration: const InputDecoration(
-                            labelText: 'Token（可选）',
-                            hintText: '为空表示无需 token',
+                            labelText: 'Token (optional)',
+                            hintText: 'Leave empty if no token required',
                             isDense: true,
                           ),
                         ),
@@ -642,7 +649,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                         TextField(
                           controller: _openClawUserIdController,
                           decoration: const InputDecoration(
-                            labelText: 'User ID（可选）',
+                            labelText: 'User ID (optional)',
                             isDense: true,
                           ),
                         ),
@@ -677,7 +684,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                                   ),
                                 ),
                                 Text(
-                                  '手动录制',
+                                  'Manual recording',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: panelSecondaryTextColor,
@@ -712,7 +719,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                                 ),
                               ),
                               Text(
-                                '配置',
+                                'Config',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: panelSecondaryTextColor,
@@ -893,7 +900,7 @@ class _OpenClawConfigDialogState extends State<_OpenClawConfigDialog> {
       },
       child: OmniGlassAlertDialog(
         scrollable: true,
-        title: const Text('OpenClaw 配置'),
+        title: const Text('OpenClaw Configuration'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -908,17 +915,19 @@ class _OpenClawConfigDialogState extends State<_OpenClawConfigDialog> {
             const SizedBox(height: 8),
             TextField(
               controller: _tokenController,
-              decoration: const InputDecoration(labelText: 'Token（可选）'),
+              decoration: const InputDecoration(labelText: 'Token (optional)'),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: _userIdController,
-              decoration: const InputDecoration(labelText: 'User ID（可选）'),
+              decoration: const InputDecoration(
+                labelText: 'User ID (optional)',
+              ),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => _close(), child: const Text('取消')),
+          TextButton(onPressed: () => _close(), child: const Text('Cancel')),
           ElevatedButton(
             onPressed: () => _close(
               _OpenClawConfigDraft(
@@ -927,7 +936,7 @@ class _OpenClawConfigDialogState extends State<_OpenClawConfigDialog> {
                 userId: _userIdController.text,
               ),
             ),
-            child: const Text('保存'),
+            child: const Text('Save'),
           ),
         ],
       ),

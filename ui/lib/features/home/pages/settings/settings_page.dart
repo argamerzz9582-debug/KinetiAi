@@ -138,7 +138,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           showToast(
             Localizations.localeOf(context).languageCode != 'zh'
                 ? 'Service is available on this device only. Connect to a local network to share it.'
-                : '服务当前仅在此设备可用，连接局域网后可供电脑访问。',
+                : 'Service is available on this device only. Connect to a local network to share it.',
           );
         } else if (endpoint.isNotEmpty) {
           showToast(
@@ -223,9 +223,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             children: [
               if (info.isLoopbackOnly) ...[
                 Text(
-                  isEnglish
-                      ? 'This address works only on this device. To use the WebUI or MCP from a computer, connect to a local network and enable local network access.'
-                      : '此地址仅能在当前设备访问。电脑访问 WebUI 或 MCP 前，请连接局域网并开启局域网访问。',
+                  'This address works only on this device. To use the WebUI or MCP from a computer, connect to a local network and enable local network access.',
                   style: valueStyle,
                 ),
                 const SizedBox(height: 12),
@@ -248,9 +246,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
                   Navigator.of(sheetContext).pop();
                   _toggleMcpServer(true);
                 },
-                child: Text(
-                  isEnglish ? 'Enable local network access' : '开启局域网访问',
-                ),
+                child: Text('Enable local network access'),
               ),
             TextButton(
               style: actionStyle,
@@ -293,9 +289,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           ],
           footer: Text(
             info.isLoopbackOnly
-                ? (isEnglish
-                      ? 'The local service remains available to agents on this device.'
-                      : '本机 Agent 仍可使用本地服务。')
+                ? ('The local service remains available to agents on this device.')
                 : l10n.settingsMcpSecurityNotice,
             style: TextStyle(fontSize: 12, color: sheetPalette.textSecondary),
           ),
@@ -343,22 +337,27 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
     final isEnglish = Localizations.localeOf(context).languageCode != 'zh';
     return [
       _SettingSection(
-        label: isEnglish ? 'Account' : '账号',
+        label: 'Personal workspace',
         isAccount: true,
         items: [
           _SettingItem(
             icon: LucideIcons.userRoundCog,
-            title: isEnglish ? 'Account & AI service' : '账号与 AI 服务',
-            subtitle: isEnglish
-                ? 'Sign in, view platform quota'
-                : '注册登录、查看平台额度',
-            route: '/my/account',
+            title: 'Your workspace',
+            subtitle:
+                'Local profile, private storage, and your model providers',
+            route: '/my/my_page',
           ),
         ],
       ),
       _SettingSection(
         label: context.l10n.settingsSectionModelMemory,
         items: [
+          _SettingItem(
+            icon: LucideIcons.download,
+            title: 'Model library',
+            subtitle: 'Import, download, and manage on-device GGUF files',
+            route: '/home/model_library',
+          ),
           _SettingItem(
             icon: LucideIcons.box,
             title: context.l10n.settingsModelProviderTitle,
@@ -375,9 +374,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             icon: LucideIcons.database,
             title: context.l10n.settingsWorkspaceMemoryTitle,
             subtitle: workspaceMemorySubtitle,
-            trailingText: _workspaceMemoryConfigured
-                ? (isEnglish ? 'Configured' : '已配置')
-                : null,
+            trailingText: _workspaceMemoryConfigured ? ('Configured') : null,
             route: '/home/workspace_memory_setting',
             onReturned: _loadWorkspaceMemoryState,
           ),
@@ -388,18 +385,14 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
         items: [
           _SettingItem(
             icon: LucideIcons.wrench,
-            title: isEnglish ? 'Tools' : '工具',
-            subtitle: isEnglish
-                ? 'Explore tools available to agents'
-                : '查看 Agent 可调用的工具',
+            title: 'Tools',
+            subtitle: 'Explore tools available to agents',
             route: '/home/tools',
           ),
           _SettingItem(
             icon: LucideIcons.globe,
-            title: isEnglish ? 'Web Search & Fetch' : '网页搜索与读取',
-            subtitle: isEnglish
-                ? 'Configure DuckDuckGo, DeepSeek, or custom web backends'
-                : '配置内置 DuckDuckGo、DeepSeek 或自定义网页服务',
+            title: 'Web Search & Fetch',
+            subtitle: 'Configure DuckDuckGo, DeepSeek, or custom web backends',
             route: '/home/web_tools_setting',
           ),
           _SettingItem(
@@ -412,9 +405,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             icon: LucideIcons.monitorSmartphone,
             title: context.l10n.settingsLocalServiceTitle,
             subtitle: _mcpInfo?.isLoopbackOnly == true
-                ? (isEnglish
-                      ? 'Available on this device only; tap to enable local network access'
-                      : '当前仅本机可用，点击开启局域网访问')
+                ? ('Available on this device only; tap to enable local network access')
                 : context.l10n.settingsLocalServiceSubtitle,
             trailing: OmniSettingsSwitch(
               value: _mcpEnabled,
@@ -444,8 +435,10 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           ),
           _SettingItem(
             icon: LucideIcons.settings2,
-            title: context.trLegacy('杂项'),
-            subtitle: context.trLegacy('首页、后台隐藏、闹钟、振动与打开方式'),
+            title: context.trLegacy('Misc'),
+            subtitle: context.trLegacy(
+              'Home, Hide from Recents, alarms, vibration, and open behavior',
+            ),
             route: '/home/experience_misc_setting',
           ),
         ],
@@ -456,7 +449,9 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           _SettingItem(
             icon: LucideIcons.shieldCheck,
             title: context.l10n.authorizePageTitle,
-            subtitle: context.trLegacy('查看并配置悬浮窗、后台运行、Shizuku 等权限'),
+            subtitle: context.trLegacy(
+              'Review overlay, background operation, Shizuku, and related permissions',
+            ),
             route: '/home/authorize_setting',
           ),
           _SettingItem(

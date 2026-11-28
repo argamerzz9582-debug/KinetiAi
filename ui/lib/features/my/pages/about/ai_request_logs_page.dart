@@ -92,12 +92,14 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     if (log.label.isNotEmpty) {
       return log.label;
     }
-    return LegacyTextLocalizer.localize('AI 请求');
+    return LegacyTextLocalizer.localize('AI Request');
   }
 
   String _buildSummary(AiRequestLogEntry log) {
     final statusText = log.statusCode == null ? '' : 'HTTP ${log.statusCode}';
-    final streamText = LegacyTextLocalizer.localize(log.stream ? '流式' : '非流式');
+    final streamText = LegacyTextLocalizer.localize(
+      log.stream ? 'Streaming' : 'Non-streaming',
+    );
     final protocolText = switch (log.protocolType) {
       'anthropic' => 'Anthropic',
       'deepseek' => 'DeepSeek',
@@ -133,8 +135,9 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsSectionTitle(
-          label: '概览',
-          subtitle: '最近 10 条 AI 请求，按时间倒序展示。',
+          label: 'Overview',
+          subtitle:
+              'The latest 10 AI requests are shown in reverse chronological order.',
         ),
         OmniSettingsCard(
           child: Column(
@@ -145,7 +148,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   Expanded(
                     child: _buildOverviewMetric(
                       context,
-                      label: LegacyTextLocalizer.localize('总数'),
+                      label: LegacyTextLocalizer.localize('Sessions'),
                       value: _logs.length.toString(),
                     ),
                   ),
@@ -153,7 +156,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   Expanded(
                     child: _buildOverviewMetric(
                       context,
-                      label: LegacyTextLocalizer.localize('成功'),
+                      label: LegacyTextLocalizer.localize('Success'),
                       value: _successCount.toString(),
                       valueColor: const Color(0xFF1E8E5A),
                     ),
@@ -162,7 +165,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   Expanded(
                     child: _buildOverviewMetric(
                       context,
-                      label: LegacyTextLocalizer.localize('失败'),
+                      label: LegacyTextLocalizer.localize('failed'),
                       value: _failureCount.toString(),
                       valueColor: const Color(0xFFD93025),
                       alignEnd: true,
@@ -172,7 +175,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
               ),
               const SizedBox(height: 14),
               Text(
-                LegacyTextLocalizer.localize('最近一条'),
+                LegacyTextLocalizer.localize('Latest entry'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -292,7 +295,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   visualDensity: VisualDensity.compact,
                 ),
-                child: Text(LegacyTextLocalizer.localize('复制')),
+                child: Text(LegacyTextLocalizer.localize('Copy')),
               ),
             ],
           ),
@@ -311,7 +314,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 8),
       child: Text(
-        LegacyTextLocalizer.localize('最近还没有 AI 请求日志'),
+        LegacyTextLocalizer.localize('No AI request logs yet'),
         style: TextStyle(
           fontFamily: AppTextStyles.fontFamily,
           fontSize: 14,
@@ -330,7 +333,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            LegacyTextLocalizer.localize('加载请求日志失败'),
+            LegacyTextLocalizer.localize('Failed to load request logs'),
             style: TextStyle(
               fontFamily: AppTextStyles.fontFamily,
               fontSize: 16,
@@ -353,7 +356,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
           const SizedBox(height: 16),
           OutlinedButton(
             onPressed: _loadLogs,
-            child: Text(LegacyTextLocalizer.localize('重试')),
+            child: Text(LegacyTextLocalizer.localize('Retry')),
           ),
         ],
       ),
@@ -496,39 +499,43 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                             ),
                             const SizedBox(height: 12),
                             const SettingsSectionTitle(
-                              label: '基础信息',
+                              label: 'Basic info',
                               bottomPadding: 8,
                             ),
                             _buildInfoRow(
                               context,
-                              LegacyTextLocalizer.localize('请求地址'),
+                              LegacyTextLocalizer.localize('Request URL'),
                               log.url,
                             ),
                             _buildInfoRow(
                               context,
-                              LegacyTextLocalizer.localize('请求方法'),
+                              LegacyTextLocalizer.localize('Request Method'),
                               log.method,
                             ),
                             if (log.errorMessage.trim().isNotEmpty)
                               _buildInfoRow(
                                 context,
-                                LegacyTextLocalizer.localize('错误信息'),
+                                LegacyTextLocalizer.localize('Error'),
                                 log.errorMessage,
                               ),
                             const SizedBox(height: 4),
                             const SettingsSectionTitle(
-                              label: '载荷',
+                              label: 'Payloads',
                               bottomPadding: 8,
                             ),
                             _buildJsonBlock(
                               context: context,
-                              title: LegacyTextLocalizer.localize('请求 JSON'),
+                              title: LegacyTextLocalizer.localize(
+                                'Request JSON',
+                              ),
                               content: log.requestJson,
                             ),
                             const SizedBox(height: 12),
                             _buildJsonBlock(
                               context: context,
-                              title: LegacyTextLocalizer.localize('响应 JSON'),
+                              title: LegacyTextLocalizer.localize(
+                                'Response JSON',
+                              ),
                               content: log.responseJson,
                             ),
                           ],
@@ -559,12 +566,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
       dividerIndent: 44,
       children: [
         for (var index = 0; index < _logs.length; index++)
-          _buildLogItem(
-            context,
-            _logs[index],
-            index,
-            isLast: true,
-          ),
+          _buildLogItem(context, _logs[index], index, isLast: true),
       ],
     );
   }
@@ -588,8 +590,10 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
             const SizedBox(height: 24),
           ],
           SettingsSectionTitle(
-            label: '最近记录',
-            subtitle: _logs.isEmpty ? null : '点击条目展开查看请求与响应正文。',
+            label: 'Recent logs',
+            subtitle: _logs.isEmpty
+                ? null
+                : 'Tap an entry to expand the request and response payloads.',
           ),
           if (_errorMessage.isNotEmpty && _logs.isEmpty)
             _buildErrorState(context)
@@ -643,13 +647,13 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.localize('请求日志'),
+        title: LegacyTextLocalizer.localize('Request logs'),
         primary: true,
         actions: [
           IconButton(
             onPressed: _loadLogs,
             icon: const Icon(LucideIcons.refreshCw),
-            tooltip: LegacyTextLocalizer.localize('刷新'),
+            tooltip: LegacyTextLocalizer.localize('Reload'),
           ),
         ],
       ),

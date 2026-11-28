@@ -1079,11 +1079,11 @@ private fun defaultToolTitle(toolType: String): String {
     return when (toolType) {
         "terminal" -> "运行命令"
         "file" -> "处理文件"
-        "search" -> "搜索"
+        "search" -> "Search"
         "browser" -> "浏览网页"
         "image" -> "处理图片"
         "subagent" -> "运行子任务"
-        else -> "工具调用"
+        else -> "Tool call"
     }
 }
 

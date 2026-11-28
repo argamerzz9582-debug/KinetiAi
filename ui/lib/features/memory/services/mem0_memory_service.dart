@@ -28,7 +28,7 @@ class Mem0MemoryService {
         infoMessage: items.isEmpty
             ? (LegacyTextLocalizer.isEnglish
                   ? 'Workspace long-term memory is empty'
-                  : 'workspace 长期记忆为空')
+                  : 'Workspace long-term memory is empty')
             : null,
       );
     } catch (e) {
@@ -49,7 +49,7 @@ class Mem0MemoryService {
       throw Exception(
         LegacyTextLocalizer.isEnglish
             ? 'Memory content cannot be empty'
-            : '记忆内容不能为空',
+            : 'Memory content cannot be empty',
       );
     }
     final content = await WorkspaceMemoryService.getLongMemory();
@@ -69,14 +69,14 @@ class Mem0MemoryService {
       throw Exception(
         LegacyTextLocalizer.isEnglish
             ? 'Memory content cannot be empty'
-            : '记忆内容不能为空',
+            : 'Memory content cannot be empty',
       );
     }
     final content = await WorkspaceMemoryService.getLongMemory();
     final updated = _replaceById(content, memoryId, trimmed);
     if (updated == null) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish ? 'Memory not found' : '未找到对应记忆',
+        LegacyTextLocalizer.isEnglish ? 'Memory not found' : 'Memory not found',
       );
     }
     await WorkspaceMemoryService.saveLongMemory(updated);
@@ -87,7 +87,7 @@ class Mem0MemoryService {
     final deleted = _deleteById(content, memoryId);
     if (deleted == null) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish ? 'Memory not found' : '未找到对应记忆',
+        LegacyTextLocalizer.isEnglish ? 'Memory not found' : 'Memory not found',
       );
     }
     await WorkspaceMemoryService.saveLongMemory(deleted);

@@ -186,7 +186,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           const Text(
-            '应用启动管理',
+            'App launch management',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,

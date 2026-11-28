@@ -63,7 +63,9 @@ extension _HomeDrawerPet on HomeDrawerState {
       if (mounted) {
         showToast(
           LegacyTextLocalizer.localize(
-            isHidingPet ? '收起宠物失败' : '唤起宠物失败，请确认悬浮窗权限已开启',
+            isHidingPet
+                ? 'Failed to hide pet'
+                : 'Failed to show pet. Please make sure overlay permission is enabled',
           ),
           type: ToastType.error,
         );

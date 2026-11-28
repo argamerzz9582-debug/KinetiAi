@@ -31,6 +31,7 @@ internal class RemoteRuntimeBundleCatalogStore(
     private var lastAttemptAtMs = 0L
 
     fun current(context: Context, profile: String): RuntimeBundleCatalog {
+        if (endpoint.isBlank()) return RuntimeBundleCatalog.load(context.assets, profile)
         loadCache(context)
         return mergeLocal(context, profile, cachedJson)
     }
@@ -40,6 +41,7 @@ internal class RemoteRuntimeBundleCatalogStore(
         profile: String,
         force: Boolean = false,
     ) {
+        if (endpoint.isBlank()) return
         loadCache(context)
         val now = System.currentTimeMillis()
         if (!force && now - lastAttemptAtMs < REFRESH_COOLDOWN_MS) return
@@ -135,9 +137,12 @@ internal class RemoteRuntimeBundleCatalogStore(
         const val KEY_LAST_ATTEMPT_MS = "last_attempt_ms"
         const val REFRESH_COOLDOWN_MS = 5 * 60 * 1000L
         const val DEFAULT_ENDPOINT =
-            "https://raw.githubusercontent.com/omnimind-ai/OmniBot/main/plugins/catalog.v1.json"
+            ""
         val defaultClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
                 .connectTimeout(8, TimeUnit.SECONDS)
                 .readTimeout(12, TimeUnit.SECONDS)
                 .callTimeout(20, TimeUnit.SECONDS)

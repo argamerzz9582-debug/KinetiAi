@@ -178,16 +178,16 @@ class _OmnibotArtifactPreviewPageState
         context,
         title: Localizations.localeOf(context).languageCode == 'en'
             ? 'Discard changes'
-            : '放弃修改',
+            : 'Discard changes',
         content: Localizations.localeOf(context).languageCode == 'en'
             ? 'There are unsaved changes. Discard them?'
-            : '当前有未保存修改，确认放弃吗？',
+            : 'There are unsaved changes. Discard them?',
         cancelText: Localizations.localeOf(context).languageCode == 'en'
             ? 'Keep editing'
-            : '继续编辑',
+            : 'Keep editing',
         confirmText: Localizations.localeOf(context).languageCode == 'en'
             ? 'Discard'
-            : '放弃',
+            : 'Discard',
       );
       if (confirmed != true || !mounted) {
         return;
@@ -222,7 +222,7 @@ class _OmnibotArtifactPreviewPageState
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'File saved'
-            : '文件已保存',
+            : 'File saved',
         type: ToastType.success,
       );
     } catch (error) {
@@ -250,9 +250,7 @@ class _OmnibotArtifactPreviewPageState
       if (!mounted) return;
       if (!opened) {
         showToast(
-          isEnglish
-              ? 'Open with system failed. Please try again later.'
-              : '系统打开失败，请稍后重试',
+          'Open with system failed. Please try again later.',
           type: ToastType.error,
         );
       }
@@ -274,10 +272,7 @@ class _OmnibotArtifactPreviewPageState
       );
       if (!mounted) return;
       if (!opened) {
-        showToast(
-          isEnglish ? 'Browser opening failed' : '浏览器打开失败',
-          type: ToastType.error,
-        );
+        showToast('Browser opening failed', type: ToastType.error);
       }
     } catch (error) {
       if (!mounted) return;
@@ -298,9 +293,7 @@ class _OmnibotArtifactPreviewPageState
       );
       if (!mounted) return;
       showToast(
-        savedUri == null
-            ? (isEnglish ? 'Save failed' : '保存失败')
-            : (isEnglish ? 'Saved to device' : '已保存到设备'),
+        savedUri == null ? ('Save failed') : ('Saved to device'),
         type: savedUri == null ? ToastType.error : ToastType.success,
       );
     } catch (error) {
@@ -323,7 +316,9 @@ class _OmnibotArtifactPreviewPageState
       if (!mounted) return;
       if (!shared) {
         showToast(
-          isEnglish ? 'Share failed. Please try again later.' : '分享失败，请稍后重试',
+          isEnglish
+              ? 'Share failed. Please try again later.'
+              : 'Share failed, please try again later',
           type: ToastType.error,
         );
       }
@@ -361,16 +356,16 @@ class _OmnibotArtifactPreviewPageState
       context,
       title: Localizations.localeOf(context).languageCode == 'en'
           ? 'Exit editing'
-          : '退出编辑',
+          : 'Exit editing',
       content: Localizations.localeOf(context).languageCode == 'en'
           ? 'There are unsaved changes. Exit editing?'
-          : '当前有未保存修改，确认退出吗？',
+          : 'There are unsaved changes. Exit editing?',
       cancelText: Localizations.localeOf(context).languageCode == 'en'
           ? 'Keep editing'
-          : '继续编辑',
+          : 'Keep editing',
       confirmText: Localizations.localeOf(context).languageCode == 'en'
           ? 'Exit'
-          : '退出',
+          : 'Exit',
     );
     if (confirmed != true || !mounted) {
       return;
@@ -459,7 +454,7 @@ class _OmnibotArtifactPreviewPageState
                 fillColor: palette.surfacePrimary,
                 hintText: Localizations.localeOf(context).languageCode == 'en'
                     ? 'Enter file content'
-                    : '输入文件内容',
+                    : 'Enter file content',
                 alignLabelWithHint: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -487,7 +482,7 @@ class _OmnibotArtifactPreviewPageState
         child: Text(
           Localizations.localeOf(context).languageCode == 'en'
               ? 'File does not exist'
-              : '文件不存在',
+              : 'File does not exist',
         ),
       );
     }
@@ -529,7 +524,7 @@ class _OmnibotArtifactPreviewPageState
             child: Text(
               Localizations.localeOf(context).languageCode == 'en'
                   ? 'No content'
-                  : '暂无内容',
+                  : 'No content',
             ),
           );
         }
@@ -576,7 +571,7 @@ class _OmnibotArtifactPreviewPageState
                   label: Text(
                     Localizations.localeOf(context).languageCode == 'en'
                         ? 'Open with system'
-                        : '系统打开',
+                        : 'Open with system',
                   ),
                 ),
               ],
@@ -613,7 +608,7 @@ class _OmnibotArtifactPreviewPageState
       } else {
         actions.add(
           IconButton(
-            tooltip: '编辑文件',
+            tooltip: 'Edit File',
             onPressed: _handleEditPressed,
             icon: const Icon(Icons.edit_outlined),
           ),
@@ -630,7 +625,7 @@ class _OmnibotArtifactPreviewPageState
             key: const ValueKey('artifact-preview-more-actions'),
             tooltip: Localizations.localeOf(context).languageCode == 'en'
                 ? 'More actions'
-                : '更多操作',
+                : 'More actions',
             splashRadius: 18,
             onPressed: () async {
               final anchor = glassPopupAnchorFromContext(anchorContext);
@@ -646,7 +641,7 @@ class _OmnibotArtifactPreviewPageState
                       child: Text(
                         Localizations.localeOf(context).languageCode == 'en'
                             ? 'Open in browser'
-                            : '在浏览器打开',
+                            : 'Open in browser',
                       ),
                     ),
                   OmniPopupMenuItem<_ArtifactPreviewAction>(
@@ -654,7 +649,7 @@ class _OmnibotArtifactPreviewPageState
                     child: Text(
                       Localizations.localeOf(context).languageCode == 'en'
                           ? 'Save to device'
-                          : '保存到设备',
+                          : 'Save to device',
                     ),
                   ),
                   OmniPopupMenuItem<_ArtifactPreviewAction>(
@@ -662,7 +657,7 @@ class _OmnibotArtifactPreviewPageState
                     child: Text(
                       Localizations.localeOf(context).languageCode == 'en'
                           ? 'Open with system'
-                          : '系统打开',
+                          : 'Open with system',
                     ),
                   ),
                   OmniPopupMenuItem<_ArtifactPreviewAction>(
@@ -670,7 +665,7 @@ class _OmnibotArtifactPreviewPageState
                     child: Text(
                       Localizations.localeOf(context).languageCode == 'en'
                           ? 'Share file'
-                          : '分享文件',
+                          : 'Share file',
                     ),
                   ),
                 ],

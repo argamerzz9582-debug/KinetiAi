@@ -408,7 +408,7 @@ class _OmniFlowExecutionCenterPageState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(_text(context, '取消', 'Cancel')),
+            child: Text(_text(context, 'Cancel', 'Cancel')),
           ),
           FilledButton(
             onPressed: () {
@@ -446,11 +446,11 @@ class _OmniFlowExecutionCenterPageState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(_text(context, '取消', 'Cancel')),
+            child: Text(_text(context, 'Cancel', 'Cancel')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(_text(context, '删除', 'Delete')),
+            child: Text(_text(context, 'Delete', 'Delete')),
           ),
         ],
       ),
@@ -527,13 +527,15 @@ class _OmniFlowExecutionCenterPageState
               _text(context, 'OmniFlow 操作失败', 'OmniFlow operation failed'),
         );
       }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(success)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(success)));
       if (reload) await _refreshActive();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(_omniFlowErrorText(error))));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(_omniFlowErrorText(error))));
     }
   }
 
@@ -546,7 +548,7 @@ class _OmniFlowExecutionCenterPageState
         title: _text(context, '执行中心', 'Execution Center'),
         actions: [
           IconButton(
-            tooltip: _text(context, '刷新', 'Refresh'),
+            tooltip: _text(context, 'Reload', 'Refresh'),
             onPressed: _pluginLoading
                 ? null
                 : (_ready ? _refreshActive : _loadPluginAndActive),
@@ -589,9 +591,9 @@ class _OmniFlowExecutionCenterPageState
     if (_pluginError != null) {
       return _MessageState(
         icon: Icons.error_outline_rounded,
-        title: _text(context, '加载失败', 'Failed to load'),
+        title: _text(context, 'Failed to load', 'Failed to load'),
         message: _pluginError!,
-        actionLabel: _text(context, '重试', 'Retry'),
+        actionLabel: _text(context, 'Retry', 'Retry'),
         onAction: _loadPluginAndActive,
       );
     }
@@ -614,7 +616,7 @@ class _OmniFlowExecutionCenterPageState
                 'XiaoWan GUI needs no installation. Functions and the OmniTransfer runtime are prepared lazily on first use.',
               ),
         actionLabel: installed
-            ? _text(context, '启用插件', 'Enable plugin')
+            ? _text(context, 'Enable plugin', 'Enable plugin')
             : _text(context, '前往插件市场', 'Open Plugin Market'),
         onAction: installed
             ? _enablePlugin
@@ -680,9 +682,9 @@ class _FunctionsTab extends StatelessWidget {
     if (error != null && functions.isEmpty) {
       return _MessageState(
         icon: Icons.error_outline_rounded,
-        title: _text(context, '加载失败', 'Failed to load'),
+        title: _text(context, 'Failed to load', 'Failed to load'),
         message: error!,
-        actionLabel: _text(context, '重试', 'Retry'),
+        actionLabel: _text(context, 'Retry', 'Retry'),
         onAction: onRefresh,
       );
     }
@@ -744,8 +746,9 @@ class _FunctionListItem extends StatelessWidget {
     final name = _string(function['name']).nullIfEmpty ?? functionId;
     final description = _string(function['description']);
     final steps = _mapList(function['steps']).length;
-    final parameters = _map(_map(function['input_schema'])['properties'])
-        .length;
+    final parameters = _map(
+      _map(function['input_schema'])['properties'],
+    ).length;
     final meta = _text(
       context,
       '$steps 个步骤 · $parameters 个参数',
@@ -767,8 +770,9 @@ class _FunctionListItem extends StatelessWidget {
                       name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     if (description.isNotEmpty && description != name) ...[
                       const SizedBox(height: 3),
@@ -792,7 +796,7 @@ class _FunctionListItem extends StatelessWidget {
               TextButton.icon(
                 onPressed: onReplay,
                 icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                label: Text(_text(context, '执行', 'Run')),
+                label: Text(_text(context, 'Execute', 'Run')),
               ),
               Icon(
                 Icons.chevron_right_rounded,
@@ -840,9 +844,9 @@ class _RunLogsTab extends StatelessWidget {
     if (error != null && runLogs.isEmpty) {
       return _MessageState(
         icon: Icons.error_outline_rounded,
-        title: _text(context, '加载失败', 'Failed to load'),
+        title: _text(context, 'Failed to load', 'Failed to load'),
         message: error!,
-        actionLabel: _text(context, '重试', 'Retry'),
+        actionLabel: _text(context, 'Retry', 'Retry'),
         onAction: onRefresh,
       );
     }
@@ -959,8 +963,9 @@ class _RunLogListItem extends StatelessWidget {
                       _string(runLog['goal']).nullIfEmpty ?? runId,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   Text(
@@ -1191,14 +1196,16 @@ Map<String, dynamic> _map(dynamic value) => value is Map
 
 String _string(dynamic value) => value?.toString().trim() ?? '';
 
-String _runStatusLabel(BuildContext context, String status) => switch (status
-    .toLowerCase()) {
-  'success' || 'succeeded' || 'completed' => _text(context, '成功', 'Succeeded'),
-  'running' || 'pending' => _text(context, '执行中', 'Running'),
-  'failed' || 'error' => _text(context, '失败', 'Failed'),
-  'cancelled' || 'canceled' => _text(context, '已取消', 'Cancelled'),
-  _ => _text(context, '未知', 'Unknown'),
-};
+String _runStatusLabel(BuildContext context, String status) =>
+    switch (status.toLowerCase()) {
+      'success' ||
+      'succeeded' ||
+      'completed' => _text(context, 'Success', 'Succeeded'),
+      'running' || 'pending' => _text(context, 'Executing', 'Running'),
+      'failed' || 'error' => _text(context, 'failed', 'Failed'),
+      'cancelled' || 'canceled' => _text(context, 'Cancelled', 'Cancelled'),
+      _ => _text(context, 'Unknown', 'Unknown'),
+    };
 
 Color _runStatusColor(BuildContext context, String status) =>
     switch (status.toLowerCase()) {

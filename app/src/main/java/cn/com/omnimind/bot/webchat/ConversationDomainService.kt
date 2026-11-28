@@ -60,7 +60,7 @@ internal fun deriveWebConversationTitle(firstUserMessage: String?): String? {
 }
 
 private fun isDefaultWebConversationTitle(title: String): Boolean {
-    return title.trim().lowercase() in setOf("", "新对话", "new chat", "new conversation")
+    return title.trim().lowercase() in setOf("", "New conversation", "new chat", "new conversation")
 }
 
 class ConversationDomainService(
@@ -256,7 +256,7 @@ class ConversationDomainService(
         }
         val conversation = Conversation(
             id = 0,
-            title = title.ifBlank { "新对话" },
+            title = title.ifBlank { "New conversation" },
             mode = normalizedMode,
             isArchived = archived,
             parentConversationId = parentConversationId?.takeIf { it > 0L },

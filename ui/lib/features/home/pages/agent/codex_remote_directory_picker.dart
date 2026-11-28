@@ -82,8 +82,7 @@ class _CodexRemoteDirectoryPickerSheetState
         _isLoading = false;
         _error = listing.ok
             ? null
-            : (listing.error ??
-                  (_isEnglish ? 'Failed to read directory' : '读取目录失败'));
+            : (listing.error ?? ('Failed to read directory'));
       });
     } catch (error) {
       if (!mounted) return;
@@ -134,7 +133,7 @@ class _CodexRemoteDirectoryPickerSheetState
                   children: [
                     Expanded(
                       child: Text(
-                        _isEnglish ? 'Remote Workspace' : '远程工作目录',
+                        'Remote Workspace',
                         style: TextStyle(
                           color: palette.textPrimary,
                           fontSize: 17,
@@ -143,7 +142,7 @@ class _CodexRemoteDirectoryPickerSheetState
                       ),
                     ),
                     OmniCircleButton(
-                      tooltip: _isEnglish ? 'Close' : '关闭',
+                      tooltip: _isEnglish ? 'Close' : 'Off',
                       onPressed: () => Navigator.of(context).pop(),
                       icon: LucideIcons.x,
                       foregroundColor: palette.textSecondary,
@@ -158,7 +157,7 @@ class _CodexRemoteDirectoryPickerSheetState
                     Expanded(
                       child: Text(
                         _currentPath.isEmpty
-                            ? (_isEnglish ? 'Bridge default' : 'Bridge 默认目录')
+                            ? ('Bridge default')
                             : _currentPath,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -171,21 +170,21 @@ class _CodexRemoteDirectoryPickerSheetState
                     ),
                     const SizedBox(width: 8),
                     OmniCircleButton(
-                      tooltip: _isEnglish ? 'Home' : '主目录',
+                      tooltip: 'Home',
                       onPressed: (_listing?.home ?? '').isEmpty || _isLoading
                           ? null
                           : () => unawaited(_loadDirectory(_listing!.home!)),
                       icon: LucideIcons.house,
                     ),
                     OmniCircleButton(
-                      tooltip: _isEnglish ? 'Parent' : '上级目录',
+                      tooltip: 'Parent',
                       onPressed: (_listing?.parent ?? '').isEmpty || _isLoading
                           ? null
                           : () => unawaited(_loadDirectory(_listing!.parent!)),
                       icon: LucideIcons.arrowUp,
                     ),
                     OmniCircleButton(
-                      tooltip: _isEnglish ? 'Reload' : '刷新',
+                      tooltip: 'Reload',
                       onPressed: _isLoading
                           ? null
                           : () => unawaited(_loadDirectory(_currentPath)),
@@ -210,9 +209,7 @@ class _CodexRemoteDirectoryPickerSheetState
                         onRetry: () => unawaited(_loadDirectory(_currentPath)),
                       )
                     : directoryEntries.isEmpty
-                    ? _DirectoryEmpty(
-                        message: _isEnglish ? 'No subdirectories' : '没有子目录',
-                      )
+                    ? _DirectoryEmpty(message: 'No subdirectories')
                     : ListView.separated(
                         shrinkWrap: true,
                         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -314,7 +311,7 @@ class _DirectoryError extends StatelessWidget {
             TextButton.icon(
               onPressed: onRetry,
               icon: const Icon(LucideIcons.refreshCw, size: 17),
-              label: Text(LegacyTextLocalizer.localize('重试')),
+              label: Text(LegacyTextLocalizer.localize('Retry')),
             ),
           ],
         ),

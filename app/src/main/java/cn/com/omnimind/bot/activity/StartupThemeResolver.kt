@@ -71,7 +71,7 @@ object StartupThemeResolver {
             context.applicationContext.getSharedPreferences(
                 FLUTTER_SHARED_PREFS_NAME,
                 Context.MODE_PRIVATE
-            ).getString(KEY_THEME_OPTION, StartupThemeMode.SYSTEM.storageValue)
+            ).getString(KEY_THEME_OPTION, StartupThemeMode.DARK.storageValue)
         }.getOrNull()
 
         return StartupThemeMode.fromStorageValue(storedPreference)

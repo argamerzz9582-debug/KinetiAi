@@ -23,7 +23,7 @@ class AgentAvatarButton extends StatefulWidget {
   const AgentAvatarButton({
     super.key,
     this.size = 28,
-    this.tooltip = '修改 Agent 头像',
+    this.tooltip = 'Change agent avatar',
     this.showEditBadge = false,
     this.showCompletedBadge = false,
     this.showBorder = true,
@@ -369,7 +369,7 @@ class _AgentAvatarPickerDialogState extends State<_AgentAvatarPickerDialog> {
                   ),
                 ),
                 IconButton(
-                  tooltip: '关闭',
+                  tooltip: 'Off',
                   visualDensity: VisualDensity.compact,
                   onPressed: () => Navigator.of(context).pop(),
                   icon: Icon(
@@ -750,7 +750,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                       ),
                     ),
                     IconButton(
-                      tooltip: '关闭',
+                      tooltip: 'Off',
                       visualDensity: VisualDensity.compact,
                       onPressed: _isSaving
                           ? null
@@ -804,7 +804,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
-                        child: const Text('取消'),
+                        child: const Text('Cancel'),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -826,9 +826,9 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                                 height: 16,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimary,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onPrimary,
                                 ),
                               )
                             : const Text('设为头像'),

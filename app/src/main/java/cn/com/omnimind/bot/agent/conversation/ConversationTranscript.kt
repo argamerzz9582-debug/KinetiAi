@@ -10,7 +10,7 @@ internal object ConversationTranscript {
         if ((message["type"] as? Number)?.toInt() != 1) return@mapNotNull null
         val text = (message["content"] as? Map<*, *>)?.get("text")?.toString()?.trim().orEmpty()
         if (text.isEmpty()) return@mapNotNull null
-        val role = if ((message["user"] as? Number)?.toInt() == 1) "用户" else "助手"
+        val role = if ((message["user"] as? Number)?.toInt() == 1) "User" else "助手"
         "$role：\n$text"
     }.joinToString("\n\n")
 

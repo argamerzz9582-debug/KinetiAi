@@ -210,10 +210,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
         editorProfile.hasCustomHeaders &&
         editorProfile.customHeaders.isEmpty) {
       showToast(
-        _text(
-          '无法读取已保存的请求头，请重试',
-          'Could not load saved headers. Try again.',
-        ),
+        _text('无法读取已保存的请求头，请重试', 'Could not load saved headers. Try again.'),
         type: ToastType.error,
       );
       return;
@@ -311,8 +308,8 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
       title: _text('重命名服务商', 'Rename Provider'),
       initialValue: profile.name,
       hintText: context.l10n.modelProviderNameHint,
-      confirmText: _text('保存', 'Save'),
-      cancelText: context.trLegacy('取消'),
+      confirmText: _text('Save', 'Save'),
+      cancelText: context.trLegacy('Cancel'),
     ))?.trim();
     if (nextName == null ||
         nextName.isEmpty ||
@@ -390,7 +387,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
           buildProviderActionMenuItem(
             value: 'rename',
             icon: LucideIcons.pencil,
-            label: _text('重命名', 'Rename'),
+            label: _text('Rename', 'Rename'),
           ),
         if (!profile.readOnly)
           buildProviderActionMenuItem(
@@ -576,10 +573,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                 decoration: BoxDecoration(
                   color: palette.surfaceSecondary,
                   borderRadius: BorderRadius.circular(11),
-                  border: Border.all(
-                    color: palette.borderSubtle,
-                    width: 0.65,
-                  ),
+                  border: Border.all(color: palette.borderSubtle, width: 0.65),
                 ),
                 child: Center(
                   child: ProviderVendorIcon(vendor: vendor, size: 20),
@@ -649,7 +643,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                 key: Key('provider-list-more-${profile.id}'),
                 icon: LucideIcons.ellipsis,
                 size: 32,
-                tooltip: _text('更多操作', 'More actions'),
+                tooltip: _text('More actions', 'More actions'),
                 onOpen: (anchorContext) =>
                     unawaited(_openRowMoreMenu(anchorContext, profile)),
               ),

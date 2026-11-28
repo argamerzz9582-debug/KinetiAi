@@ -235,10 +235,10 @@ class _AgentRunHeaderState extends State<AgentRunHeader> {
 
   String _finishedLabel(bool isEnglish) {
     final base = widget.status == AgentRunStatus.failed
-        ? (isEnglish ? 'Failed' : '执行失败')
+        ? ('Failed')
         : widget.status == AgentRunStatus.cancelled
-        ? (isEnglish ? 'Cancelled' : '已取消')
-        : (isEnglish ? 'Processed' : '已处理');
+        ? ('Cancelled')
+        : ('Processed');
     final elapsed = _formatElapsed(_elapsedSeconds);
     return elapsed.isEmpty ? base : '$base  $elapsed';
   }

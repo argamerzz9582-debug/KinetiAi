@@ -6,13 +6,13 @@ import java.util.Locale
 
 class AppLocaleManagerTest {
     @Test
-    fun resolvePromptLocaleRespectsExplicitModeAndSystemFallback() {
+    fun legacyLocalePreferencesResolveToEnglish() {
         assertEquals(
             PromptLocale.EN_US,
             AppLocaleManager.resolvePromptLocale(AppLanguageMode.EN, Locale.SIMPLIFIED_CHINESE)
         )
         assertEquals(
-            PromptLocale.ZH_CN,
+            PromptLocale.EN_US,
             AppLocaleManager.resolvePromptLocale(AppLanguageMode.ZH_HANS, Locale.US)
         )
         assertEquals(
@@ -20,7 +20,7 @@ class AppLocaleManagerTest {
             AppLocaleManager.resolvePromptLocale(AppLanguageMode.SYSTEM, Locale.US)
         )
         assertEquals(
-            PromptLocale.ZH_CN,
+            PromptLocale.EN_US,
             AppLocaleManager.resolvePromptLocale(AppLanguageMode.SYSTEM, Locale.SIMPLIFIED_CHINESE)
         )
     }

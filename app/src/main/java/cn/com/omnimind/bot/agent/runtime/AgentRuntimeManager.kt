@@ -243,7 +243,7 @@ class AgentRuntimeManager private constructor(
             return mapOf(
                 "deleted" to deleted,
                 "success" to deleted,
-                "summary" to if (deleted) "定时任务已删除" else "未找到要删除的定时任务"
+                "summary" to if (deleted) "Scheduled task deleted" else "未找到要删除的定时任务"
             )
         }
     }

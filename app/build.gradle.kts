@@ -18,33 +18,22 @@ fun buildConfigString(value: String): String {
     return "\"$escaped\""
 }
 
-val omnibotImageBaseUrl = prop("OMNIBOT_IMAGE_BASE_URL")
-    .ifBlank { "https://cloud.omnimind.com.cn" }
-val omnibotImageModel = prop("OMNIBOT_IMAGE_MODEL")
-    .ifBlank { "gpt-image-2" }
-val omnibotImageApiKey = prop("OMNIBOT_IMAGE_API_KEY")
-val omnibotBaseUrl = prop("OMNIBOT_BASE_URL")
-val omnibotCloudUrl = prop("OMNIBOT_CLOUD_URL").ifBlank { "https://na.omnimind.com.cn" }
-val appUpdateWorkerUrl = prop("OMNIBOT_UPDATE_WORKER_URL")
-    .ifBlank { "https://omnibot.omnimind.com.cn" }
-val llmThuApiBase = prop("LLMTHU_API_BASE")
-    .ifBlank { "https://llmapi.paratera.com" }
-val llmThuApiKey = prop("LLMTHU_API_KEY")
-val llmThuModel = prop("LLMTHU_MODEL")
-    .ifBlank { "GLM-5.1" }
-val bundleLlmThuProvider = prop("OOB_BUNDLE_LLMTHU_PROVIDER") == "1"
-val omnibotProfile = prop("OMNIBOT_PROFILE").ifBlank { "main" }
-require(omnibotProfile in setOf("main", "investor")) {
-    "OMNIBOT_PROFILE must be main or investor: $omnibotProfile"
-}
-val isInvestorProfile = omnibotProfile == "investor"
-val preferPackagedOmniFlowRuntime =
-    prop("OOB_PREFER_PACKAGED_OMNIFLOW_RUNTIME") == "1"
-val omnibotAiGatewayUrl = prop("OMNIBOT_AI_GATEWAY_URL")
-val resolvedOmnibotBaseUrl = omnibotBaseUrl
-    .ifBlank { "https://account.omnimind.com.cn" }
-val resolvedOmnibotAiGatewayUrl = omnibotAiGatewayUrl
-    .ifBlank { "https://model-api.omnimind.com.cn" }
+// Personal distribution: upstream account, managed cloud, updater and bundled
+// credentials cannot be enabled by inherited OmniBot environment properties.
+val omnibotImageBaseUrl = ""
+val omnibotImageModel = "gpt-image-2"
+val omnibotImageApiKey = ""
+val omnibotCloudUrl = ""
+val appUpdateWorkerUrl = ""
+val resolvedOmnibotBaseUrl = ""
+val resolvedOmnibotAiGatewayUrl = ""
+val llmThuApiBase = ""
+val llmThuApiKey = ""
+val llmThuModel = ""
+val bundleLlmThuProvider = false
+val omnibotProfile = "main"
+val isInvestorProfile = false
+val preferPackagedOmniFlowRuntime = true
 
 val webChatSourceDir = rootProject.file("webchat")
 val webChatDistDir = File(webChatSourceDir, "dist")
@@ -199,7 +188,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "cn.com.omnimind.bot"
+        applicationId = "ai.kinetix.app"
         minSdk = 29
         targetSdk = 37
         // Keep the Android version code monotonic for installable updates.
@@ -306,7 +295,7 @@ android {
             // package, which makes users switch between two identical APKs.
             applicationIdSuffix = ""
             isMinifyEnabled = false
-            buildConfigField("boolean", "ENABLE_LLMTHU_BOOTSTRAP", "true")
+            buildConfigField("boolean", "ENABLE_LLMTHU_BOOTSTRAP", "false")
             buildConfigField(
                 "String",
                 "DEBUG_LLMTHU_API_BASE",

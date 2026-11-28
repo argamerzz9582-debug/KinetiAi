@@ -326,7 +326,7 @@ class WorkspaceScheduledTaskScheduler(
         val nextExecutionTime = toLong(rawTask["nextExecutionTime"]) ?: existing?.nextExecutionTime
 
         val title = rawTask["title"]?.toString()?.trim().orEmpty()
-            .ifEmpty { existing?.title ?: "定时任务" }
+            .ifEmpty { existing?.title ?: "Scheduled Tasks" }
         val subagentConversationId =
             rawTask["subagentConversationId"]?.toString()?.trim()?.ifEmpty { null }
                 ?: existing?.subagentConversationId

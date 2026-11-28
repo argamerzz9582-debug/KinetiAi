@@ -1991,15 +1991,15 @@ class AgentEventReducer {
           cardId: cardId,
           taskId: parentTaskId,
           toolType: 'audio',
-          title: _string(item['title']) ?? '音频',
+          title: _string(item['title']) ?? 'Photos',
           status: 'success',
-          summary: _string(item['title']) ?? '音频',
+          summary: _string(item['title']) ?? 'Photos',
           progress: '',
           raw: <String, dynamic>{
             'type': 'acp_audio',
             'toolType': 'audio',
             'toolName': 'assistant_media',
-            'title': _string(item['title']) ?? '音频',
+            'title': _string(item['title']) ?? 'Photos',
             if (audioDataUrl != null) 'audioDataUrl': audioDataUrl,
             if (audioUrl != null) 'audioUrl': audioUrl,
             if (item['mimeType'] != null) 'mimeType': item['mimeType'],
@@ -2022,15 +2022,15 @@ class AgentEventReducer {
         cardId: cardId,
         taskId: parentTaskId,
         toolType: 'image',
-        title: _string(item['title']) ?? '图片',
+        title: _string(item['title']) ?? 'Photos',
         status: 'success',
-        summary: _string(item['title']) ?? '图片',
+        summary: _string(item['title']) ?? 'Photos',
         progress: '',
         raw: <String, dynamic>{
           'type': 'image',
           'toolType': 'image',
           'toolName': 'assistant_media',
-          'title': _string(item['title']) ?? '图片',
+          'title': _string(item['title']) ?? 'Photos',
           if (imageDataUrl != null) 'imageDataUrl': imageDataUrl,
           if (imageUrl != null) 'imageUrl': imageUrl,
           if (item['mimeType'] != null) 'mimeType': item['mimeType'],
@@ -2278,7 +2278,7 @@ class AgentEventReducer {
       taskId: taskId,
       toolType: (presentation['toolType'] ?? existing?['toolType'] ?? 'tool')
           .toString(),
-      title: (existing?['toolTitle'] ?? existing?['displayName'] ?? '工具')
+      title: (existing?['toolTitle'] ?? existing?['displayName'] ?? 'Tools')
           .toString(),
       status: existingStatus,
       summary: textDelta,
@@ -3525,7 +3525,7 @@ class AgentEventReducer {
         runtime,
         parentTaskId: ownerTaskId,
         entryId: '$ownerTaskId-cancelled',
-        delta: '任务已取消',
+        delta: 'Task canceled',
         isFinal: true,
         replace: true,
       );
@@ -4714,8 +4714,11 @@ class AgentEventReducer {
 
   String? _approvalKind(Map<String, dynamic> params) {
     final toolCall = _approvalToolCall(params);
-    return _firstString([toolCall?['kind'], params['kind'], params['type']])
-        ?.toLowerCase();
+    return _firstString([
+      toolCall?['kind'],
+      params['kind'],
+      params['type'],
+    ])?.toLowerCase();
   }
 
   bool _containsApprovalDetail(List<String> parts, String value) {
@@ -5552,8 +5555,9 @@ List<Map<String, dynamic>> _acpContentItems(Object? value) {
 }
 
 String _acpTerminalOutputDelta(Map<String, dynamic> update) {
-  final encoding = _string(update['encoding'] ?? update['dataEncoding'])
-      ?.toLowerCase();
+  final encoding = _string(
+    update['encoding'] ?? update['dataEncoding'],
+  )?.toLowerCase();
   if (encoding == 'base64') {
     return _decodeBase64Output(update['data'] ?? update['output']) ?? '';
   }
@@ -5613,7 +5617,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
         else
           'imageUrl': normalizedImage,
         'mimeType': _string(block['mimeType']) ?? 'image/png',
-        'title': _string(block['title']) ?? _string(block['name']) ?? '图片',
+        'title': _string(block['title']) ?? _string(block['name']) ?? 'Photos',
       });
       return;
     }
@@ -5625,7 +5629,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
         else
           'audioUrl': normalizedAudio,
         'mimeType': _string(block['mimeType']) ?? 'audio/mpeg',
-        'title': _string(block['title']) ?? _string(block['name']) ?? '音频',
+        'title': _string(block['title']) ?? _string(block['name']) ?? 'Photos',
       });
       return;
     }
@@ -5658,7 +5662,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
       'title':
           _string(block['title']) ??
           _string(block['name']) ??
-          (isAudio ? '音频' : '图片'),
+          (isAudio ? 'Photos' : 'Photos'),
     });
   }
 
@@ -7058,8 +7062,9 @@ double? _asDouble(dynamic value) {
 
 String _safeJson(dynamic value) {
   try {
-    return const JsonEncoder.withIndent('  ')
-        .convert(_withoutModelReplay(value));
+    return const JsonEncoder.withIndent(
+      '  ',
+    ).convert(_withoutModelReplay(value));
   } catch (_) {
     return value?.toString() ?? '';
   }

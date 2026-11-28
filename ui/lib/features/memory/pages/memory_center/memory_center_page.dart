@@ -617,7 +617,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         localMemoryTags = [
           AppTag(
             id: 'all',
-            label: context.trLegacy('全部'),
+            label: context.trLegacy('All'),
             count: 0,
             svgPath: 'assets/common/all_icon.svg',
             iconBgColor: Colors.black,
@@ -889,7 +889,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
       leading: TextButton(
         onPressed: _exitSelectionMode,
         child: Text(
-          context.trLegacy('取消'),
+          context.trLegacy('Cancel'),
           style: TextStyle(
             color: palette.accentPrimary,
             fontSize: 14,
@@ -905,7 +905,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
             child: Text(
               isAllSelected
                   ? context.l10n.memoryDeselectAll
-                  : context.trLegacy('全选'),
+                  : context.trLegacy('Select all'),
               style: TextStyle(
                 color: palette.accentPrimary,
                 fontSize: 14,
@@ -940,11 +940,11 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
       options: [
         OmniSegmentedOption(
           value: _localMemoryTab,
-          label: LegacyTextLocalizer.localize('短期记忆'),
+          label: LegacyTextLocalizer.localize('Short-term Memory'),
         ),
         OmniSegmentedOption(
           value: _cloudMemoryTab,
-          label: LegacyTextLocalizer.localize('长期记忆'),
+          label: LegacyTextLocalizer.localize('Long-term Memory'),
         ),
       ],
       onChanged: _isSelectionMode ? null : _switchMemoryTab,
@@ -973,7 +973,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
               child: Row(
                 children: [
                   Text(
-                    LegacyTextLocalizer.localize('短期记忆'),
+                    LegacyTextLocalizer.localize('Short-term Memory'),
                     style: TextStyle(
                       color: context.omniPalette.textPrimary,
                       fontSize: 15,
@@ -1257,7 +1257,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            LegacyTextLocalizer.localize('长期记忆'),
+                            LegacyTextLocalizer.localize('Long-term Memory'),
                             style: TextStyle(
                               color: palette.accentPrimary,
                               fontSize: AppTextStyles.fontSizeSmall,
@@ -1324,7 +1324,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                                   Icons.delete_outline,
                                   size: 16,
                                 ),
-                                label: Text(context.trLegacy('删除')),
+                                label: Text(context.trLegacy('Delete')),
                               ),
                             ],
                           ),
@@ -1478,7 +1478,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
       title: context.l10n.memoryDeleteLongTermConfirm,
       content:
           '${context.l10n.memoryDeleteWarning}:\n${_clipMem0Memory(item.memory)}',
-      confirmText: context.trLegacy('删除'),
+      confirmText: context.trLegacy('Delete'),
       confirmButtonColor: AppColors.alertRed,
     );
     if (confirmed != true) {
@@ -1537,7 +1537,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         title: context.l10n.memoryShortDeleteConfirm,
         content:
             '${context.l10n.memoryShortDeleteScope}\n\n${items.length == 1 ? _clipMem0Memory(items.single!.content, maxLength: 120) : context.l10n.memorySelectedCount(items.length)}',
-        confirmText: context.trLegacy('删除'),
+        confirmText: context.trLegacy('Delete'),
         confirmButtonColor: AppColors.alertRed,
       );
       if (confirmed != true || !mounted) return false;

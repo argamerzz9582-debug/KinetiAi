@@ -623,23 +623,29 @@ class ShizukuStatusSnapshot {
   String get localizedStatusLabel {
     switch (status) {
       case 'GRANTED_ROOT':
-        return LegacyTextLocalizer.isEnglish ? 'Granted (root)' : '已授权（root）';
+        return LegacyTextLocalizer.isEnglish
+            ? 'Granted (root)'
+            : 'Granted (root)';
       case 'GRANTED_ADB':
-        return LegacyTextLocalizer.isEnglish ? 'Granted (adb)' : '已授权（adb）';
+        return LegacyTextLocalizer.isEnglish
+            ? 'Granted (adb)'
+            : 'Granted (adb)';
       case 'PERMISSION_DENIED':
         return LegacyTextLocalizer.isEnglish
             ? 'Running, permission not granted'
-            : '已启动，尚未授权';
+            : 'Running, permission not granted';
       case 'NOT_RUNNING':
         return LegacyTextLocalizer.isEnglish
             ? 'Installed, not running'
-            : '已安装，未启动';
+            : 'Installed, not running';
       case 'BINDER_DEAD':
         return LegacyTextLocalizer.isEnglish
             ? 'Binder lost, restart required'
-            : '连接已断开，需要重新启动';
+            : 'Binder lost, restart required';
       default:
-        return LegacyTextLocalizer.isEnglish ? 'Not installed' : '未安装';
+        return LegacyTextLocalizer.isEnglish
+            ? 'Not installed'
+            : 'Not installed';
     }
   }
 
@@ -648,27 +654,27 @@ class ShizukuStatusSnapshot {
       case 'GRANTED_ROOT':
         return LegacyTextLocalizer.isEnglish
             ? 'Shizuku is ready through root/Sui. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Every raw shell and privileged session command still requires confirmation.'
-            : 'Shizuku 已通过 root/Sui 就绪。Agent 高权限工具已启用，支持任意 shell 和持久高权限会话；每次 raw shell 与高权限会话命令仍需用户确认。';
+            : 'Shizuku is ready through root/Sui. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Every raw shell and privileged session command still requires confirmation.';
       case 'GRANTED_ADB':
         return LegacyTextLocalizer.isEnglish
             ? 'Shizuku is ready through adb shell. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Commands still follow adb-shell capability limits, and every raw shell and privileged session command requires confirmation.'
-            : 'Shizuku 已通过 adb shell 就绪。Agent 高权限工具已启用，支持任意 shell 和持久高权限会话，但能力仍受 adb shell 后端限制；每次 raw shell 与高权限会话命令都需要用户确认。';
+            : 'Shizuku is ready through adb shell. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Commands still follow adb-shell capability limits, and every raw shell and privileged session command requires confirmation.';
       case 'PERMISSION_DENIED':
         return LegacyTextLocalizer.isEnglish
             ? 'Open Shizuku and grant Omnibot permission.'
-            : '请打开 Shizuku 并授予 Omnibot 权限。';
+            : 'Open Shizuku and grant Kinetix AI permission.';
       case 'NOT_RUNNING':
         return LegacyTextLocalizer.isEnglish
             ? 'Open Shizuku and start it. On Android 11+, non-root devices usually start it from Wireless debugging. You need to restart Shizuku after each reboot.'
-            : '请打开 Shizuku 并启动它。Android 11+ 非 root 设备通常需要从无线调试启动，并且每次重启后都需要重新启动 Shizuku。';
+            : 'Open Shizuku and start it. On Android 11+, non-root devices usually start it from Wireless debugging. You need to restart Shizuku after each reboot.';
       case 'BINDER_DEAD':
         return LegacyTextLocalizer.isEnglish
             ? 'Shizuku was restarted or disconnected. Open it again to reconnect.'
-            : 'Shizuku 已重启或断开，请重新打开并启动。';
+            : 'Shizuku was restarted or disconnected. Open it again to reconnect.';
       default:
         return LegacyTextLocalizer.isEnglish
             ? 'Install Shizuku first, then start it and grant Omnibot permission.'
-            : '请先安装 Shizuku，然后启动它并授予 Omnibot 权限。';
+            : 'Install Shizuku first, then start it and grant Kinetix AI permission.';
     }
   }
 }
@@ -812,9 +818,11 @@ Future<bool> ensureShizukuPermission(BuildContext context) async {
   }
   final confirmed = await AppDialog.confirm(
     context,
-    title: LegacyTextLocalizer.isEnglish ? 'Shizuku Permission' : 'Shizuku 权限',
+    title: LegacyTextLocalizer.isEnglish
+        ? 'Shizuku Permission'
+        : 'Shizuku Permission',
     content: status.localizedGuide,
-    cancelText: LegacyTextLocalizer.isEnglish ? 'Cancel' : '取消',
+    cancelText: LegacyTextLocalizer.isEnglish ? 'Cancel' : 'Cancel',
     confirmText: LegacyTextLocalizer.isEnglish
         ? (status.installed ? 'Open Shizuku' : 'Install Shizuku')
         : (status.installed ? '打开 Shizuku' : '安装 Shizuku'),

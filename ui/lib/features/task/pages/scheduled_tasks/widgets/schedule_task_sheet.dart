@@ -87,7 +87,9 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
             .clamp(200.0, double.infinity)
             .toDouble();
     return SettingsDetailSheet(
-      title: LegacyTextLocalizer.isEnglish ? 'Set scheduled task' : '设置定时任务',
+      title: LegacyTextLocalizer.isEnglish
+          ? 'Set scheduled task'
+          : 'Set scheduled task',
       headerAction: OmniCircleButton(
         key: const ValueKey('schedule-task-close'),
         icon: LucideIcons.x,
@@ -139,7 +141,9 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    LegacyTextLocalizer.isEnglish ? 'Repeat daily' : '每日重复执行',
+                    LegacyTextLocalizer.isEnglish
+                        ? 'Repeat daily'
+                        : 'Repeat daily',
                     style: TextStyle(fontSize: 15, color: palette.textPrimary),
                   ),
                 ),
@@ -166,7 +170,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
             elevation: 0,
           ),
           child: Text(
-            LegacyTextLocalizer.localize('确认'),
+            LegacyTextLocalizer.localize('Confirm'),
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ),
@@ -180,11 +184,11 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
     options: [
       OmniSegmentedOption(
         value: 0,
-        label: LegacyTextLocalizer.isEnglish ? 'Fixed time' : '固定时间',
+        label: LegacyTextLocalizer.isEnglish ? 'Fixed time' : 'Fixed time',
       ),
       OmniSegmentedOption(
         value: 1,
-        label: LegacyTextLocalizer.isEnglish ? 'Countdown' : '倒计时',
+        label: LegacyTextLocalizer.isEnglish ? 'Countdown' : 'Countdown',
       ),
     ],
     onChanged: (index) {
@@ -246,7 +250,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
             icon: LucideIcons.minus,
             tooltip: LegacyTextLocalizer.isEnglish
                 ? 'Subtract 5 minutes'
-                : '减少 5 分钟',
+                : 'Subtract 5 minutes',
             onTap: _countdownMinutes > 5
                 ? () => setState(() => _countdownMinutes -= 5)
                 : null,
@@ -283,7 +287,9 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    LegacyTextLocalizer.isEnglish ? 'Execute after' : '后执行',
+                    LegacyTextLocalizer.isEnglish
+                        ? 'Execute after'
+                        : 'Execute after',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -299,7 +305,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
             icon: LucideIcons.plus,
             tooltip: LegacyTextLocalizer.isEnglish
                 ? 'Add 5 minutes'
-                : '增加 5 分钟',
+                : 'Add 5 minutes',
             onTap: _countdownMinutes < 1440
                 ? () => setState(() => _countdownMinutes += 5)
                 : null,
@@ -426,7 +432,7 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
       setState(() {
         _errorText = LegacyTextLocalizer.isEnglish
             ? 'Enter minutes between 1 and 1440'
-            : '请输入 1-1440 之间的分钟数';
+            : 'Enter minutes between 1 and 1440';
       });
       return;
     }
@@ -451,7 +457,7 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
         backgroundColor: palette.surfacePrimary,
         surfaceTintColor: Colors.transparent,
         title: Text(
-          LegacyTextLocalizer.isEnglish ? 'Set countdown' : '设置倒计时',
+          LegacyTextLocalizer.isEnglish ? 'Set countdown' : 'Set countdown',
           style: TextStyle(color: palette.textPrimary),
         ),
         content: Row(
@@ -464,7 +470,7 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
                 keyboardType: TextInputType.number,
                 style: TextStyle(color: palette.textPrimary),
                 decoration: InputDecoration(
-                  suffixText: LegacyTextLocalizer.isEnglish ? 'min' : '分钟',
+                  suffixText: LegacyTextLocalizer.isEnglish ? 'min' : 'min',
                   suffixStyle: TextStyle(color: palette.textSecondary),
                   border: inputBorder,
                   enabledBorder: inputBorder,
@@ -492,11 +498,11 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
         actions: [
           TextButton(
             onPressed: () => _close(),
-            child: Text(LegacyTextLocalizer.isEnglish ? 'Cancel' : '取消'),
+            child: Text(LegacyTextLocalizer.isEnglish ? 'Cancel' : 'Cancel'),
           ),
           TextButton(
             onPressed: _submit,
-            child: Text(LegacyTextLocalizer.isEnglish ? 'OK' : '确定'),
+            child: Text(LegacyTextLocalizer.isEnglish ? 'OK' : 'OK'),
           ),
         ],
       ),

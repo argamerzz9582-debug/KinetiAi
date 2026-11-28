@@ -429,13 +429,13 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
             statistic(
               Icons.chat_bubble_outline_rounded,
               _isConvLoading || _hasConvError ? '—' : '$_totalConversations',
-              LegacyTextLocalizer.localize('次对话'),
+              LegacyTextLocalizer.localize('conversations'),
               accentBlue,
             ),
             statistic(
               Icons.local_fire_department_rounded,
               _isConvLoading || _hasConvError ? '—' : '$_currentStreak',
-              LegacyTextLocalizer.localize('天连续'),
+              LegacyTextLocalizer.localize('day streak'),
               streakColor,
             ),
             statistic(
@@ -450,14 +450,14 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
               statistic(
                 Icons.hub_outlined,
                 '${_modelTotals.length}',
-                LegacyTextLocalizer.localize('个模型'),
+                LegacyTextLocalizer.localize('models'),
                 _modelColor(_modelOrder.first, isDark),
               ),
             if (!_isTokenLoading && !_hasTokenError && _totalCached > 0)
               statistic(
                 Icons.cached_rounded,
                 _formatTokenCount(_totalCached),
-                LegacyTextLocalizer.localize('缓存'),
+                LegacyTextLocalizer.localize('Cache'),
                 _cachedColor(isDark),
               ),
           ],
@@ -514,7 +514,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     options: [
       OmniSegmentedOption(
         value: _convTab,
-        label: LegacyTextLocalizer.isEnglish ? 'Chat' : '对话',
+        label: LegacyTextLocalizer.isEnglish ? 'Chat' : 'Chat',
       ),
       const OmniSegmentedOption(value: _tokenTab, label: 'Token'),
     ],
@@ -542,7 +542,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
       return _buildLoadError(
         LegacyTextLocalizer.isEnglish
             ? 'Could not load conversations. Tap to retry.'
-            : '对话统计加载失败，点击重试',
+            : 'Could not load conversations. Tap to retry.',
         _loadConversationData,
       );
     }
@@ -817,7 +817,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
       return _buildLoadError(
         LegacyTextLocalizer.isEnglish
             ? 'Could not load token usage. Tap to retry.'
-            : 'Token 统计加载失败，点击重试',
+            : 'Could not load token usage. Tap to retry.',
         _loadTokenData,
       );
     }
@@ -826,7 +826,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
         height: 70,
         child: Center(
           child: Text(
-            LegacyTextLocalizer.localize('暂无 Token 消耗数据'),
+            LegacyTextLocalizer.localize('No token usage data yet'),
             style: TextStyle(fontSize: 13, color: palette.textSecondary),
           ),
         ),
@@ -967,7 +967,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
                     enableFeedback: false,
                     message: week.totalTokens > 0
                         ? _buildWeekTooltip(week, modelIds)
-                        : LegacyTextLocalizer.localize('无消耗'),
+                        : LegacyTextLocalizer.localize('No usage'),
                     preferBelow: false,
                     verticalOffset: 12,
                     decoration: BoxDecoration(
@@ -1068,7 +1068,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     }
     if (week.cachedTokens > 0) {
       lines.add(
-        '${LegacyTextLocalizer.localize('缓存')} ${_formatTokenCount(week.cachedTokens)}',
+        '${LegacyTextLocalizer.localize('Cache')} ${_formatTokenCount(week.cachedTokens)}',
       );
     }
     return lines.join('\n');

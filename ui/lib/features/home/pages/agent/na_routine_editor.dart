@@ -4,19 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ui/services/agent_runtime_service.dart';
 
-typedef NaLocalTimeResolver = Future<Map<String, dynamic>> Function({
-  String? localTime,
-  String? at,
-  required String timezone,
-});
+typedef NaLocalTimeResolver =
+    Future<Map<String, dynamic>> Function({
+      String? localTime,
+      String? at,
+      required String timezone,
+    });
 
 const _weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 const _modes = {
   'once': '只运行一次',
   'interval': '按间隔',
   'daily': '每天',
-  'weekly': '每周',
-  'monthly': '每月',
+  'weekly': 'Weekly',
+  'monthly': 'Monthly',
   'event': '应用事件',
   'cron': 'Cron（高级）',
 };
@@ -266,7 +267,7 @@ bool _validTime(String value) =>
     RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(value);
 
 String naRoutineStatus(Map<String, dynamic> routine) {
-  if (routine['enabled'] != true) return '已暂停';
+  if (routine['enabled'] != true) return 'Paused';
   if (routine['waitingReview'] != null || routine['heldReason'] == 'review') {
     return '等待你审核应用操作';
   }
@@ -340,8 +341,9 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
     try {
       final result = await draft.payload(widget.resolveLocalTime);
       if (mounted) {
-        Navigator.of(context)
-            .pop(widget.isCurrent?.call() == false ? null : result);
+        Navigator.of(
+          context,
+        ).pop(widget.isCurrent?.call() == false ? null : result);
       }
     } catch (error) {
       if (mounted) {
@@ -563,7 +565,7 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                 ], (v) => draft.deliver = v),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
-                  title: const Text('高级设置'),
+                  title: const Text('Advanced Settings'),
                   children: [
                     _text(
                       '计划时区',
@@ -627,7 +629,7 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                     ),
                     for (final check in {
                       'mail': '邮件',
-                      'calendar': '日历',
+                      'calendar': 'Calendar',
                       'runs': '任务进展',
                     }.entries)
                       CheckboxListTile(
@@ -668,11 +670,11 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: const Text('Cancel'),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? '正在保存…' : '保存职责'),
+          child: Text(_saving ? 'Save' : '保存职责'),
         ),
       ],
     );

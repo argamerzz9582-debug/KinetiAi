@@ -138,18 +138,21 @@ object AppUpdateManager {
     private const val WORKER_UPDATES_PATH = "updates"
     private const val WORKER_DOWNLOADS_PATH = "downloads"
     private const val GITHUB_RELEASE_DOWNLOAD_PREFIX =
-        "https://github.com/omnimind-ai/OpenOmniBot/releases/download"
+        "https://github.com/argamerzz9582-debug/KinetiAi/releases/download"
     private const val WORK_NAME = "app_update_periodic_check"
     private const val PERIODIC_CHECK_HOURS = 12L
     private const val SILENT_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000L
     private const val CLOUD_SERVICE_POLICY_MAX_AGE_MS = 24 * 60 * 60 * 1000L
-    private const val USER_AGENT = "OpenOmniBot-App"
+    private const val USER_AGENT = "Kinetix-Personal"
     private const val EDITION_STANDARD = "standard"
     private val editionApkNamePattern =
         Regex("^openomnibot-.+-[a-z0-9_]+\\.apk$", RegexOption.IGNORE_CASE)
 
     private val client: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            .dns(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.dns)
+            .addInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
+            .addNetworkInterceptor(cn.com.omnimind.baselib.privacy.PersonalAppPolicy.networkGuard)
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .writeTimeout(20, TimeUnit.SECONDS)
@@ -157,6 +160,10 @@ object AppUpdateManager {
     }
 
     fun schedulePeriodicChecks(context: Context) {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            WorkManager.getInstance(context.applicationContext).cancelUniqueWork(WORK_NAME)
+            return
+        }
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
@@ -177,6 +184,7 @@ object AppUpdateManager {
     }
 
     fun requestSilentCheckIfDue(context: Context) {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) return
         schedulePeriodicChecks(context)
         CoroutineScope(Dispatchers.IO).launch {
             runCatching {
@@ -188,6 +196,9 @@ object AppUpdateManager {
     }
 
     fun getCachedStatus(context: Context): AppUpdateState {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            return emptyState(currentVersion(context))
+        }
         val appContext = context.applicationContext
         return readState(
             context = appContext,
@@ -197,6 +208,9 @@ object AppUpdateManager {
     }
 
     fun getCloudServiceAccessState(context: Context): CloudServiceAccessState {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            return CloudServiceAccessState.allowedByDefault()
+        }
         val appContext = context.applicationContext
         val state = readState(
             context = appContext,
@@ -248,6 +262,9 @@ object AppUpdateManager {
     }
 
     suspend fun checkNow(context: Context, force: Boolean): AppUpdateState {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            return emptyState(currentVersion(context))
+        }
         val appContext = context.applicationContext
         val now = System.currentTimeMillis()
         val currentVersion = currentVersion(appContext)
@@ -269,6 +286,13 @@ object AppUpdateManager {
     }
 
     suspend fun installLatestApk(context: Context): ExternalApkInstallResult {
+        if (!cn.com.omnimind.baselib.privacy.PersonalAppPolicy.UPSTREAM_SERVICES_ENABLED) {
+            return ExternalApkInstallResult(
+                success = false,
+                status = "disabled",
+                message = "Automatic installation is disabled. Install your own trusted Kinetix build."
+            )
+        }
         val installState = resolveInstallState(context)
         if (!installState.hasUpdate || installState.apkDownloadUrl.isBlank()) {
             return ExternalApkInstallResult(
@@ -279,13 +303,13 @@ object AppUpdateManager {
         }
 
         val safeFileName = installState.apkName.ifBlank {
-            "OpenOmniBot-v${installState.latestVersion}.apk"
+            "Kinetix-v${installState.latestVersion}.apk"
         }
         return ExternalApkInstaller.downloadAndInstall(
             context = context,
             downloadUrl = installState.apkDownloadUrl,
             apkFileName = safeFileName,
-            displayName = "OpenOmniBot"
+            displayName = "Kinetix AI"
         )
     }
 
@@ -388,7 +412,7 @@ object AppUpdateManager {
         }
 
         val preferred = apkAssets.firstOrNull {
-            it.name.startsWith("OpenOmniBot-v", ignoreCase = true) &&
+            it.name.startsWith("Kinetix-v", ignoreCase = true) &&
                 it.name.lowercase(Locale.ROOT).endsWith(".apk")
         }
         if (preferred != null) return preferred

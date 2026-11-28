@@ -226,7 +226,7 @@ class FileSaveChannel(
                 return
             }
             grantUriPermissionToResolvers(activity, intent, contentUri)
-            activity.startActivity(Intent.createChooser(intent, chooserTitle("打开文件", "Open File")).apply {
+            activity.startActivity(Intent.createChooser(intent, chooserTitle("Open file", "Open File")).apply {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 clipData = ClipData.newUri(activity.contentResolver, sourceFile.name, contentUri)
             })
@@ -337,7 +337,7 @@ class FileSaveChannel(
                 return
             }
             grantUriPermissionToResolvers(activity, intent, contentUri)
-            activity.startActivity(Intent.createChooser(intent, chooserTitle("分享文件", "Share File")).apply {
+            activity.startActivity(Intent.createChooser(intent, chooserTitle("Share file", "Share File")).apply {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 clipData = ClipData.newUri(activity.contentResolver, fileName ?: sourceFile.name, contentUri)
             })

@@ -322,14 +322,14 @@ class AssistsCoreManager(private val context: Context) {
     private fun localizedPermissionName(name: String): String {
         val trimmed = name.trim()
         return when (trimmed) {
-            "悬浮窗权限", "Overlay", "Overlay Permission" ->
-                t("悬浮窗权限", "Overlay")
-            "应用列表读取权限", "Installed Apps Access", "Installed Apps Permission" ->
-                t("应用列表读取权限", "Installed Apps Access")
-            "Shizuku 权限", "Shizuku Permission" ->
-                t("Shizuku 权限", "Shizuku Permission")
-            "公共文件访问", "Public Storage Access" ->
-                t("公共文件访问", "Public Storage Access")
+            "Overlay Permission", "Overlay", "Overlay Permission" ->
+                t("Overlay Permission", "Overlay")
+            "Installed Apps Access", "Installed Apps Access", "Installed Apps Permission" ->
+                t("Installed Apps Access", "Installed Apps Access")
+            "Shizuku Permission", "Shizuku Permission" ->
+                t("Shizuku Permission", "Shizuku Permission")
+            "Public Storage Access", "Public Storage Access" ->
+                t("Public Storage Access", "Public Storage Access")
             else -> trimmed
         }
     }
@@ -514,11 +514,11 @@ class AssistsCoreManager(private val context: Context) {
 
     private fun resolveAgentToolMeta(toolName: String): AgentToolMeta {
         return when (toolName) {
-            "context_apps_query" -> AgentToolMeta("builtin", t("查询已安装应用", "Query Installed Apps"))
-            "context_time_now" -> AgentToolMeta("builtin", t("查询当前时间", "Query Current Time"))
-            "web_search" -> AgentToolMeta("search", t("搜索网页", "Web Search"))
-            "web_fetch" -> AgentToolMeta("browser", t("读取网页", "Fetch Web Page"))
-            "browser_use" -> AgentToolMeta("browser", t("浏览器操作", "Browser Action"))
+            "context_apps_query" -> AgentToolMeta("builtin", t("Query Installed Apps", "Query Installed Apps"))
+            "context_time_now" -> AgentToolMeta("builtin", t("Query Current Time", "Query Current Time"))
+            "web_search" -> AgentToolMeta("search", t("Web Search", "Web Search"))
+            "web_fetch" -> AgentToolMeta("browser", t("Fetch Web Page", "Fetch Web Page"))
+            "browser_use" -> AgentToolMeta("browser", t("Browser Action", "Browser Action"))
             "android_privileged_action" -> AgentToolMeta("privileged", t("安卓高级动作", "Android Privileged Action"))
             "android_privileged_session_start" -> AgentToolMeta("privileged", t("启动高权限会话", "Start Privileged Session"))
             "android_privileged_session_exec" -> AgentToolMeta("privileged", t("执行高权限命令", "Run Privileged Command"))
@@ -529,30 +529,30 @@ class AssistsCoreManager(private val context: Context) {
             "terminal_session_exec" -> AgentToolMeta("terminal", t("执行会话命令", "Run Session Command"))
             "terminal_session_read" -> AgentToolMeta("terminal", t("读取会话输出", "Read Session Output"))
             "terminal_session_stop" -> AgentToolMeta("terminal", t("结束终端会话", "Stop Terminal Session"))
-            "file_read" -> AgentToolMeta("workspace", t("读取文件", "Read File"))
-            "file_write" -> AgentToolMeta("workspace", t("写入文件", "Write File"))
-            "file_edit" -> AgentToolMeta("workspace", t("编辑文件", "Edit File"))
-            "file_list" -> AgentToolMeta("workspace", t("列出文件", "List Files"))
-            "file_search" -> AgentToolMeta("workspace", t("搜索文件", "Search Files"))
-            "file_stat" -> AgentToolMeta("workspace", t("查看文件信息", "Inspect File"))
-            "file_move" -> AgentToolMeta("workspace", t("移动文件", "Move File"))
-            "schedule_task_create" -> AgentToolMeta("schedule", t("创建定时任务", "Create Scheduled Task"))
-            "schedule_task_list" -> AgentToolMeta("schedule", t("查看定时任务", "List Scheduled Tasks"))
-            "schedule_task_update" -> AgentToolMeta("schedule", t("修改定时任务", "Update Scheduled Task"))
-            "schedule_task_delete" -> AgentToolMeta("schedule", t("删除定时任务", "Delete Scheduled Task"))
-            "alarm_reminder_create" -> AgentToolMeta("alarm", t("创建提醒闹钟", "Create Reminder Alarm"))
-            "alarm_reminder_list" -> AgentToolMeta("alarm", t("查看提醒闹钟", "List Reminder Alarms"))
-            "alarm_reminder_delete" -> AgentToolMeta("alarm", t("删除提醒闹钟", "Delete Reminder Alarm"))
-            "calendar_list" -> AgentToolMeta("calendar", t("查看日历列表", "List Calendars"))
-            "calendar_event_create" -> AgentToolMeta("calendar", t("创建日程", "Create Calendar Event"))
-            "calendar_event_list" -> AgentToolMeta("calendar", t("查询日程", "List Calendar Events"))
-            "calendar_event_update" -> AgentToolMeta("calendar", t("修改日程", "Update Calendar Event"))
-            "calendar_event_delete" -> AgentToolMeta("calendar", t("删除日程", "Delete Calendar Event"))
-            "memory_search" -> AgentToolMeta("memory", t("检索记忆", "Search Memory"))
-            "memory_write_daily" -> AgentToolMeta("memory", t("写入当日记忆", "Write Daily Memory"))
-            "memory_upsert_longterm" -> AgentToolMeta("memory", t("沉淀长期记忆", "Upsert Long-Term Memory"))
-            "memory_rollup_day" -> AgentToolMeta("memory", t("整理当日记忆", "Roll Up Daily Memory"))
-            "subagent_dispatch" -> AgentToolMeta("subagent", t("分派子任务", "Dispatch Subtasks"))
+            "file_read" -> AgentToolMeta("workspace", t("Read File", "Read File"))
+            "file_write" -> AgentToolMeta("workspace", t("Write File", "Write File"))
+            "file_edit" -> AgentToolMeta("workspace", t("Edit File", "Edit File"))
+            "file_list" -> AgentToolMeta("workspace", t("List Files", "List Files"))
+            "file_search" -> AgentToolMeta("workspace", t("Search Files", "Search Files"))
+            "file_stat" -> AgentToolMeta("workspace", t("Inspect File", "Inspect File"))
+            "file_move" -> AgentToolMeta("workspace", t("Move File", "Move File"))
+            "schedule_task_create" -> AgentToolMeta("schedule", t("Create Scheduled Task", "Create Scheduled Task"))
+            "schedule_task_list" -> AgentToolMeta("schedule", t("View scheduled tasks", "List Scheduled Tasks"))
+            "schedule_task_update" -> AgentToolMeta("schedule", t("Update Scheduled Task", "Update Scheduled Task"))
+            "schedule_task_delete" -> AgentToolMeta("schedule", t("Delete scheduled task", "Delete Scheduled Task"))
+            "alarm_reminder_create" -> AgentToolMeta("alarm", t("Create Reminder Alarm", "Create Reminder Alarm"))
+            "alarm_reminder_list" -> AgentToolMeta("alarm", t("List Reminder Alarms", "List Reminder Alarms"))
+            "alarm_reminder_delete" -> AgentToolMeta("alarm", t("Delete Reminder Alarm", "Delete Reminder Alarm"))
+            "calendar_list" -> AgentToolMeta("calendar", t("List Calendars", "List Calendars"))
+            "calendar_event_create" -> AgentToolMeta("calendar", t("Create Calendar Event", "Create Calendar Event"))
+            "calendar_event_list" -> AgentToolMeta("calendar", t("List Calendar Events", "List Calendar Events"))
+            "calendar_event_update" -> AgentToolMeta("calendar", t("Update Calendar Event", "Update Calendar Event"))
+            "calendar_event_delete" -> AgentToolMeta("calendar", t("Delete Calendar Event", "Delete Calendar Event"))
+            "memory_search" -> AgentToolMeta("memory", t("Search Memory", "Search Memory"))
+            "memory_write_daily" -> AgentToolMeta("memory", t("Write Daily Memory", "Write Daily Memory"))
+            "memory_upsert_longterm" -> AgentToolMeta("memory", t("Upsert Long-Term Memory", "Upsert Long-Term Memory"))
+            "memory_rollup_day" -> AgentToolMeta("memory", t("Roll Up Daily Memory", "Roll Up Daily Memory"))
+            "subagent_dispatch" -> AgentToolMeta("subagent", t("Dispatch Subtasks", "Dispatch Subtasks"))
             else -> {
                 val match = Regex("^mcp__(.+?)__(.+)$").find(toolName)
                 if (match != null) {
@@ -1173,7 +1173,7 @@ class AssistsCoreManager(private val context: Context) {
         }
         return records.joinToString(separator = "\n") { record ->
             val title = record["title"]?.toString()?.trim().orEmpty().ifEmpty { t("无标题", "Untitled") }
-            val description = record["description"]?.toString()?.trim().orEmpty().ifEmpty { t("无描述", "No description") }
+            val description = record["description"]?.toString()?.trim().orEmpty().ifEmpty { t("No description", "No description") }
             val appName = record["appName"]?.toString()?.trim().orEmpty().ifEmpty { t("未知来源", "Unknown source") }
             t(
                 "标题: $title, 描述: $description, 来源应用: $appName",
@@ -3499,7 +3499,7 @@ class AssistsCoreManager(private val context: Context) {
      * 创建新对话
      */
     fun createConversation(call: MethodCall, result: MethodChannel.Result) {
-        val title = call.argument<String>("title") ?: "新对话"
+        val title = call.argument<String>("title") ?: "New conversation"
         // Preserve explicit product modes until the domain claims their Agent owner.
         val mode = call.argument<String>("mode")?.trim()?.takeIf(String::isNotEmpty) ?: "agent"
         val summary = call.argument<String>("summary")

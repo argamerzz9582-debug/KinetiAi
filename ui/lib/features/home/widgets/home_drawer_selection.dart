@@ -156,7 +156,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.error,
                 ),
-                child: Text(_selectionText('删除', 'Delete')),
+                child: Text(_selectionText('Delete', 'Delete')),
               ),
             ],
           ),
@@ -244,12 +244,12 @@ extension _HomeDrawerSelection on HomeDrawerState {
             _selectedConversationKeys.clear();
           } else if (submitted) {
             _selectionFeedback = _selectionText(
-              '已${delete ? '删除' : '归档'} $succeeded 个，$failed 个失败，请重试',
+              '已${delete ? 'Delete' : 'Archive'} $succeeded 个，$failed 个失败，请重试',
               '$succeeded ${delete ? 'deleted' : 'archived'}, $failed failed. Try again.',
             );
             if (unavailable > 0) {
               _selectionFeedback = _selectionText(
-                '已${delete ? '删除' : '归档'} $succeeded 个，$unavailable 个对话已不可用，未操作'
+                '已${delete ? 'Delete' : 'Archive'} $succeeded 个，$unavailable 个对话已不可用，未操作'
                     '${failed > 0 ? '；$failed 个失败，请重试' : ''}',
                 '$succeeded ${delete ? 'deleted' : 'archived'}, $unavailable unavailable and skipped.'
                     '${failed > 0 ? ' $failed failed. Try again.' : ''}',
@@ -261,7 +261,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
           if (delete) unawaited(_triggerDeleteHaptic());
           showToast(
             _selectionText(
-              '已${delete ? '删除' : '归档'} $succeeded 个对话',
+              '已${delete ? 'Delete' : 'Archive'} $succeeded 个对话',
               '$succeeded conversations ${delete ? 'deleted' : 'archived'}',
             ),
             type: ToastType.success,
@@ -315,7 +315,10 @@ extension _HomeDrawerSelection on HomeDrawerState {
               onPressed: _isBatchConversationActionRunning
                   ? null
                   : _openHomeSearch,
-              tooltip: _selectionText('搜索对话', 'Search conversations'),
+              tooltip: _selectionText(
+                'Search conversations',
+                'Search conversations',
+              ),
               icon: const Icon(LucideIcons.search, size: 20),
             ),
           TextButton(
@@ -386,7 +389,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
                     onPressed: enabled
                         ? () => _runSelectedConversationAction(delete: false)
                         : null,
-                    child: Text(_selectionText('归档', 'Archive')),
+                    child: Text(_selectionText('Archive', 'Archive')),
                   ),
                 ),
                 Expanded(
@@ -398,7 +401,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
                     style: TextButton.styleFrom(
                       foregroundColor: Theme.of(context).colorScheme.error,
                     ),
-                    child: Text(_selectionText('删除', 'Delete')),
+                    child: Text(_selectionText('Delete', 'Delete')),
                   ),
                 ),
               ],

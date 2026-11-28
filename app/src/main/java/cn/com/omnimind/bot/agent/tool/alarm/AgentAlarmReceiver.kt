@@ -94,7 +94,7 @@ class AgentAlarmReceiver : BroadcastReceiver() {
         alarmId: String
     ) {
         val record = toolService.markRingingState(alarmId) ?: return
-        val title = record["title"]?.toString().orEmpty().ifBlank { "提醒" }
+        val title = record["title"]?.toString().orEmpty().ifBlank { "Reminder" }
         val message = record["message"]?.toString().orEmpty().ifBlank { "闹钟响了" }
         AgentAlarmRingingService.start(
             context = context,
@@ -111,7 +111,7 @@ class AgentAlarmReceiver : BroadcastReceiver() {
         val alarmId = record["alarmId"]?.toString().orEmpty()
         if (alarmId.isBlank()) return
 
-        val title = record["title"]?.toString().orEmpty().ifBlank { "提醒" }
+        val title = record["title"]?.toString().orEmpty().ifBlank { "Reminder" }
         val message = record["message"]?.toString().orEmpty().ifBlank { "闹钟即将响铃" }
         val triggerAtMillis = (record["triggerAtMillis"] as? Number)?.toLong() ?: 0L
 
@@ -152,7 +152,7 @@ class AgentAlarmReceiver : BroadcastReceiver() {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(openAppPendingIntent)
-            .addAction(0, "关闭", closePendingIntent)
+            .addAction(0, "Off", closePendingIntent)
             .addAction(0, "5分钟后再提醒", snoozePendingIntent)
 
         if (triggerAtMillis > System.currentTimeMillis()) {

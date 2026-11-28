@@ -102,9 +102,9 @@ class _ChatHistoryLoadingTransitionState
     final color = widget.textColor ?? context.omniPalette.textSecondary;
     final loadingLabel = Localizations.localeOf(context).languageCode == 'en'
         ? 'Loading conversation'
-        : '正在加载聊天记录';
+        : 'Loading conversation';
     final label = Text(
-      'OmniBot',
+      'Kinetix AI',
       style: TextStyle(
         color: color,
         fontSize: 28,

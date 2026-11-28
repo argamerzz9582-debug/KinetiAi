@@ -18,7 +18,7 @@ class _HomeConversationFilter {
   static const xiaowan = _HomeConversationFilter(
     id: 'xiaowan-acp',
     agentId: 'xiaowan-acp',
-    name: '小万',
+    name: 'Kinetix AI',
   );
 
   final String id;
@@ -232,9 +232,11 @@ extension _HomeDrawerHome on HomeDrawerState {
     final english = Localizations.localeOf(context).languageCode != 'zh';
     final switchLabel = TextPainter(
       text: TextSpan(
-        text: english ? 'Switch' : '切换',
-        style: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(fontSize: 11, fontWeight: FontWeight.w600),
+        text: 'Switch',
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       textDirection: Directionality.of(context),
       textScaler: textScaler,
@@ -299,9 +301,9 @@ extension _HomeDrawerHome on HomeDrawerState {
   String _homeFilterLabel(_HomeConversationFilter filter) {
     final english = Localizations.localeOf(context).languageCode != 'zh';
     return switch (filter.id) {
-      'all' => english ? 'All' : '全部',
-      'chat' => english ? 'Chat' : '纯聊天',
-      'xiaowan-acp' => english ? 'Xiaowan' : '小万',
+      'all' => 'All',
+      'chat' => 'Chat',
+      'xiaowan-acp' => english ? 'Xiaowan' : 'Kinetix AI',
       _ => filter.name ?? filter.id,
     };
   }
@@ -346,7 +348,7 @@ extension _HomeDrawerHome on HomeDrawerState {
         },
         targetBuilder: (buttonContext, open) => FlClashToolbarCapsule(
           key: const ValueKey('home-agent-switcher'),
-          tooltip: english ? 'Switch Agent' : '切换 Agent',
+          tooltip: 'Switch Agent',
           onPressed: _isBatchConversationActionRunning ? null : open,
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -380,7 +382,7 @@ extension _HomeDrawerHome on HomeDrawerState {
                       vertical: 2,
                     ),
                     child: Text(
-                      english ? 'Switch' : '切换',
+                      'Switch',
                       key: const ValueKey('home-agent-switch-action'),
                       maxLines: 1,
                       softWrap: false,
@@ -460,8 +462,8 @@ extension _HomeDrawerHome on HomeDrawerState {
       ),
       _DrawerShortcutAction(
         label: _isPetOverlayShowing
-            ? LegacyTextLocalizer.localize('收起宠物')
-            : LegacyTextLocalizer.localize('唤起宠物'),
+            ? LegacyTextLocalizer.localize('Hide Pet')
+            : LegacyTextLocalizer.localize('Show Pet'),
         icon: LucideIcons.pawPrint,
         onTap: () => unawaited(_handlePetOverlayTap()),
       ),
@@ -561,7 +563,11 @@ extension _HomeDrawerHome on HomeDrawerState {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(english ? 'Update available' : '发现新版本'),
+                                Text(
+                                  english
+                                      ? 'Update available'
+                                      : 'New version available',
+                                ),
                                 Text(
                                   updateStatus!.latestVersionLabel,
                                   style: const TextStyle(

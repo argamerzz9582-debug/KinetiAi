@@ -10,10 +10,11 @@ import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/omni_adaptive_layout.dart';
 import 'package:ui/widgets/omni_circle_button.dart';
 
-typedef NaComposioRequest = Future<Map<String, dynamic>> Function(
-  String operation,
-  Map<String, dynamic> payload,
-);
+typedef NaComposioRequest =
+    Future<Map<String, dynamic>> Function(
+      String operation,
+      Map<String, dynamic> payload,
+    );
 
 /// A view of server-owned catalog and connection settings. The callback keeps
 /// the original Na owner; opening this route creates no Agent/session runtime.
@@ -683,7 +684,7 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
             onPressed: () => _finish(const _ConnectionChoice(disable: true)),
             child: const Text('停用应用'),
           ),
-        TextButton(onPressed: () => _finish(null), child: const Text('取消')),
+        TextButton(onPressed: () => _finish(null), child: const Text('Cancel')),
         FilledButton(
           onPressed: () => _finish(
             _ConnectionChoice(

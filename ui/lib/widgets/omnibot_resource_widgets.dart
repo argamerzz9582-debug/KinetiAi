@@ -19,10 +19,11 @@ import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
-typedef OmnibotResourceOpenCallback = Future<void> Function(
-  BuildContext context,
-  OmnibotResourceMetadata metadata,
-);
+typedef OmnibotResourceOpenCallback =
+    Future<void> Function(
+      BuildContext context,
+      OmnibotResourceMetadata metadata,
+    );
 
 class OmnibotInlineResourceEmbed extends StatelessWidget {
   final OmnibotResourceMetadata metadata;
@@ -244,7 +245,7 @@ class _OmnibotInlineImageCard extends StatelessWidget {
                       icon: Icons.broken_image_outlined,
                       subtitle: LegacyTextLocalizer.isEnglish
                           ? 'Failed to load image'
-                          : '图片加载失败',
+                          : 'Failed to load image',
                       plainStyle: plainStyle,
                       onOpen: onOpen,
                     ),
@@ -255,7 +256,7 @@ class _OmnibotInlineImageCard extends StatelessWidget {
                   icon: Icons.image_not_supported_outlined,
                   subtitle: LegacyTextLocalizer.isEnglish
                       ? 'Image does not exist or is not readable'
-                      : '图片不存在或暂不可读',
+                      : 'Image does not exist or is not readable',
                   plainStyle: plainStyle,
                   onOpen: onOpen,
                 ),
@@ -337,10 +338,10 @@ class _OmnibotInlineAudioPlayerState extends State<_OmnibotInlineAudioPlayer> {
         subtitle: _error == null
             ? (LegacyTextLocalizer.isEnglish
                   ? 'Audio does not exist or is not readable'
-                  : '音频不存在或暂不可读')
+                  : 'Audio does not exist or is not readable')
             : (LegacyTextLocalizer.isEnglish
                   ? 'Failed to load audio'
-                  : '音频加载失败'),
+                  : 'Failed to load audio'),
         plainStyle: widget.plainStyle,
         onOpen: widget.onOpen,
       );
@@ -387,7 +388,7 @@ class _OmnibotInlineAudioPlayerState extends State<_OmnibotInlineAudioPlayer> {
                     const SizedBox(height: 3),
                     Text(
                       _duration == null
-                          ? (LegacyTextLocalizer.isEnglish ? 'Audio' : '音频资源')
+                          ? (LegacyTextLocalizer.isEnglish ? 'Audio' : 'Audio')
                           : _formatDuration(_duration!),
                       style: TextStyle(
                         fontSize: 11,
@@ -400,7 +401,7 @@ class _OmnibotInlineAudioPlayerState extends State<_OmnibotInlineAudioPlayer> {
               IconButton(
                 tooltip: LegacyTextLocalizer.isEnglish
                     ? 'Open preview'
-                    : '打开预览',
+                    : 'Open preview',
                 onPressed: () => _openMetadata(
                   context,
                   widget.metadata,
@@ -510,10 +511,10 @@ class _OmnibotInlineVideoPlayerState extends State<_OmnibotInlineVideoPlayer> {
         subtitle: _error == null
             ? (LegacyTextLocalizer.isEnglish
                   ? 'Video does not exist or is not readable'
-                  : '视频不存在或暂不可读')
+                  : 'Video does not exist or is not readable')
             : (LegacyTextLocalizer.isEnglish
                   ? 'Failed to load video'
-                  : '视频加载失败'),
+                  : 'Failed to load video'),
         plainStyle: widget.plainStyle,
         onOpen: widget.onOpen,
       );
@@ -863,7 +864,7 @@ class _OmnibotVideoSurfaceState extends State<_OmnibotVideoSurface> {
                                 splashRadius: 18,
                                 tooltip: LegacyTextLocalizer.isEnglish
                                     ? 'Fullscreen'
-                                    : '全屏',
+                                    : 'Fullscreen',
                               ),
                             ],
                           ),
@@ -963,7 +964,7 @@ class _OmnibotInlinePdfCard extends StatelessWidget {
         icon: Icons.picture_as_pdf_outlined,
         subtitle: LegacyTextLocalizer.isEnglish
             ? 'PDF does not exist or is not readable'
-            : 'PDF 不存在或暂不可读',
+            : 'PDF does not exist or is not readable',
         plainStyle: plainStyle,
         onOpen: onOpen,
       );
@@ -1092,7 +1093,7 @@ class _OmnibotPdfScrollablePreviewState
                     icon: Icons.picture_as_pdf_outlined,
                     subtitle: LegacyTextLocalizer.isEnglish
                         ? 'PDF preview failed'
-                        : 'PDF 预览失败',
+                        : 'PDF preview failed',
                     plainStyle: widget.plainStyle,
                     onOpen: widget.onOpen,
                   );
@@ -1414,10 +1415,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
         mimeType: widget.metadata.mimeType,
       );
       if (!mounted || opened) return;
-      showToast(
-        isEnglish ? 'Browser opening failed' : '浏览器打开失败',
-        type: ToastType.error,
-      );
+      showToast('Browser opening failed', type: ToastType.error);
     } catch (error) {
       if (!mounted) return;
       showToast(
@@ -1438,9 +1436,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
       );
       if (!mounted) return;
       showToast(
-        savedUri == null
-            ? (isEnglish ? 'Save failed' : '保存失败')
-            : (isEnglish ? 'Saved to device' : '已保存到设备'),
+        savedUri == null ? ('Save failed') : ('Saved to device'),
         type: savedUri == null ? ToastType.error : ToastType.success,
       );
     } catch (error) {
@@ -1497,7 +1493,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
             Text(
               LegacyTextLocalizer.isEnglish
                   ? 'HTML preview failed'
-                  : 'HTML 预览失败',
+                  : 'HTML preview failed',
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1522,7 +1518,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
             OutlinedButton.icon(
               onPressed: _loadHtmlFile,
               icon: const Icon(Icons.refresh_rounded),
-              label: Text(LegacyTextLocalizer.isEnglish ? 'Reload' : '重新加载'),
+              label: Text(LegacyTextLocalizer.isEnglish ? 'Reload' : 'Reload'),
             ),
           ],
         ),
@@ -1538,7 +1534,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
         icon: Icons.language_outlined,
         subtitle: LegacyTextLocalizer.isEnglish
             ? 'HTML file does not exist or is not readable'
-            : 'HTML 文件不存在或暂不可读',
+            : 'HTML file does not exist or is not readable',
         plainStyle: widget.plainStyle,
         onOpen: widget.onOpen,
       );
@@ -1606,7 +1602,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
                         key: const ValueKey('html-preview-expand'),
                         tooltip: LegacyTextLocalizer.isEnglish
                             ? 'Open larger preview'
-                            : '放大预览',
+                            : 'Open larger preview',
                         onPressed: _openExpanded,
                         visualDensity: VisualDensity.compact,
                         icon: const Icon(Icons.fullscreen_rounded),
@@ -1615,7 +1611,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
                         key: const ValueKey('html-preview-browser'),
                         tooltip: LegacyTextLocalizer.isEnglish
                             ? 'Open in browser'
-                            : '在浏览器打开',
+                            : 'Open in browser',
                         onPressed: _openInBrowser,
                         visualDensity: VisualDensity.compact,
                         icon: const Icon(Icons.open_in_browser_rounded),
@@ -1624,7 +1620,7 @@ class _OmnibotInlineHtmlCardState extends State<_OmnibotInlineHtmlCard> {
                         key: const ValueKey('html-preview-save'),
                         tooltip: LegacyTextLocalizer.isEnglish
                             ? 'Save to device'
-                            : '保存到设备',
+                            : 'Save to device',
                         onPressed: _saveToDevice,
                         visualDensity: VisualDensity.compact,
                         icon: const Icon(Icons.download_rounded),
@@ -1691,7 +1687,7 @@ class _OmnibotInlineOfficePreviewCardState
         icon: _officeIconForKind(widget.metadata.previewKind),
         subtitle: LegacyTextLocalizer.isEnglish
             ? 'File does not exist or is not readable'
-            : '文件不存在或暂不可读',
+            : 'File does not exist or is not readable',
         plainStyle: widget.plainStyle,
         onOpen: widget.onOpen,
       );
@@ -1757,7 +1753,7 @@ class _OmnibotInlineOfficePreviewCardState
                 IconButton(
                   tooltip: LegacyTextLocalizer.isEnglish
                       ? 'Open preview'
-                      : '打开预览',
+                      : 'Open preview',
                   onPressed: () => _openMetadata(
                     context,
                     widget.metadata,
@@ -1789,7 +1785,7 @@ class _OmnibotInlineOfficePreviewCardState
                           snapshot.error?.toString() ??
                           (LegacyTextLocalizer.isEnglish
                               ? 'Office preview failed'
-                              : 'Office 预览失败'),
+                              : 'Office preview failed'),
                       onOpen: () => _openMetadata(
                         context,
                         widget.metadata,
@@ -1839,7 +1835,7 @@ class _OfficePreviewBody extends StatelessWidget {
             Text(
               LegacyTextLocalizer.isEnglish
                   ? 'Content is too long. Only showing the first part.'
-                  : '内容较多，当前仅展示前面一部分。',
+                  : 'Content is too long. Only showing the first part.',
               style: TextStyle(
                 fontSize: 11,
                 color: context.omniPalette.textTertiary,
@@ -2021,7 +2017,9 @@ class _OfficePreviewErrorView extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onOpen,
               icon: const Icon(Icons.open_in_new_rounded),
-              label: Text(LegacyTextLocalizer.isEnglish ? 'Open file' : '打开文件'),
+              label: Text(
+                LegacyTextLocalizer.isEnglish ? 'Open file' : 'Open file',
+              ),
             ),
           ],
         ),
@@ -2164,8 +2162,9 @@ int _resolvePdfTargetWidthPx(BuildContext context, BoxConstraints constraints) {
   final logicalWidth = constraints.maxWidth.isFinite
       ? constraints.maxWidth
       : MediaQuery.sizeOf(context).width;
-  final devicePixelRatio = MediaQuery.devicePixelRatioOf(context)
-      .clamp(1.0, 3.0);
+  final devicePixelRatio = MediaQuery.devicePixelRatioOf(
+    context,
+  ).clamp(1.0, 3.0);
   return (logicalWidth * devicePixelRatio).round().clamp(240, 1800);
 }
 
@@ -2181,13 +2180,13 @@ IconData _officeIconForKind(String previewKind) {
 String _officeKindLabel(String previewKind) {
   return switch (previewKind) {
     'office_word' =>
-      LegacyTextLocalizer.isEnglish ? 'Word Document' : 'Word 文档',
+      LegacyTextLocalizer.isEnglish ? 'Word Document' : 'Word Document',
     'office_sheet' =>
-      LegacyTextLocalizer.isEnglish ? 'Excel Spreadsheet' : 'Excel 表格',
+      LegacyTextLocalizer.isEnglish ? 'Excel Spreadsheet' : 'Excel Spreadsheet',
     'office_slide' =>
       LegacyTextLocalizer.isEnglish
           ? 'PowerPoint Presentation'
-          : 'PowerPoint 演示文稿',
-    _ => LegacyTextLocalizer.isEnglish ? 'Office File' : 'Office 文件',
+          : 'PowerPoint Presentation',
+    _ => LegacyTextLocalizer.isEnglish ? 'Office File' : 'Office File',
   };
 }

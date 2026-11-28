@@ -220,9 +220,7 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
     }
     _lastInvalidToastAt = now;
     showToast(
-      _isEnglish
-          ? 'This is not an Omnibot Codex Bridge QR code.'
-          : '这不是 Omnibot Codex Bridge 二维码。',
+      'This is not an Kinetix AI Codex Bridge QR code.',
       type: ToastType.warning,
     );
   }
@@ -241,12 +239,12 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
         ),
         actions: [
           IconButton(
-            tooltip: _isEnglish ? 'Torch' : '手电筒',
+            tooltip: 'Torch',
             onPressed: () => unawaited(_controller.toggleTorch()),
             icon: const Icon(LucideIcons.zap),
           ),
           IconButton(
-            tooltip: _isEnglish ? 'Switch camera' : '切换摄像头',
+            tooltip: 'Switch camera',
             onPressed: () => unawaited(_controller.switchCamera()),
             icon: const Icon(LucideIcons.switchCamera),
           ),
@@ -297,17 +295,11 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    LucideIcons.scanQrCode,
-                    color: Colors.white,
-                    size: 18,
-                  ),
+                  Icon(LucideIcons.scanQrCode, color: Colors.white, size: 18),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      _isEnglish
-                          ? 'Scan the QR code printed by the PC Bridge terminal.'
-                          : '扫描 PC Bridge 终端打印的二维码。',
+                      'Scan the QR code printed by the PC Bridge terminal.',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,

@@ -1713,14 +1713,14 @@ class OmnibotCodeTapHandler {
     try {
       await Clipboard.setData(ClipboardData(text: code));
       showToast(
-        LegacyTextLocalizer.isEnglish ? 'Code copied' : '代码已复制',
+        LegacyTextLocalizer.isEnglish ? 'Code copied' : 'Code copied',
         type: ToastType.success,
       );
     } catch (_) {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'Copy failed, please try again'
-            : '复制失败，请重试',
+            : 'Copy failed, please try again',
         type: ToastType.error,
       );
     }
@@ -2065,7 +2065,7 @@ String _linkifyBareOmnibotUris(String input) {
       final parsed = Uri.tryParse(trimmed);
       final label = parsed?.pathSegments.isNotEmpty == true
           ? parsed!.pathSegments.last
-          : (LegacyTextLocalizer.isEnglish ? 'Resource' : '资源');
+          : (LegacyTextLocalizer.isEnglish ? 'Resource' : 'Resource');
       buffer.write('[$label]($trimmed)');
     } else {
       buffer.write(line);

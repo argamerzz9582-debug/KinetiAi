@@ -57,48 +57,48 @@ class SystemToolHandler(
         return try {
             when (toolName) {
                 "schedule_task_create" -> {
-                    helper.reportToolProgress(callback, toolName, "正在创建定时任务")
+                    helper.reportToolProgress(callback, toolName, "Creating scheduled task")
                     val payload = helper.jsonObjectToMap(args).toMutableMap()
                     payload["targetKind"] = "subagent"
                     val prompt = payload["subagentPrompt"]?.toString()?.trim().orEmpty()
-                    if (prompt.isEmpty()) { throw IllegalArgumentException("subagent 定时任务缺少 subagentPrompt") }
+                    if (prompt.isEmpty()) { throw IllegalArgumentException("Missing `subagentPrompt` for the subagent scheduled task") }
                     if (!payload.containsKey("notificationEnabled")) { payload["notificationEnabled"] = true }
                     if (!payload.containsKey("enabled")) { payload["enabled"] = true }
                     val result = scheduleToolBridge.createTask(payload)
                     ToolExecutionResult.ScheduleResult(
                         toolName = toolName,
-                        summaryText = helper.localized(result["summary"]?.toString() ?: "定时任务已创建"),
+                        summaryText = helper.localized(result["summary"]?.toString() ?: "Scheduled task created"),
                         previewJson = helper.encodeLocalizedPayload(result),
                         success = result["success"] != false,
                         taskId = result["taskId"]?.toString()
                     )
                 }
                 "schedule_task_list" -> {
-                    helper.reportToolProgress(callback, toolName, "正在读取定时任务列表")
+                    helper.reportToolProgress(callback, toolName, "Loading scheduled tasks")
                     val result = scheduleToolBridge.listTasks()
                     val preview = helper.encodeLocalizedPayload(result)
-                    val summary = if (result.isEmpty()) "当前没有定时任务。" else "当前共有 ${result.size} 个定时任务。"
+                    val summary = if (result.isEmpty()) "There are no scheduled tasks." else "当前共有 ${result.size} 个定时任务。"
                     ToolExecutionResult.ScheduleResult(toolName = toolName, summaryText = helper.localized(summary), previewJson = preview, success = true)
                 }
                 "schedule_task_update" -> {
-                    helper.reportToolProgress(callback, toolName, "正在更新定时任务")
+                    helper.reportToolProgress(callback, toolName, "Updating scheduled task")
                     val payload = helper.jsonObjectToMap(args).toMutableMap()
                     payload["targetKind"] = "subagent"
                     val result = scheduleToolBridge.updateTask(payload)
                     ToolExecutionResult.ScheduleResult(
                         toolName = toolName,
-                        summaryText = helper.localized(result["summary"]?.toString() ?: "定时任务已更新"),
+                        summaryText = helper.localized(result["summary"]?.toString() ?: "Scheduled task updated"),
                         previewJson = helper.encodeLocalizedPayload(result),
                         success = result["success"] != false,
                         taskId = result["taskId"]?.toString()
                     )
                 }
                 "schedule_task_delete" -> {
-                    helper.reportToolProgress(callback, toolName, "正在删除定时任务")
+                    helper.reportToolProgress(callback, toolName, "Deleting scheduled task")
                     val result = scheduleToolBridge.deleteTask(helper.jsonObjectToMap(args))
                     ToolExecutionResult.ScheduleResult(
                         toolName = toolName,
-                        summaryText = helper.localized(result["summary"]?.toString() ?: "定时任务已删除"),
+                        summaryText = helper.localized(result["summary"]?.toString() ?: "Scheduled task deleted"),
                         previewJson = helper.encodeLocalizedPayload(result),
                         success = result["success"] != false,
                         taskId = result["taskId"]?.toString()

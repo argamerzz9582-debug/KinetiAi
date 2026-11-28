@@ -125,7 +125,7 @@ class SceneVoicePlaybackService : Service() {
             .setContentTitle(if (english) "Reading aloud" else "正在朗读")
             .setContentText(if (english) "Preparing or playing voice messages" else "正在合成或播放语音消息")
             .setContentIntent(openApp)
-            .addAction(0, if (english) "Stop" else "停止朗读", stop)
+            .addAction(0, if (english) "Stop" else "Stop", stop)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)

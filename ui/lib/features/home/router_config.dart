@@ -1,3 +1,4 @@
+import 'package:ui/features/home/pages/models/model_library_page.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui/core/router/go_router_manager.dart';
@@ -9,7 +10,6 @@ import 'package:ui/features/home/pages/agent/remote_codex_setting_page.dart';
 import 'package:ui/features/home/pages/agent/agent_sessions_page.dart';
 import 'package:ui/features/home/pages/agent/agent_mode_setting_page.dart';
 import 'package:ui/features/home/pages/agent/agent_config_page.dart';
-import 'package:ui/features/home/pages/agent/na_personal_page.dart';
 import 'package:ui/features/home/pages/chat_history/chat_history_page.dart';
 import 'package:ui/features/home/pages/permission_guide/permission_guide_detail_page.dart';
 import 'package:ui/features/home/pages/permission_guide/permission_guide_page.dart';
@@ -99,12 +99,12 @@ List<GoRoute> homeRoutes = [
   GoRoute(
     path: '/home/na/personal',
     name: 'home/na/personal',
-    builder: (context, state) => const NaPersonalPage(),
+    redirect: (context, state) => '/my/my_page',
   ),
   GoRoute(
     path: '/home/na/connection',
     name: 'home/na/connection',
-    builder: (context, state) => const AgentConfigPage(agentId: 'na-cloud'),
+    redirect: (context, state) => '/home/model_provider_setting',
   ),
   GoRoute(
     path: '/home/agent_config/:agentId',
@@ -316,6 +316,11 @@ List<GoRoute> homeRoutes = [
   ),
 
   // 模型提供商配置页
+  GoRoute(
+    path: '/home/model_library',
+    name: 'home/model_library',
+    builder: (context, state) => const ModelLibraryPage(),
+  ),
   GoRoute(
     path: '/home/model_provider_setting',
     name: 'home/model_provider_setting',

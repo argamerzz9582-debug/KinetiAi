@@ -142,7 +142,9 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
     }
 
     final error =
-        (payload['message'] ?? payload['summary'] ?? context.trLegacy('保存失败'))
+        (payload['message'] ??
+                payload['summary'] ??
+                context.trLegacy('Save failed'))
             .toString();
     showToast(error, type: ToastType.error);
   }
@@ -184,7 +186,7 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
                             if (_source == _sourceRemoteMp3) ...[
                               const SizedBox(height: 20),
                               SettingsSectionTitle(
-                                label: context.trLegacy('远程地址'),
+                                label: context.trLegacy('Remote URL'),
                               ),
                               _buildRemoteUrlCard(),
                             ],
@@ -198,9 +200,9 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
                           onPressed: _saving ? null : _saveSettings,
                           style: FilledButton.styleFrom(
                             backgroundColor: palette.accentPrimary,
-                            foregroundColor: Theme.of(context)
-                                .colorScheme
-                                .onPrimary,
+                            foregroundColor: Theme.of(
+                              context,
+                            ).colorScheme.onPrimary,
                             minimumSize: const Size.fromHeight(48),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
@@ -208,8 +210,8 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
                           ),
                           child: Text(
                             _saving
-                                ? context.trLegacy('保存中...')
-                                : context.trLegacy('保存'),
+                                ? context.trLegacy('Saving...')
+                                : context.trLegacy('Save'),
                           ),
                         ),
                       ),
@@ -317,7 +319,7 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
   Widget _buildLocalFileCard() {
     final palette = context.omniPalette;
     final displayPath = _localPath.isEmpty
-        ? context.trLegacy('未选择文件')
+        ? context.trLegacy('No file selected')
         : _localPath;
 
     return OmniSettingsCard(

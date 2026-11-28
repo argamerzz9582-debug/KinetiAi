@@ -103,11 +103,12 @@ class PrivilegedActionPolicyTest {
         )
         assertTrue(
             PrivilegedActionPolicy.blockedCommandReason(
-                "am force-stop cn.com.omnimind.bot.debug"
+                "am force-stop ai.kinetix.app.debug"
             ) != null
         )
-        assertTrue(PrivilegedActionPolicy.isHostPackage("cn.com.omnimind.bot"))
-        assertTrue(PrivilegedActionPolicy.isHostPackage("cn.com.omnimind.bot.debug"))
+        assertTrue(PrivilegedActionPolicy.isHostPackage("ai.kinetix.app"))
+        assertTrue(PrivilegedActionPolicy.isHostPackage("ai.kinetix.app.debug"))
         assertFalse(PrivilegedActionPolicy.isHostPackage("com.sankuai.meituan"))
+        assertFalse(PrivilegedActionPolicy.isHostPackage("cn.com.omnimind.bot"))
     }
 }

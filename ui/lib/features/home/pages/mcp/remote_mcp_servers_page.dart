@@ -51,7 +51,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         e.message ??
             (Localizations.localeOf(context).languageCode == 'en'
                 ? 'Failed to load MCP tools'
-                : '加载 MCP 工具失败'),
+                : 'Failed to load MCP tools'),
         type: ToastType.error,
       );
     } catch (e) {
@@ -60,7 +60,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Failed to load MCP tools'
-            : '加载 MCP 工具失败',
+            : 'Failed to load MCP tools',
         type: ToastType.error,
       );
     }
@@ -84,7 +84,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Toggle failed'
-            : '切换失败',
+            : 'Toggle failed',
         type: ToastType.error,
       );
     } finally {
@@ -108,7 +108,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Tool list refreshed'
-            : '工具列表已刷新',
+            : 'Tool list refreshed',
       );
     } on PlatformException catch (e) {
       await _reloadServersSilently();
@@ -116,14 +116,14 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         e.message ??
             (Localizations.localeOf(context).languageCode == 'en'
                 ? 'Refresh failed'
-                : '刷新失败'),
+                : 'Refresh failed'),
         type: ToastType.error,
       );
     } catch (_) {
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Refresh failed'
-            : '刷新失败',
+            : 'Refresh failed',
         type: ToastType.error,
       );
     } finally {
@@ -146,7 +146,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
     final confirmed = await showSettingsDetailSheet<bool>(
       context: context,
       builder: (sheetContext) => SettingsDetailSheet(
-        title: isEn ? 'Delete MCP Service' : '删除 MCP 服务',
+        title: isEn ? 'Delete MCP Service' : 'Delete MCP Service',
         body: Text(
           isEn ? 'Confirm deleting "${server.name}"?' : '确认删除“${server.name}”？',
         ),
@@ -154,7 +154,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(isEn ? 'Cancel' : '取消'),
+            child: Text(isEn ? 'Cancel' : 'Cancel'),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -162,7 +162,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
               foregroundColor: AppColors.alertRed,
             ),
             onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(isEn ? 'Delete' : '删除'),
+            child: Text(isEn ? 'Delete' : 'Delete'),
           ),
         ],
       ),
@@ -179,13 +179,13 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Deleted'
-            : '已删除',
+            : 'Deleted',
       );
     } catch (e) {
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Delete failed'
-            : '删除失败',
+            : 'Delete failed',
         type: ToastType.error,
       );
     } finally {
@@ -218,13 +218,15 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         }
       });
       showToast(
-        Localizations.localeOf(context).languageCode == 'en' ? 'Saved' : '已保存',
+        Localizations.localeOf(context).languageCode == 'en'
+            ? 'Saved'
+            : 'Saved',
       );
     } catch (e) {
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Save failed'
-            : '保存失败',
+            : 'Save failed',
         type: ToastType.error,
       );
     }
@@ -249,7 +251,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       appBar: CommonAppBar(
         title: Localizations.localeOf(context).languageCode == 'en'
             ? 'MCP Tools'
-            : 'MCP 工具',
+            : 'MCP Tools',
         primary: true,
       ),
       floatingActionButton: OmniGlassFloatingActionButton(
@@ -284,7 +286,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                       label:
                           Localizations.localeOf(context).languageCode == 'en'
                           ? 'Remote Services'
-                          : '远端服务',
+                          : 'Remote Services',
                     ),
                     for (int index = 0; index < _servers.length; index++) ...[
                       _buildServerCard(_servers[index]),
@@ -310,7 +312,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
           child: Text(
             Localizations.localeOf(context).languageCode == 'en'
                 ? 'No remote MCP services'
-                : '暂无远端 MCP 服务',
+                : 'No remote MCP services',
             style: TextStyle(fontSize: 15, color: palette.textSecondary),
           ),
         ),
@@ -390,7 +392,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                 child: Text(
                   Localizations.localeOf(context).languageCode == 'en'
                       ? 'Refresh tools'
-                      : '刷新工具',
+                      : 'Refresh tools',
                 ),
               ),
               TextButton(
@@ -405,7 +407,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                 child: Text(
                   Localizations.localeOf(context).languageCode == 'en'
                       ? 'Edit'
-                      : '编辑',
+                      : 'Edit',
                 ),
               ),
               const Spacer(),
@@ -420,7 +422,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                 child: Text(
                   Localizations.localeOf(context).languageCode == 'en'
                       ? 'Delete'
-                      : '删除',
+                      : 'Delete',
                 ),
               ),
             ],
@@ -435,15 +437,15 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       case 'healthy':
         return Localizations.localeOf(context).languageCode == 'en'
             ? 'Connected'
-            : '连接正常';
+            : 'Connected';
       case 'error':
         return Localizations.localeOf(context).languageCode == 'en'
             ? 'Connection error'
-            : '连接异常';
+            : 'Connection error';
       default:
         return Localizations.localeOf(context).languageCode == 'en'
             ? 'Unknown'
-            : '状态未知';
+            : 'Unknown';
     }
   }
 }
@@ -534,7 +536,7 @@ class _RemoteMcpServerEditorSheetState
       showToast(
         Localizations.localeOf(context).languageCode == 'en'
             ? 'Please enter both name and address'
-            : '请填写名称和地址',
+            : 'Please enter both name and address',
         type: ToastType.error,
       );
       return;
@@ -576,10 +578,10 @@ class _RemoteMcpServerEditorSheetState
                   widget.server == null
                       ? (Localizations.localeOf(context).languageCode == 'en'
                             ? 'Add MCP Service'
-                            : '添加 MCP 服务')
+                            : 'Add MCP Service')
                       : (Localizations.localeOf(context).languageCode == 'en'
                             ? 'Edit MCP Service'
-                            : '编辑 MCP 服务'),
+                            : 'Edit MCP Service'),
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
@@ -591,7 +593,7 @@ class _RemoteMcpServerEditorSheetState
                   focusNode: _nameFocusNode,
                   label: Localizations.localeOf(context).languageCode == 'en'
                       ? 'Name'
-                      : '名称',
+                      : 'Name',
                 ),
                 const SizedBox(height: 12),
                 _InputField(
@@ -604,7 +606,7 @@ class _RemoteMcpServerEditorSheetState
                   controller: _tokenController,
                   label: Localizations.localeOf(context).languageCode == 'en'
                       ? 'Bearer Token (Optional)'
-                      : 'Bearer Token（可选）',
+                      : 'Bearer Token (Optional)',
                 ),
                 const SizedBox(height: 14),
                 Row(
@@ -613,7 +615,7 @@ class _RemoteMcpServerEditorSheetState
                       child: Text(
                         Localizations.localeOf(context).languageCode == 'en'
                             ? 'Enabled'
-                            : '启用',
+                            : 'Enabled',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
@@ -635,7 +637,7 @@ class _RemoteMcpServerEditorSheetState
                     child: Text(
                       Localizations.localeOf(context).languageCode == 'en'
                           ? 'Save'
-                          : '保存',
+                          : 'Save',
                     ),
                   ),
                 ),

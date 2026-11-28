@@ -121,8 +121,8 @@ class AssistsUtil {
         fun openAutoStartSettings(context: Context) {
             val brand = android.os.Build.BRAND?.lowercase().orEmpty()
             when {
-                brand == "honor" || brand == "荣耀" -> openHonorAutoStartSettings(context)
-                brand == "huawei" || brand == "华为" -> openHuaweiAutoStartSettings(context)
+                brand == "honor" || brand == "Honor" -> openHonorAutoStartSettings(context)
+                brand == "huawei" || brand == "Huawei" -> openHuaweiAutoStartSettings(context)
                 else -> openAppDetailSettings(context)
             }
         }

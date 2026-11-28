@@ -62,11 +62,11 @@ class _LiquidGlassPreviewFrameState extends State<LiquidGlassPreviewFrame> {
                             options: const [
                               OmniSegmentedOption(
                                 value: LiquidGlassQuality.standard,
-                                label: '标准',
+                                label: 'Standard',
                               ),
                               OmniSegmentedOption(
                                 value: LiquidGlassQuality.ultra,
-                                label: '极致',
+                                label: 'Ultra',
                               ),
                             ],
                             onChanged: (value) =>

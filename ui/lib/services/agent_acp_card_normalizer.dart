@@ -117,7 +117,7 @@ class AgentAcpCardNormalizer {
     card['uiStyle'] ??= 'agent_tool';
     card['toolCallId'] ??= card['tool_call_id'] ?? card['callId'];
     card['toolName'] ??= card['name'] ?? card['title'] ?? type;
-    card['toolTitle'] ??= card['title'] ?? card['name'] ?? '工具调用';
+    card['toolTitle'] ??= card['title'] ?? card['name'] ?? 'Tool call';
     card['displayName'] ??= card['toolTitle'];
     card['toolType'] ??= _toolType(type);
     card['status'] = normalizeAgentToolStatus(

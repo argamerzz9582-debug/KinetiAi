@@ -81,10 +81,10 @@ class _DockPreview extends StatefulWidget {
 class _DockPreviewState extends State<_DockPreview> {
   int _selectedIndex = 0;
   static const _destinations = [
-    FlClashNavigationDestination(icon: LucideIcons.house, label: '首页'),
+    FlClashNavigationDestination(icon: LucideIcons.house, label: 'Home'),
     FlClashNavigationDestination(icon: LucideIcons.bot, label: 'Agents'),
-    FlClashNavigationDestination(icon: LucideIcons.route, label: '轨迹'),
-    FlClashNavigationDestination(icon: LucideIcons.settings, label: '设置'),
+    FlClashNavigationDestination(icon: LucideIcons.route, label: 'Activity'),
+    FlClashNavigationDestination(icon: LucideIcons.settings, label: 'Settings'),
   ];
 
   void _select(int value) => setState(() => _selectedIndex = value);
@@ -97,7 +97,11 @@ class _DockPreviewState extends State<_DockPreview> {
       quality: widget.quality,
       builder: (context) => Stack(
         children: [
-          Center(child: Text(['首页', 'Agents', '轨迹', '设置'][_selectedIndex])),
+          Center(
+            child: Text(
+              ['Home', 'Agents', 'Activity', 'Settings'][_selectedIndex],
+            ),
+          ),
           Align(
             alignment: widget.rail
                 ? Alignment.centerLeft

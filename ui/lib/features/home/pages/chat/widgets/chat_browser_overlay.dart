@@ -501,7 +501,7 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
           Row(
             children: [
               _secondaryActionButton(
-                label: _text('取消', 'Cancel'),
+                label: _text('Cancel', 'Cancel'),
                 onPressed: () => _runCommand(
                   AgentBrowserSessionService.cancelExternalOpen(
                     prompt.requestId,
@@ -510,7 +510,7 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
               ),
               const SizedBox(width: 8),
               _primaryActionButton(
-                label: _text('打开', 'Open'),
+                label: _text('Open', 'Open'),
                 onPressed: () => _runCommand(
                   AgentBrowserSessionService.confirmExternalOpen(
                     prompt.requestId,
@@ -555,7 +555,7 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
           Row(
             children: [
               _secondaryActionButton(
-                label: _text('拒绝', 'Deny'),
+                label: _text('Decline', 'Deny'),
                 onPressed: () => _runCommand(
                   AgentBrowserSessionService.denyPermission(prompt.requestId),
                 ),
@@ -615,7 +615,7 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
           Row(
             children: [
               _secondaryActionButton(
-                label: _text('取消', 'Cancel'),
+                label: _text('Cancel', 'Cancel'),
                 onPressed: () => _runCommand(
                   AgentBrowserSessionService.resolveDialog(
                     requestId: prompt.requestId,
@@ -625,7 +625,7 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
               ),
               const SizedBox(width: 8),
               _primaryActionButton(
-                label: _text('确定', 'OK'),
+                label: _text('OK', 'OK'),
                 onPressed: () => _runCommand(
                   AgentBrowserSessionService.resolveDialog(
                     requestId: prompt.requestId,
@@ -1217,48 +1217,48 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
               children: [
                 if (item.canPause)
                   _actionChip(
-                    label: _text('暂停', 'Pause'),
+                    label: _text('Pause', 'Pause'),
                     onPressed: () => _runCommand(
                       AgentBrowserSessionService.pauseDownload(item.id),
                     ),
                   ),
                 if (item.canResume)
                   _actionChip(
-                    label: _text('继续', 'Resume'),
+                    label: _text('Continue', 'Resume'),
                     onPressed: () => _runCommand(
                       AgentBrowserSessionService.resumeDownload(item.id),
                     ),
                   ),
                 if (item.canCancel)
                   _actionChip(
-                    label: _text('取消', 'Cancel'),
+                    label: _text('Cancel', 'Cancel'),
                     onPressed: () => _runCommand(
                       AgentBrowserSessionService.cancelDownload(item.id),
                     ),
                   ),
                 if (item.canRetry)
                   _actionChip(
-                    label: _text('重试', 'Retry'),
+                    label: _text('Retry', 'Retry'),
                     onPressed: () => _runCommand(
                       AgentBrowserSessionService.retryDownload(item.id),
                     ),
                   ),
                 if (item.canOpenFile)
                   _actionChip(
-                    label: _text('打开文件', 'Open file'),
+                    label: _text('Open file', 'Open file'),
                     onPressed: () => _runCommand(
                       AgentBrowserSessionService.openDownloadedFile(item.id),
                     ),
                   ),
                 if (item.canOpenLocation)
                   _actionChip(
-                    label: _text('打开目录', 'Open folder'),
+                    label: _text('Open Directory', 'Open folder'),
                     onPressed: () => _runCommand(
                       AgentBrowserSessionService.openDownloadLocation(item.id),
                     ),
                   ),
                 _actionChip(
-                  label: _text('删除', 'Delete'),
+                  label: _text('Delete', 'Delete'),
                   onPressed: () => _runCommand(
                     AgentBrowserSessionService.deleteDownload(
                       item.id,
@@ -1387,7 +1387,7 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
             Row(
               children: [
                 _secondaryActionButton(
-                  label: _text('取消', 'Cancel'),
+                  label: _text('Cancel', 'Cancel'),
                   onPressed: () => _runCommand(
                     AgentBrowserSessionService.cancelUserscriptInstall(),
                   ),
@@ -1435,14 +1435,14 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
               AgentBrowserSessionService.checkUserscriptUpdate(script.id),
             ),
             icon: const Icon(Icons.system_update_alt_rounded),
-            tooltip: _text('检查更新', 'Check update'),
+            tooltip: _text('Check for updates', 'Check update'),
           ),
           IconButton(
             onPressed: () => _runCommand(
               AgentBrowserSessionService.deleteUserscript(script.id),
             ),
             icon: const Icon(Icons.delete_outline_rounded),
-            tooltip: _text('删除', 'Delete'),
+            tooltip: _text('Delete', 'Delete'),
           ),
         ],
       ),
@@ -1466,12 +1466,12 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(_text('取消', 'Cancel')),
+              child: Text(_text('Cancel', 'Cancel')),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.of(context).pop(controller.text.trim()),
-              child: Text(_text('安装', 'Install')),
+              child: Text(_text('Install', 'Install')),
             ),
           ],
         );
@@ -1502,7 +1502,8 @@ class _ChatBrowserOverlayState extends State<ChatBrowserOverlay> {
   }
 
   void _showSnack(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 }

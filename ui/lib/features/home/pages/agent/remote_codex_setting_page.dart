@@ -160,7 +160,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     setState(() {
       _saving = true;
       _error = null;
-      _status = _text('正在自动保存…', 'Autosaving…');
+      _status = _text('Saving…', 'Autosaving…');
     });
     try {
       final saved = await AgentRuntimeService.writeRemoteBridgeConfig(
@@ -315,7 +315,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('远程 PC Bridge', 'Remote PC Bridge'),
+        title: _text('Remote PC Bridge', 'Remote PC Bridge'),
         primary: true,
       ),
       body: OmniContentWidth(
@@ -394,7 +394,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                           _field(
                             key: const Key('codex-config-remote-cwd-field'),
                             controller: _bridgeCwdController,
-                            label: _text('远程工作目录', 'Remote cwd'),
+                            label: _text('Remote Workspace', 'Remote cwd'),
                             hint: '/Users/name/code/project',
                             suffix: IconButton(
                               tooltip: _text('选择目录', 'Choose directory'),
@@ -463,7 +463,10 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                                 label: Text(
                                   _testing
                                       ? _text('测试中…', 'Testing…')
-                                      : _text('测试连接', 'Test connection'),
+                                      : _text(
+                                          'Test Connection',
+                                          'Test connection',
+                                        ),
                                 ),
                               ),
                             ],

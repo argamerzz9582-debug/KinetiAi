@@ -1,3 +1,4 @@
+import 'package:ui/services/personal_app_policy.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -134,6 +135,10 @@ class AppUpdateService {
   static Future<void> initialize() => _initialize();
 
   static Future<void> _initialize() async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      statusNotifier.value = null;
+      return;
+    }
     await Future.wait<void>([
       refreshBetaOptIn(),
       refreshCachedStatus(),
@@ -143,6 +148,9 @@ class AppUpdateService {
   }
 
   static Future<bool> refreshBetaOptIn() async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      return false;
+    }
     try {
       final enabled =
           await _channel.invokeMethod<bool>('getBetaOptIn') ?? false;
@@ -154,6 +162,10 @@ class AppUpdateService {
   }
 
   static Future<AppUpdateStatus?> refreshCachedStatus() async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      statusNotifier.value = null;
+      return null;
+    }
     try {
       final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
         'getCachedStatus',
@@ -167,6 +179,9 @@ class AppUpdateService {
   }
 
   static Future<AppUpdateDownloadSource> refreshDownloadSource() async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      return downloadSourceNotifier.value;
+    }
     try {
       final rawSource = await _channel.invokeMethod<String>(
         'getApkDownloadSource',
@@ -188,6 +203,10 @@ class AppUpdateService {
   }
 
   static Future<bool> setBetaOptIn(bool enabled) async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      betaOptInNotifier.value = false;
+      return false;
+    }
     final updated =
         await _channel.invokeMethod<bool>('setBetaOptIn', {
           'enabled': enabled,
@@ -205,6 +224,8 @@ class AppUpdateService {
   static Future<AppUpdateDownloadSource> setDownloadSource(
     AppUpdateDownloadSource source,
   ) async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled)
+      return downloadSourceNotifier.value;
     final rawSource = await _channel.invokeMethod<String>(
       'setApkDownloadSource',
       {'source': source.value},
@@ -216,6 +237,14 @@ class AppUpdateService {
   }
 
   static Future<AppUpdateInstallResult> installLatestApk() async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      return const AppUpdateInstallResult(
+        success: false,
+        status: 'disabled',
+        message:
+            'Automatic installation is disabled. Use your own trusted build.',
+      );
+    }
     final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
       'installLatestApk',
     );
@@ -223,6 +252,9 @@ class AppUpdateService {
   }
 
   static bool shouldShowBanner(AppUpdateStatus? status) {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      return false;
+    }
     if (status == null || !status.hasUpdate) {
       return false;
     }
@@ -244,6 +276,10 @@ class AppUpdateService {
   }
 
   static Future<AppUpdateStatus?> _check({required bool force}) async {
+    if (!PersonalAppPolicy.upstreamServicesEnabled) {
+      statusNotifier.value = null;
+      return null;
+    }
     final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
       'checkNow',
       {'force': force},

@@ -192,7 +192,7 @@ mixin _ChatPageAgentMixin on _ChatPageStateBase {
       showToast(
         LegacyTextLocalizer.isEnglish
             ? 'Remote Agent Bridge is not configured'
-            : '远程 Agent Bridge 尚未配置',
+            : 'Remote Agent Bridge is not configured',
         type: ToastType.warning,
       );
       return;
@@ -618,9 +618,9 @@ mixin _ChatPageAgentMixin on _ChatPageStateBase {
     try {
       final response = await _readActiveAcpSessionConfig();
       if (!mounted || generation != _conversationTargetRequestId) return;
-      final option = acpConfigOptions(response)
-          .where((option) => option['id'] == 'collaboration_mode')
-          .firstOrNull;
+      final option = acpConfigOptions(
+        response,
+      ).where((option) => option['id'] == 'collaboration_mode').firstOrNull;
       final choices = <Map>[];
       for (final entry
           in (option?['options'] as List? ?? const []).whereType<Map>()) {
@@ -830,7 +830,7 @@ mixin _ChatPageAgentMixin on _ChatPageStateBase {
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'This Agent does not advertise Plan mode'
-            : '当前 Agent 未提供 Plan 模式',
+            : 'This Agent does not advertise Plan mode',
       );
       return;
     }
@@ -1018,7 +1018,7 @@ mixin _ChatPageAgentMixin on _ChatPageStateBase {
         _showSnackBar(
           LegacyTextLocalizer.isEnglish
               ? 'Unsupported Agent command'
-              : '不支持的 Agent 命令',
+              : 'Unsupported Agent command',
         );
         return true;
     }
@@ -1041,7 +1041,7 @@ mixin _ChatPageAgentMixin on _ChatPageStateBase {
       _showSnackBar(
         LegacyTextLocalizer.isEnglish
             ? 'This Agent does not advertise /review'
-            : '当前 Agent 未提供 /review 命令',
+            : 'This Agent does not advertise /review',
       );
       return;
     }

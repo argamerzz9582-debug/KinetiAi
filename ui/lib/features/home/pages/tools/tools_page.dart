@@ -121,8 +121,8 @@ class _ToolsPageState extends State<ToolsPage>
 
   String _status(String status) => switch (status) {
     'discovered' => _text('已发现', 'Discovered'),
-    'disabled' => _text('未启用', 'Disabled'),
-    'unavailable' => _text('连接失败', 'Connection failed'),
+    'disabled' => _text('Disabled', 'Disabled'),
+    'unavailable' => _text('Connection failed', 'Connection failed'),
     _ => _text('已注册', 'Registered'),
   };
 
@@ -134,13 +134,13 @@ class _ToolsPageState extends State<ToolsPage>
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('工具', 'Tools'),
+        title: _text('Tools', 'Tools'),
         primary: true,
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 12),
             child: OmniCircleButton(
-              tooltip: _text('刷新工具', 'Refresh tools'),
+              tooltip: _text('Refresh tools', 'Refresh tools'),
               onPressed: _loading ? null : _load,
               icon: LucideIcons.refreshCw,
               size: 40,
@@ -366,7 +366,7 @@ class _ToolsPageState extends State<ToolsPage>
           ),
           TextButton(
             onPressed: _loading ? null : _load,
-            child: Text(_text('重试', 'Retry')),
+            child: Text(_text('Retry', 'Retry')),
           ),
         ],
       ),

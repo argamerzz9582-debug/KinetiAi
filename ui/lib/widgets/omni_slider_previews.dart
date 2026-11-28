@@ -49,7 +49,7 @@ class _SliderPreviewState extends State<_SliderPreview> {
             value: _blur,
             min: 0,
             max: 24,
-            semanticLabel: '背景柔化',
+            semanticLabel: 'Background Blur',
             semanticFormatterCallback: (value) => value.toStringAsFixed(2),
             onChanged: (value) => setState(() => _blur = value),
           ),

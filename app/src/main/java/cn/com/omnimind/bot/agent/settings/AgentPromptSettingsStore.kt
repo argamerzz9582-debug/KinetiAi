@@ -64,7 +64,7 @@ private val defaultSoulSetting = LocalizedText(
 )
 
 private val defaultChatPromptSetting = LocalizedText(
-    zhCN = "你是一个 AI 助手。",
+    zhCN = "You are an AI assistant.",
     enUS = "You are an AI assistant."
 )
 

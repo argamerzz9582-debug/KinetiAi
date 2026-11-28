@@ -33,7 +33,7 @@ class ResolvedAppLocale {
   bool get isEnglish => locale.languageCode == 'en';
   bool get isPortuguese => locale.languageCode == 'pt';
   bool get isChinese => locale.languageCode == 'zh';
-  String get brandName => isChinese ? '小万' : 'Omnibot';
+  String get brandName => 'Kinetix AI';
 }
 
 ResolvedAppLocale resolveAppLocale({
@@ -41,12 +41,8 @@ ResolvedAppLocale resolveAppLocale({
   required Locale systemLocale,
 }) {
   final normalizedSystemLocale = _normalizeSupportedLocale(systemLocale);
-  final resolvedLocale = switch (mode) {
-    AppLanguageMode.system => normalizedSystemLocale,
-    AppLanguageMode.zhHans => const Locale('zh', 'CN'),
-    AppLanguageMode.en => const Locale('en', 'US'),
-    AppLanguageMode.ptBr => const Locale('pt', 'BR'),
-  };
+  // Legacy locale values remain readable, but Kinetix ships an English UI.
+  const resolvedLocale = Locale('en', 'US');
 
   return ResolvedAppLocale(
     mode: mode,

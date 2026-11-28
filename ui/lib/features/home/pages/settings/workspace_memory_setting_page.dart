@@ -419,7 +419,7 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
                         color: Theme.of(context).colorScheme.onPrimary,
                       ),
                     )
-                  : Text(context.trLegacy('保存')),
+                  : Text(context.trLegacy('Save')),
             ),
           ),
         ],

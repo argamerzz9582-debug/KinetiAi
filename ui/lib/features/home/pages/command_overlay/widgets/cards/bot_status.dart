@@ -51,10 +51,10 @@ class BotStatus extends StatelessWidget {
           customIcon: showAvatar
               ? const AgentAvatarButton(size: 30, showBorder: false)
               : null,
-          text: LegacyTextLocalizer.localize('思考完成'),
+          text: LegacyTextLocalizer.localize('Thinking complete'),
           timeDesc: costTime == null
               ? null
-              : LegacyTextLocalizer.localize('用时'),
+              : LegacyTextLocalizer.localize('Elapsed'),
           costTime: costTime,
           shimmerText: false,
         );
@@ -64,9 +64,9 @@ class BotStatus extends StatelessWidget {
           customIcon: showAvatar
               ? const AgentAvatarButton(size: 30, showBorder: false)
               : null,
-          text: LegacyTextLocalizer.localize(hintText ?? '正在思考'),
+          text: LegacyTextLocalizer.localize(hintText ?? 'Thinking'),
           timeDesc: costTime != null
-              ? LegacyTextLocalizer.localize('用时')
+              ? LegacyTextLocalizer.localize('Elapsed')
               : null,
           costTime: costTime,
           shimmerText: shimmerText,

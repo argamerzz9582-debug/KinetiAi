@@ -5,282 +5,279 @@ import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
 
-/// The translations for Portuguese (`pt`).
+/// Compatibility translations for Portuguese legacy locale (English text).
 class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
   String get memoryShortRetention =>
-      'As memórias de curto prazo permanecem neste dispositivo sem expiração automática. Pressione e segure um item para excluí-lo ou selecione vários para excluir.';
+      'Short-term memories stay on this device without automatic expiry. Long-press an entry to delete it or select several to delete.';
 
   @override
-  String get memoryShortDeleteConfirm => 'Excluir memórias de curto prazo?';
+  String get memoryShortDeleteConfirm => 'Delete short-term memories?';
 
   @override
   String get memoryShortDeleteScope =>
-      'Exclui permanentemente apenas os itens de curto prazo selecionados e seu índice de busca. O histórico de conversas, notas rápidas originais, memórias de longo prazo extraídas e o contexto da conversa atual são preservados.';
+      'Permanently deletes only the selected short-term entries and their search index. Chat history, original quick notes, extracted long-term memories, and the current conversation context are preserved.';
 
   @override
   String get memoryShortDeleteFailed =>
-      'A exclusão não foi concluída. A lista foi atualizada; selecione os itens novamente e tente outra vez.';
+      'Deletion was not completed. The list has been refreshed; select the entries again and retry.';
 
   @override
-  String get memoryShortDeleted => 'Memórias de curto prazo excluídas';
+  String get memoryShortDeleted => 'Short-term memories deleted';
 
   @override
-  String get appName => 'Omnibot';
+  String get appName => 'Kinetix AI';
 
   @override
-  String get brandName => 'Omnibot';
+  String get brandName => 'Kinetix AI';
 
   @override
-  String get brandNameEnglish => 'Omnibot';
+  String get brandNameEnglish => 'Kinetix AI';
 
   @override
-  String get commonLoading => 'Carregando';
+  String get commonLoading => 'Loading';
 
   @override
-  String get homeDrawerSearchHint => 'Pesquisar';
+  String get homeDrawerSearchHint => 'Search';
 
   @override
-  String get homeDrawerClearSearch => 'Limpar pesquisa';
+  String get homeDrawerClearSearch => 'Clear search';
 
   @override
-  String get themeModeTitle => 'Modo de tema';
+  String get themeModeTitle => 'Theme Mode';
 
   @override
   String get themeModeSubtitle =>
-      'Alternar entre aparência clara, escura ou do sistema';
+      'Switch between light, dark, or system appearance';
 
   @override
-  String get themeModeLight => 'Claro';
+  String get themeModeLight => 'Light';
 
   @override
-  String get themeModeDark => 'Escuro';
+  String get themeModeDark => 'Dark';
 
   @override
-  String get themeModeSystem => 'Sistema';
+  String get themeModeSystem => 'System';
 
   @override
-  String get languageTitle => 'Idioma';
+  String get languageTitle => 'Language';
 
   @override
   String get languageSubtitle =>
-      'Escolha o idioma de exibição da interface, prompts do Agent e textos de ferramentas';
+      'Choose the display language for the app UI, agent prompts, and tool text';
 
   @override
-  String get languageFollowSystem => 'Sistema';
+  String get languageFollowSystem => 'System';
 
   @override
-  String get languageZhHans => '简体中文';
+  String get languageZhHans => 'Chinese (legacy)';
 
   @override
   String get languageEnglish => 'English';
 
   @override
-  String get languagePortugueseBr => 'Português (Brasil)';
+  String get languagePortugueseBr => 'Portuguese (Brazil, legacy)';
 
   @override
-  String get settingsTitle => 'Configurações';
+  String get settingsTitle => 'Settings';
 
   @override
-  String get settingsSectionModelMemory => 'Modelos e memória';
+  String get settingsSectionModelMemory => 'Models & Memory';
 
   @override
-  String get settingsSectionServiceEnvironment => 'Serviços e ambiente';
+  String get settingsSectionServiceEnvironment => 'Services & Environment';
 
   @override
-  String get settingsSectionExperienceAppearance => 'Experiência e aparência';
+  String get settingsSectionExperienceAppearance => 'Experience & Appearance';
 
   @override
-  String get settingsSectionPermissionInfo => 'Permissões e informações';
+  String get settingsSectionPermissionInfo => 'Permissions & Info';
 
   @override
-  String get settingsModelProviderTitle => 'Provedores de modelos';
+  String get settingsModelProviderTitle => 'Model Providers';
 
   @override
   String get settingsModelProviderSubtitle =>
-      'Configurar endpoints de modelos, chaves de API e listas de modelos';
+      'Configure model endpoints, API keys, and model lists';
 
   @override
-  String get settingsSceneModelTitle => 'Configuração de modelos por cena';
+  String get settingsSceneModelTitle => 'Scene Model Config';
 
   @override
   String get settingsSceneModelSubtitle =>
-      'Vincular modelos por cena e usar o modelo padrão para cenas não vinculadas';
+      'Bind models by scene and use the default model for unbound scenes';
 
   @override
-  String get settingsWorkspaceMemoryTitle => 'Memória do Workspace';
+  String get settingsWorkspaceMemoryTitle => 'Workspace Memory';
 
   @override
-  String get settingsWorkspaceMemoryLoading => 'Carregando...';
+  String get settingsWorkspaceMemoryLoading => 'Loading...';
 
   @override
   String get settingsWorkspaceMemoryEnabled =>
-      'Memória do workspace ativada (busca por embeddings disponível)';
+      'Workspace memory enabled (embedding retrieval available)';
 
   @override
   String get settingsWorkspaceMemoryLexical =>
-      'Usar memória do workspace (atualmente busca lexical)';
+      'Use workspace memory (currently lexical retrieval)';
 
   @override
-  String get settingsMcpToolsTitle => 'Ferramentas MCP';
+  String get settingsMcpToolsTitle => 'MCP Tools';
 
   @override
   String get settingsMcpToolsSubtitle =>
-      'Adicionar, ativar e gerenciar serviços MCP remotos';
+      'Add, enable, and manage remote MCP services';
 
   @override
-  String get settingsLocalServiceTitle => 'Serviço local';
+  String get settingsLocalServiceTitle => 'Local Service';
 
   @override
   String get settingsLocalServiceSubtitle =>
-      'Acessar o MCP e o webchat do Omnibot na sua rede local';
+      'Access Kinetix AI MCP and webchat over your local network';
 
   @override
-  String get settingsAlpineTitle => 'Ambiente de Terminal';
+  String get settingsAlpineTitle => 'Terminal Environment';
 
   @override
   String get settingsAlpineSubtitle =>
-      'Escolher e gerenciar o sistema de terminal integrado Alpine ou Ubuntu';
+      'Choose and manage the built-in Alpine or Ubuntu terminal system';
 
   @override
-  String get settingsHideRecentsTitle => 'Ocultar dos recentes';
+  String get settingsHideRecentsTitle => 'Hide from Recents';
 
   @override
   String get settingsHideRecentsSubtitle =>
-      'Ocultar o aplicativo da lista de tarefas recentes quando ativado';
+      'Hide the app from the recent tasks list when enabled';
 
   @override
   String get settingsRecentConversationsOnlyTitle =>
-      'Mostrar apenas conversas dos últimos 7 dias';
+      'Show Only Recent 7-Day Conversations';
 
   @override
   String get settingsRecentConversationsOnlySubtitle =>
-      'Arquivar automaticamente conversas sem atualização há mais de 7 dias para acelerar a barra lateral';
+      'Automatically archive conversations not updated for over 7 days to speed up the sidebar';
 
   @override
-  String get settingsAlarmTitle => 'Configurações de alarme';
+  String get settingsAlarmTitle => 'Alarm Settings';
 
   @override
   String get settingsAlarmSubtitle =>
-      'Configurar toque padrão, arquivo MP3 local ou URL de MP3';
+      'Configure the default ringtone, a local mp3, or an mp3 URL';
 
   @override
-  String get settingsAppearanceTitle => 'Aparência';
+  String get settingsAppearanceTitle => 'Appearance';
 
   @override
   String get settingsAppearanceSubtitle =>
-      'Configurar modo de tema, idioma, plano de fundo compartilhado, tamanho da fonte e cor do texto';
+      'Configure theme mode, language, shared background, chat font size, and text color';
 
   @override
-  String get settingsVibrationTitle => 'Resposta tátil';
+  String get settingsVibrationTitle => 'Vibration Feedback';
 
   @override
   String get settingsVibrationSubtitle =>
-      'Usar vibração para sinalizar o progresso das tarefas em execução';
+      'Use vibration to signal task progress while executing';
 
   @override
-  String get settingsIndependentSendButtonTitle =>
-      'Botão de envio independente';
+  String get settingsIndependentSendButtonTitle => 'Independent Send Button';
 
   @override
   String get settingsIndependentSendButtonSubtitle =>
-      'Quando ativado, Enter cria uma nova linha; quando desativado, Enter envia a mensagem diretamente';
+      'When enabled, Enter creates a new line; when disabled, Enter sends the message directly';
 
   @override
-  String get settingsHabitualHandTitle => 'Mão dominante';
+  String get settingsHabitualHandTitle => 'Dominant Hand';
 
   @override
   String get settingsHabitualHandSubtitle =>
-      'Altera a direção do gesto de deslizar nos menus do histórico';
+      'Changes the swipe direction for chat history menus';
 
   @override
-  String get settingsHabitualHandLeft => 'Esquerda';
+  String get settingsHabitualHandLeft => 'Left';
 
   @override
-  String get settingsHabitualHandRight => 'Direita';
+  String get settingsHabitualHandRight => 'Right';
 
   @override
-  String get settingsAboutTitle => 'Sobre o Omnibot';
+  String get settingsAboutTitle => 'About Kinetix AI';
 
   @override
-  String get settingsHideRecentsFailed =>
-      'Falha ao atualizar ocultar dos recentes';
+  String get settingsHideRecentsFailed => 'Failed to update hide-from-recents';
 
   @override
-  String get settingsSaveFailed => 'Falha ao salvar configurações';
+  String get settingsSaveFailed => 'Failed to save settings';
 
   @override
   String settingsMcpEnabledToast(Object endpoint) {
-    return 'MCP ativado: $endpoint';
+    return 'MCP enabled: $endpoint';
   }
 
   @override
-  String get settingsMcpDisabledToast => 'MCP desativado';
+  String get settingsMcpDisabledToast => 'MCP disabled';
 
   @override
-  String get settingsMcpToggleFailed => 'Falha ao alternar o MCP';
+  String get settingsMcpToggleFailed => 'Failed to toggle MCP';
 
   @override
-  String get settingsCopiedAddress => 'Endereço copiado';
+  String get settingsCopiedAddress => 'Address copied';
 
   @override
-  String get settingsCopiedToken => 'Token copiado';
+  String get settingsCopiedToken => 'Token copied';
 
   @override
-  String get settingsTokenRefreshed => 'Token atualizado';
+  String get settingsTokenRefreshed => 'Token refreshed';
 
   @override
-  String get settingsTokenRefreshFailed => 'Falha ao atualizar o token';
+  String get settingsTokenRefreshFailed => 'Failed to refresh token';
 
   @override
-  String get settingsMcpLocalService => 'Serviço local';
+  String get settingsMcpLocalService => 'Local Service';
 
   @override
-  String get settingsMcpAddress => 'Endereço';
+  String get settingsMcpAddress => 'Address';
 
   @override
   String get settingsMcpToken => 'Token';
 
   @override
-  String get settingsNotGenerated => 'Não gerado';
+  String get settingsNotGenerated => 'Not generated';
 
   @override
-  String get settingsCopyAddress => 'Copiar endereço';
+  String get settingsCopyAddress => 'Copy Address';
 
   @override
-  String get settingsCopyToken => 'Copiar token';
+  String get settingsCopyToken => 'Copy Token';
 
   @override
-  String get settingsRefreshToken => 'Atualizar token';
+  String get settingsRefreshToken => 'Refresh Token';
 
   @override
   String get settingsMcpSecurityNotice =>
-      'Use o serviço MCP local na mesma rede local com Authorization: Bearer <Token> e evite expor o endereço ou o token na internet pública.';
+      'Use the local MCP service on the same LAN with Authorization: Bearer <Token>, and avoid exposing the address or token to the public internet.';
 
   @override
   String get settingsInstalledAppsPermissionFailed =>
-      'Falha ao solicitar permissão de acesso aos aplicativos instalados';
+      'Failed to request installed apps permission';
 
   @override
-  String get appearanceTitle => 'Aparência';
+  String get appearanceTitle => 'Appearance';
 
   @override
-  String get appearanceAutoSaving => 'Salvando alterações…';
+  String get appearanceAutoSaving => 'Saving changes…';
 
   @override
-  String get appearanceAutosaveHint =>
-      'As alterações são salvas automaticamente';
+  String get appearanceAutosaveHint => 'Changes are saved automatically';
 
   @override
-  String get appearanceBackgroundSource => 'Origem do plano de fundo';
+  String get appearanceBackgroundSource => 'Background Source';
 
   @override
-  String get appearancePreview => 'Pré-visualização';
+  String get appearancePreview => 'Preview';
 
   @override
-  String get appearanceAdjustments => 'Ajustes';
+  String get appearanceAdjustments => 'Adjustments';
 
   @override
   String get appearancePreviewChat => 'Chat';
@@ -289,1496 +286,1471 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appearancePreviewWorkspace => 'Workspace';
 
   @override
-  String get appearanceEnableBackground => 'Ativar imagem de fundo';
+  String get appearanceEnableBackground => 'Enable background image';
 
   @override
   String get appearanceEnableBackgroundSubtitle =>
-      'Aplicar às páginas de Chat e Workspace e salvar automaticamente';
+      'Apply it to both Chat and Workspace pages and save automatically';
 
   @override
-  String get appearanceSourceLocal => 'Imagem local';
+  String get appearanceSourceLocal => 'Local Image';
 
   @override
-  String get appearanceSourceRemote => 'URL da imagem';
+  String get appearanceSourceRemote => 'Image URL';
 
   @override
-  String get appearanceNoLocalImage => 'Nenhuma imagem local selecionada';
+  String get appearanceNoLocalImage => 'No local image selected yet';
 
   @override
-  String get appearancePickImage => 'Escolher imagem';
+  String get appearancePickImage => 'Choose Image';
 
   @override
-  String get appearanceRepickImage => 'Escolher novamente';
+  String get appearanceRepickImage => 'Choose Again';
 
   @override
-  String get appearanceRemoteImageUrl => 'URL da imagem';
+  String get appearanceRemoteImageUrl => 'Image URL';
 
   @override
   String get appearanceRemoteImageUrlHint =>
       'https://example.com/background.jpg';
 
   @override
-  String get appearanceBackgroundBlur => 'Desfoque de fundo';
+  String get appearanceBackgroundBlur => 'Background Blur';
 
   @override
   String get appearanceBackgroundBlurSubtitle =>
-      'Ajustar o desfoque da camada sobre a imagem';
+      'Adjust the blur of the overlay above the image';
 
   @override
-  String get appearanceOverlayIntensity => 'Intensidade da sobreposição';
+  String get appearanceOverlayIntensity => 'Overlay Strength';
 
   @override
   String get appearanceOverlayIntensitySubtitle =>
-      'Aumentar a sobreposição uniforme para deixar a interface mais limpa';
+      'Increase the unified overlay to make the UI cleaner';
 
   @override
-  String get appearanceOverlayBrightness => 'Brilho da sobreposição';
+  String get appearanceOverlayBrightness => 'Overlay Brightness';
 
   @override
   String get appearanceOverlayBrightnessSubtitle =>
-      'Clarear ou escurecer a sobreposição sem modificar a imagem original';
+      'Brighten or darken the overlay without modifying the image itself';
 
   @override
-  String get appearanceChatTextSize => 'Tamanho do texto do chat';
+  String get appearanceChatTextSize => 'Chat Text Size';
 
   @override
   String get appearanceChatTextSizeSubtitle =>
-      'Afeta apenas mensagens do usuário, respostas da IA e o painel de raciocínio';
+      'Only affects user messages, AI replies, and the thinking panel';
 
   @override
-  String get appearanceTextColorTitle => 'Cor do texto do chat';
+  String get appearanceTextColorTitle => 'Chat Text Color';
 
   @override
   String get appearanceTextColorSubtitle =>
-      'Adapta-se ao fundo por padrão, ou você pode fixar uma cor personalizada';
+      'By default it adapts to the background, or you can pin a custom color';
 
   @override
-  String get appearanceTextColorAuto => 'Automático';
+  String get appearanceTextColorAuto => 'Auto';
 
   @override
-  String get appearanceCustomColorLabel => 'Cor personalizada';
+  String get appearanceCustomColorLabel => 'Custom Color';
 
   @override
-  String get appearanceCustomColorHint => '#FFFFFF ou #FF112233';
+  String get appearanceCustomColorHint => '#FFFFFF or #FF112233';
 
   @override
   String get appearancePreviewTip =>
-      'Você pode arrastar a imagem e fazer pinça para ampliar na pré-visualização acima. O resultado permanece próximo ao efeito real.';
+      'You can drag the image and pinch to zoom in the preview above. The preview stays close to the actual effect.';
 
   @override
-  String get appearanceColorWhite => 'Branco';
+  String get appearanceColorWhite => 'White';
 
   @override
-  String get appearanceColorDarkGray => 'Cinza-escuro';
+  String get appearanceColorDarkGray => 'Dark Gray';
 
   @override
-  String get appearanceColorLightBlue => 'Azul-claro';
+  String get appearanceColorLightBlue => 'Light Blue';
 
   @override
-  String get appearanceColorNavy => 'Azul-marinho';
+  String get appearanceColorNavy => 'Navy';
 
   @override
-  String get appearanceColorTeal => 'Verde-azulado';
+  String get appearanceColorTeal => 'Teal';
 
   @override
-  String get appearanceColorWarmYellow => 'Amarelo-quente';
+  String get appearanceColorWarmYellow => 'Warm Yellow';
 
   @override
-  String get appearanceInvalidHttpUrl =>
-      'Insira uma URL de imagem http(s) válida';
+  String get appearanceInvalidHttpUrl => 'Enter a valid http(s) image URL';
 
   @override
-  String get appearanceInvalidHexColor => 'Insira #RRGGBB ou #AARRGGBB';
+  String get appearanceInvalidHexColor => 'Enter #RRGGBB or #AARRGGBB';
 
   @override
-  String get appearanceInvalidHexColorFormat => 'Código de cor inválido';
+  String get appearanceInvalidHexColorFormat => 'Invalid color code';
 
   @override
   String appearancePickImageFailed(Object error) {
-    return 'Falha ao selecionar imagem: $error';
+    return 'Failed to pick image: $error';
   }
 
   @override
-  String get appearancePickLocalImageFirst =>
-      'Selecione primeiro uma imagem local';
+  String get appearancePickLocalImageFirst => 'Select a local image first';
 
   @override
   String get appearanceLocalImageMissing =>
-      'A imagem local não existe mais. Escolha novamente';
+      'The local image no longer exists. Please choose it again';
 
   @override
   String appearanceAutosaveFailed(Object error) {
-    return 'Falha no salvamento automático: $error';
+    return 'Auto-save failed: $error';
   }
 
   @override
-  String get chatToolCalling => 'Chamando ferramenta';
+  String get chatToolCalling => 'Calling tool';
 
   @override
   String get chatFallbackReply =>
-      'Não foi possível gerar uma resposta agora. Tente novamente.';
+      'I can\'t generate a reply right now. Please try again.';
 
   @override
   String get chatPermissionRequired =>
-      'As permissões precisam ser ativadas antes de executar tarefas';
+      'Permissions must be enabled before running tasks';
 
   @override
   String chatPermissionRequiredWithNames(Object names) {
-    return 'Ative estas permissões antes de executar tarefas: $names';
+    return 'Enable these permissions before running tasks: $names';
   }
 
   @override
   String get chatRecentTerminalOutputNotice =>
-      '[Exibindo apenas a saída mais recente do terminal]\n';
+      '[Only the most recent terminal output is shown]\n';
 
   @override
   String chatUserPrefix(Object text) {
-    return 'Usuário: $text\n';
+    return 'User: $text\n';
   }
 
   @override
-  String get permissionOverlay => 'Sobreposição de tela';
+  String get permissionOverlay => 'Overlay';
 
   @override
-  String get permissionInstalledApps => 'Acesso aos apps instalados';
+  String get permissionInstalledApps => 'Installed Apps Access';
 
   @override
-  String get permissionPublicStorage => 'Acesso ao armazenamento público';
+  String get permissionPublicStorage => 'Public Storage Access';
 
   @override
-  String get browserOverlayTitle => 'Navegador do Agent';
+  String get browserOverlayTitle => 'Agent Browser';
 
   @override
-  String get browserOverlayClose => 'Fechar janela do navegador';
+  String get browserOverlayClose => 'Close browser window';
 
   @override
   String get browserOverlayUnsupported =>
-      'A visualização do navegador ainda não é suportada nesta plataforma';
+      'Browser tool view is not supported on this platform yet';
 
   @override
   String get networkErrorMessage =>
-      'A conexão oscilou agora há pouco. Tente enviar novamente.';
+      'Sorry, the network stumbled just now. Please try sending it again.';
 
   @override
   String get rateLimitErrorMessage =>
-      'O Omnibot está ocupado no momento. Tente novamente em instantes.';
+      'Kinetix AI is busy right now. Please try again in a moment.';
 
   @override
-  String get chatHistoryArchivedTitle => 'Conversas arquivadas';
+  String get chatHistoryArchivedTitle => 'Archived Conversations';
 
   @override
-  String get chatHistoryTitle => 'Histórico de conversas';
+  String get chatHistoryTitle => 'Chat History';
 
   @override
-  String get chatHistoryNoArchived => 'Nenhuma conversa arquivada';
+  String get chatHistoryNoArchived => 'No archived conversations';
 
   @override
-  String get chatHistoryEmpty => 'Nenhuma conversa ainda';
+  String get chatHistoryEmpty => 'No conversations yet';
 
   @override
-  String get chatHistoryArchivedToast => 'Arquivada';
+  String get chatHistoryArchivedToast => 'Archived';
 
   @override
-  String get chatHistoryUnarchivedToast => 'Removida do arquivo';
+  String get chatHistoryUnarchivedToast => 'Moved out of archive';
 
   @override
-  String get chatHistoryArchiveFailed => 'Não foi possível arquivar a conversa';
+  String get chatHistoryArchiveFailed => 'Couldn\'t archive the conversation';
 
   @override
-  String get chatHistoryUnarchiveFailed =>
-      'Não foi possível restaurar a conversa';
+  String get chatHistoryUnarchiveFailed => 'Couldn\'t restore the conversation';
 
   @override
   String get chatHistoryArchiveHint =>
-      'Deslize uma conversa para a esquerda para arquivá-la';
+      'Swipe left on a conversation to archive it';
 
   @override
-  String get homeDrawerArchive => 'Arquivo';
+  String get homeDrawerArchive => 'Archive';
 
   @override
-  String get homeDrawerNewChat => 'Nova conversa';
+  String get homeDrawerNewChat => 'New conversation';
 
   @override
-  String get webchatNoChats => 'Iniciar uma nova conversa';
+  String get webchatNoChats => 'Start a new conversation';
 
   @override
-  String get memoryCenterTitle => 'Central de memória';
+  String get memoryCenterTitle => 'Memory Center';
 
   @override
-  String get memoryShortTermTitle => 'Memória de curto prazo';
+  String get memoryShortTermTitle => 'Short-term Memory';
 
   @override
-  String get memoryLongTermTitle => 'Memória de longo prazo';
+  String get memoryLongTermTitle => 'Long-term Memory';
 
   @override
-  String get memoryNoShortTerm => 'Nenhuma memória de curto prazo ainda';
+  String get memoryNoShortTerm => 'No short-term memory yet';
 
   @override
   String get memoryNoShortTermDesc =>
-      'Informações de contexto das conversas ficam na memória de curto prazo e depois são organizadas na memória de longo prazo.';
+      'Process information from conversations settles into short-term memory and later gets organized into long-term memory.';
 
   @override
   String get memoryFilteredNoShortTerm =>
-      'Nenhuma memória de curto prazo no filtro atual';
+      'No short-term memory under current filter';
 
   @override
   String get memoryFilteredNoShortTermDesc =>
-      'Volte mais tarde; novas memórias de curto prazo aparecerão gradualmente.';
+      'Check back later, new short-term memories will appear gradually.';
 
   @override
-  String get memoryNoLongTerm =>
-      'Memória de longo prazo ainda não inicializada';
+  String get memoryNoLongTerm => 'Long-term memory not yet initialized';
 
   @override
   String get memoryNoLongTermDesc =>
-      'Quando a capacidade de memória for ativada, suas memórias de longo prazo entre sessões serão acumuladas aqui.';
+      'Once memory capability is enabled, your cross-session long-term memories will accumulate here.';
 
   @override
-  String get memoryDeleteConfirmTitle => 'Tem certeza de que deseja excluir?';
+  String get memoryDeleteConfirmTitle => 'Are you sure you want to delete?';
 
   @override
-  String get memoryDeleteWarning => 'Esta ação não pode ser desfeita';
+  String get memoryDeleteWarning => 'This action cannot be undone';
 
   @override
-  String get memoryEditDisabled =>
-      'A edição da memória de curto prazo não é suportada';
+  String get memoryEditDisabled => 'Editing short-term memory is not supported';
 
   @override
   String get memoryDeleteDisabled =>
-      'A exclusão da memória de curto prazo não é suportada';
+      'Deleting short-term memory is not supported';
 
   @override
-  String get memoryGreeting => 'Olá,\nVamos guardar suas memórias juntos aqui.';
+  String get memoryGreeting =>
+      'Hi there,\nWe\'ll keep your memories together here.';
 
   @override
   String memorySelectedCount(Object n) {
-    return '$n selecionada(s)';
+    return '$n selected';
   }
 
   @override
-  String get memoryDeselectAll => 'Desmarcar tudo';
+  String get memoryDeselectAll => 'Deselect all';
 
   @override
-  String get memoryEditTitle => 'Editar memória';
+  String get memoryEditTitle => 'Edit Memory';
 
   @override
-  String get memoryIdLabel => 'ID da memória';
+  String get memoryIdLabel => 'Memory ID';
 
   @override
-  String get memoryMatchScore => 'Pontuação de correspondência';
+  String get memoryMatchScore => 'Match Score';
 
   @override
-  String get memoryAdditionalInfo => 'Informações adicionais';
+  String get memoryAdditionalInfo => 'Additional Info';
 
   @override
-  String get memoryAddLongTerm => 'Adicionar memória de longo prazo';
+  String get memoryAddLongTerm => 'Add Long-term Memory';
 
   @override
-  String get memorySaveToLongTerm => 'Salvar na memória de longo prazo';
+  String get memorySaveToLongTerm => 'Save to Long-term Memory';
 
   @override
-  String get memoryLongTermAdded => 'Memória de longo prazo adicionada';
+  String get memoryLongTermAdded => 'Long-term memory added';
 
   @override
-  String get memoryEditLongTerm => 'Editar memória de longo prazo';
+  String get memoryEditLongTerm => 'Edit Long-term Memory';
 
   @override
-  String get memorySaveChanges => 'Salvar alterações';
+  String get memorySaveChanges => 'Save changes';
 
   @override
-  String get memoryDeleteLongTermConfirm =>
-      'Excluir esta memória de longo prazo?';
+  String get memoryDeleteLongTermConfirm => 'Delete this long-term memory?';
 
   @override
-  String get memoryLongTermDeleted => 'Memória de longo prazo excluída';
+  String get memoryLongTermDeleted => 'Long-term memory deleted';
 
   @override
   String memoryLongTermFailed(Object error) {
-    return 'Falha na operação da memória de longo prazo: $error';
+    return 'Long-term memory operation failed: $error';
   }
 
   @override
-  String get memoryNoMemories => 'Sem memórias';
+  String get memoryNoMemories => 'No memories';
 
   @override
-  String get memoryNoMemoriesDesc =>
-      'Comece a explorar e adicione conteúdos importantes';
+  String get memoryNoMemoriesDesc => 'Start exploring and add content you like';
 
   @override
-  String get pluginMarketTitle => 'Loja de plugins';
+  String get pluginMarketTitle => 'Plugin Market';
 
   @override
-  String get pluginMarketEmpty => 'Nenhum plugin disponível';
+  String get pluginMarketEmpty => 'No plugins available';
 
   @override
   String get pluginMarketEmptyDesc =>
-      'Os plugins oficiais aparecerão aqui quando conectados';
+      'Official plugins will appear here once connected';
 
   @override
-  String get pluginInstall => 'Instalar';
+  String get pluginInstall => 'Install';
 
   @override
-  String get pluginUpdate => 'Atualizar';
+  String get pluginUpdate => 'Update';
 
   @override
-  String get pluginUninstall => 'Desinstalar';
+  String get pluginUninstall => 'Uninstall';
 
   @override
-  String get pluginCancel => 'Cancelar';
+  String get pluginCancel => 'Cancel';
 
   @override
-  String get pluginNoDescription => 'Sem descrição';
+  String get pluginNoDescription => 'No description';
 
   @override
   String get pluginIncompatible =>
-      'Este plugin é incompatível com a versão atual';
+      'This plugin is incompatible with the current version';
 
   @override
-  String get pluginLoadFailed => 'Falha ao carregar a loja de plugins';
+  String get pluginLoadFailed => 'Failed to load plugin market';
 
   @override
-  String get pluginInstallFailed => 'Falha ao instalar o plugin';
+  String get pluginInstallFailed => 'Failed to install plugin';
 
   @override
-  String get pluginUpdateFailed => 'Falha ao atualizar o plugin';
+  String get pluginUpdateFailed => 'Failed to update plugin';
 
   @override
-  String get pluginToggleFailed => 'Falha ao alternar o plugin';
+  String get pluginToggleFailed => 'Failed to toggle plugin';
 
   @override
-  String get pluginUninstallFailed => 'Falha ao desinstalar o plugin';
+  String get pluginUninstallFailed => 'Failed to uninstall plugin';
 
   @override
-  String get pluginUninstallTitle => 'Desinstalar plugin';
+  String get pluginUninstallTitle => 'Uninstall Plugin';
 
   @override
   String pluginUninstallConfirmMsg(Object name) {
-    return 'Desinstalar \"$name\"?';
+    return 'Uninstall \"$name\"?';
   }
 
   @override
   String pluginInstalledMsg(Object name) {
-    return '$name instalado';
+    return 'Installed $name';
   }
 
   @override
   String pluginUpdatedMsg(Object name) {
-    return '$name atualizado';
+    return 'Updated $name';
   }
 
   @override
   String pluginEnabledMsg(Object name) {
-    return '$name ativado';
+    return 'Enabled $name';
   }
 
   @override
   String pluginDisabledMsg(Object name) {
-    return '$name desativado';
+    return 'Disabled $name';
   }
 
   @override
   String pluginUninstalledMsg(Object name) {
-    return '$name desinstalado';
+    return 'Uninstalled $name';
   }
 
   @override
-  String get pluginKindBundledModule => 'Módulo integrado';
+  String get pluginKindBundledModule => 'Bundled module';
 
   @override
-  String get pluginKindRuntimeBundle => 'Pacote de execução';
+  String get pluginKindRuntimeBundle => 'Runtime bundle';
 
   @override
-  String get pluginKindCompanionApp => 'Aplicativo complementar';
+  String get pluginKindCompanionApp => 'Companion app';
 
   @override
-  String get pluginDetailTitle => 'Detalhes do plugin';
+  String get pluginDetailTitle => 'Plugin Details';
 
   @override
-  String get pluginSearchHint => 'Pesquisar plugins, descrições ou capacidades';
+  String get pluginSearchHint =>
+      'Search plugins, descriptions, or capabilities';
 
   @override
-  String get pluginSearchEmpty => 'Nenhum plugin correspondente';
+  String get pluginSearchEmpty => 'No matching plugins';
 
   @override
-  String get pluginAboutTitle => 'Sobre';
+  String get pluginAboutTitle => 'About';
 
   @override
-  String get pluginCapabilitiesTitle => 'Capacidades';
+  String get pluginCapabilitiesTitle => 'Capabilities';
 
   @override
   String get pluginNoCapabilities =>
-      'Este plugin não declara capacidades adicionais';
+      'This plugin declares no additional capabilities';
 
   @override
-  String get pluginInformationTitle => 'Informações';
+  String get pluginInformationTitle => 'Information';
 
   @override
-  String get pluginPublisherLabel => 'Desenvolvedor';
+  String get pluginPublisherLabel => 'Developer';
 
   @override
-  String get pluginVersionLabel => 'Versão';
+  String get pluginVersionLabel => 'Version';
 
   @override
-  String get pluginTypeLabel => 'Tipo';
+  String get pluginTypeLabel => 'Type';
 
   @override
-  String get pluginDownloadSizeLabel => 'Tamanho do download';
+  String get pluginDownloadSizeLabel => 'Download size';
 
   @override
-  String get pluginInterfaceVersionLabel => 'Versão da interface';
+  String get pluginInterfaceVersionLabel => 'Interface version';
 
   @override
-  String get pluginStatusInstalled => 'Instalado';
+  String get pluginStatusInstalled => 'Installed';
 
   @override
-  String get pluginStatusEnabled => 'Ativado';
+  String get pluginStatusEnabled => 'Enabled';
 
   @override
-  String get pluginStatusNotInstalled => 'Não instalado';
+  String get pluginStatusNotInstalled => 'Not installed';
 
   @override
-  String get pluginEnableTitle => 'Ativar plugin';
+  String get pluginEnableTitle => 'Enable plugin';
 
   @override
   String get pluginEnableDescription =>
-      'Permitir que o Agent use as capacidades deste plugin';
+      'Allow the Agent to use capabilities from this plugin';
 
   @override
-  String get pluginRetry => 'Tentar novamente';
+  String get pluginRetry => 'Retry';
 
   @override
-  String get skillStoreTitle => 'Loja de Skills';
+  String get skillStoreTitle => 'Skill Store';
 
   @override
-  String get skillBuiltin => 'Integrada';
+  String get skillBuiltin => 'Built-in';
 
   @override
-  String get skillOfficial => 'Oficial';
+  String get skillOfficial => 'Official';
 
   @override
-  String get skillUser => 'Usuário';
+  String get skillUser => 'User';
 
   @override
-  String get skillInstalled => 'Instalada';
+  String get skillInstalled => 'Installed';
 
   @override
-  String get skillNotInstalled => 'Não instalada';
+  String get skillNotInstalled => 'Not installed';
 
   @override
-  String get skillEnabled => 'Ativada';
+  String get skillEnabled => 'Enabled';
 
   @override
-  String get skillDisabled => 'Desativada';
+  String get skillDisabled => 'Disabled';
 
   @override
-  String get skillInstall => 'Instalar';
+  String get skillInstall => 'Install';
 
   @override
-  String get skillDelete => 'Excluir';
+  String get skillDelete => 'Delete';
 
   @override
-  String get skillEmpty => 'Nenhuma skill disponível';
+  String get skillEmpty => 'No skills available';
 
   @override
-  String get skillNoDescription => 'Sem descrição';
+  String get skillNoDescription => 'No description';
 
   @override
   String get skillBuiltinRemovedDesc =>
-      'Esta skill integrada foi removida do workspace. Você pode reinstalá-la a qualquer momento.';
+      'This built-in skill has been removed from the workspace. You can reinstall it anytime.';
 
   @override
-  String get skillDeleteTitle => 'Excluir skill';
+  String get skillDeleteTitle => 'Delete Skill';
 
   @override
   String skillDeleteConfirmMsg(Object name) {
-    return 'Excluir \"$name\"?';
+    return 'Delete \"$name\"?';
   }
 
   @override
-  String get skillDeleted => 'Excluída';
+  String get skillDeleted => 'Deleted';
 
   @override
-  String get skillDeleteFailed => 'Falha ao excluir';
+  String get skillDeleteFailed => 'Failed to delete';
 
   @override
   String skillInstalledMsg(Object name) {
-    return '$name instalada';
+    return 'Installed $name';
   }
 
   @override
-  String get skillInstallFailed => 'Falha ao instalar';
+  String get skillInstallFailed => 'Failed to install';
 
   @override
   String skillEnabledMsg(Object name) {
-    return '$name ativada';
+    return 'Enabled $name';
   }
 
   @override
   String skillDisabledMsg(Object name) {
-    return '$name desativada';
+    return 'Disabled $name';
   }
 
   @override
-  String get skillToggleFailed => 'Falha ao alternar';
+  String get skillToggleFailed => 'Failed to toggle';
 
   @override
-  String get skillSyncOfficialTooltip => 'Instalar/atualizar skills oficiais';
+  String get skillSyncOfficialTooltip => 'Install/update official skills';
 
   @override
   String skillSyncOfficialSuccess(Object count) {
-    return 'Skills oficiais sincronizadas ($count)';
+    return 'Official skills synced ($count)';
   }
 
   @override
-  String get skillSyncOfficialFailed => 'Falha ao sincronizar skills oficiais';
+  String get skillSyncOfficialFailed => 'Failed to sync official skills';
 
   @override
-  String get skillLoadFailed => 'Falha ao carregar skills';
+  String get skillLoadFailed => 'Failed to load skills';
 
   @override
-  String get modelProviderConfigTitle => 'Configuração do provedor';
+  String get modelProviderConfigTitle => 'Provider Configuration';
 
   @override
   String get modelProviderConfigDesc =>
-      'Adicione, alterne e gerencie nomes, endereços e chaves dos provedores de modelos.';
+      'Add, switch, and maintain model service provider names, addresses, and keys.';
 
   @override
-  String get modelProviderName => 'Nome do provedor';
+  String get modelProviderName => 'Provider Name';
 
   @override
-  String get modelProviderNameHint => 'ex.: DeepSeek';
+  String get modelProviderNameHint => 'e.g., DeepSeek';
 
   @override
   String get modelProviderBaseUrlHint =>
-      'Adicione # no final para desativar o preenchimento automático do caminho';
+      'Append # to disable auto-complete request path';
 
   @override
   String get modelProviderApiKeyHint =>
-      'As requisições serão enviadas sem autenticação se a chave de API não for preenchida.';
+      'Requests will be made without authentication when API Key is not filled in.';
 
   @override
-  String get modelListTitle => 'Lista de modelos';
+  String get modelListTitle => 'Model List';
 
   @override
   String get modelListDesc =>
-      'Permite adicionar modelos manualmente ou buscar a lista remota do provedor atual.';
+      'Supports manually adding models or fetching the remote model list from the current Provider.';
 
   @override
   String modelListCount(Object count) {
-    return '$count modelos no total';
+    return '$count models in total';
   }
 
   @override
-  String get modelAddPrompt => 'Adicione um modelo!';
+  String get modelAddPrompt => 'Please add a model!';
 
   @override
-  String get modelBuiltinProvider => 'Provedor integrado';
+  String get modelBuiltinProvider => 'Built-in Provider';
 
   @override
   String get modelIdEmpty =>
-      'O ID do modelo não pode estar vazio nem começar com \'scene.\'';
+      'Model ID cannot be empty and cannot start with \'scene.\'';
 
   @override
-  String get modelAlreadyExists => 'O modelo já existe';
+  String get modelAlreadyExists => 'Model already exists';
 
   @override
-  String get modelAdded => 'Modelo adicionado';
+  String get modelAdded => 'Model added';
 
   @override
-  String get modelDeleted => 'Modelo excluído';
+  String get modelDeleted => 'Model deleted';
 
   @override
-  String get modelDeleteFailed => 'Falha ao excluir o modelo';
+  String get modelDeleteFailed => 'Failed to delete model';
 
   @override
-  String get modelIdHint => 'Insira o ID do modelo';
+  String get modelIdHint => 'Enter model ID';
 
   @override
-  String get modelAddProviderTitle => 'Adicionar provedor';
+  String get modelAddProviderTitle => 'Add Provider';
 
   @override
-  String get modelAddButton => 'Adicionar';
+  String get modelAddButton => 'Add';
 
   @override
-  String get modelProviderAdded => 'Provedor adicionado';
+  String get modelProviderAdded => 'Provider added';
 
   @override
   String modelProviderAddFailed(Object error) {
-    return 'Falha ao adicionar provedor: $error';
+    return 'Failed to add Provider: $error';
   }
 
   @override
-  String get modelDeleteProviderTitle => 'Excluir provedor';
+  String get modelDeleteProviderTitle => 'Delete Provider';
 
   @override
   String modelDeleteProviderMsg(Object name) {
-    return 'Excluir \"$name\"? Os vínculos de cena serão preservados, mas você precisará selecionar outro provedor disponível.';
+    return 'Delete \"$name\"? Scene bindings will be preserved, but you need to reselect an available Provider.';
   }
 
   @override
-  String get modelProviderDeleted => 'Provedor excluído';
+  String get modelProviderDeleted => 'Provider deleted';
 
   @override
   String modelProviderDeleteFailed(Object error) {
-    return 'Falha ao excluir provedor: $error';
+    return 'Failed to delete Provider: $error';
   }
 
   @override
   String get modelProviderLoadFailed =>
-      'Falha ao carregar configurações de provedores';
+      'Failed to load model provider settings';
 
   @override
   String modelProviderSwitchFailed(Object error) {
-    return 'Falha ao alternar provedor: $error';
+    return 'Failed to switch providers: $error';
   }
 
   @override
-  String get modelProviderBaseUrlRequired => 'Insira primeiro uma Base URL';
+  String get modelProviderBaseUrlRequired => 'Enter a Base URL first';
 
   @override
-  String get modelProviderInvalidBaseUrl =>
-      'Insira uma Base URL http(s) válida';
+  String get modelProviderInvalidBaseUrl => 'Enter a valid http(s) Base URL';
 
   @override
   String modelProviderFetchedModels(Object count) {
-    return '$count modelos carregados';
+    return 'Fetched $count models';
   }
 
   @override
   String modelProviderFetchFailed(Object error) {
-    return 'Falha ao buscar a lista de modelos: $error';
+    return 'Failed to fetch the model list: $error';
   }
 
   @override
-  String get sceneModelMapping => 'Mapeamento de cenas';
+  String get sceneModelMapping => 'Scene Mapping';
 
   @override
   String get sceneModelMappingDesc =>
-      'Vincule provedores e modelos por cena. Cenas não vinculadas continuarão usando o modelo padrão.';
+      'Bind Providers and models by scene. Unbound scenes will continue using the default model.';
 
   @override
-  String get sceneModelRefreshList => 'Atualizar lista de modelos';
+  String get sceneModelRefreshList => 'Refresh model list';
 
   @override
   String get sceneModelSearchHint =>
-      'Toque no botão à direita para pesquisar, recolher e selecionar modelos por provedor; a barra de busca superior permanece fixa.';
+      'Click the button on the right to search, collapse, and select models by Provider; the top search bar stays fixed.';
 
   @override
-  String get sceneModelNoScenes => 'Nenhuma cena configurável';
+  String get sceneModelNoScenes => 'No configurable scenes';
 
   @override
-  String get sceneModelLoadFailed =>
-      'Falha ao carregar configurações de modelos por cena';
+  String get sceneModelLoadFailed => 'Failed to load scene model settings';
 
   @override
   String sceneModelPartialUpdateFailed(Object profiles) {
-    return 'Alguns modelos foram atualizados, mas estes provedores falharam: $profiles';
+    return 'Updated some models, but these providers failed: $profiles';
   }
 
   @override
   String sceneModelUpdatedModels(Object count) {
-    return '$count modelos atualizados';
+    return 'Updated $count models';
   }
 
   @override
   String sceneModelRefreshFailed(Object error) {
-    return 'Falha ao atualizar a lista de modelos: $error';
+    return 'Failed to refresh the model list: $error';
   }
 
   @override
-  String get sceneModelInvalidModelId =>
-      'O ID do modelo não pode começar com scene.';
+  String get sceneModelInvalidModelId => 'Model ID can\'t start with scene.';
 
   @override
   String sceneModelBoundToast(Object scene, Object model) {
-    return '$scene agora está usando $model';
+    return '$scene is now using $model';
   }
 
   @override
   String sceneModelSaveFailed(Object scene, Object error) {
-    return 'Falha ao salvar $scene: $error';
+    return 'Failed to save $scene: $error';
   }
 
   @override
   String sceneModelBindingCleared(Object scene) {
-    return 'Vínculo removido de $scene';
+    return 'Cleared the binding for $scene';
   }
 
   @override
   String sceneModelDefaultRestored(Object scene) {
-    return '$scene voltou para o modelo padrão';
+    return '$scene is back to the default model';
   }
 
   @override
   String sceneModelClearFailed(Object scene, Object error) {
-    return 'Falha ao limpar $scene: $error';
+    return 'Failed to clear $scene: $error';
   }
 
   @override
-  String get modelsNoAvailableModels => 'Nenhum modelo disponível';
+  String get modelsNoAvailableModels => 'No models available';
 
   @override
-  String get alarmSaved => 'Configurações de alarme salvas';
+  String get alarmSaved => 'Alarm settings saved';
 
   @override
-  String get alarmRingtoneSource => 'Origem do toque';
+  String get alarmRingtoneSource => 'Ringtone Source';
 
   @override
-  String get alarmSystemDefault => 'Padrão do sistema';
+  String get alarmSystemDefault => 'System Default';
 
   @override
   String get alarmSystemDefaultDesc =>
-      'Sem configuração extra, melhor compatibilidade';
+      'No extra configuration needed, best compatibility';
 
   @override
-  String get alarmLocalMp3 => 'MP3 local';
+  String get alarmLocalMp3 => 'Local MP3';
 
   @override
   String get alarmLocalMp3Desc =>
-      'Selecionar um arquivo MP3 no celular como toque do alarme';
+      'Select an MP3 file on your phone as the alarm ringtone';
 
   @override
-  String get alarmMp3Url => 'URL de MP3';
+  String get alarmMp3Url => 'MP3 URL';
 
   @override
-  String get alarmMp3UrlDesc =>
-      'Usar uma URL HTTP(S) para reproduzir um MP3 online';
+  String get alarmMp3UrlDesc => 'Use an HTTP(S) URL to play an online MP3';
 
   @override
-  String get alarmAudioPermissionDenied =>
-      'Permissão de leitura de áudio não concedida';
+  String get alarmAudioPermissionDenied => 'Audio read permission not granted';
 
   @override
-  String get alarmInvalidFilePath =>
-      'Caminho de arquivo inválido, selecione novamente';
+  String get alarmInvalidFilePath => 'Invalid file path, please select again';
 
   @override
-  String get alarmSelectLocalFirst => 'Selecione primeiro um arquivo MP3 local';
+  String get alarmSelectLocalFirst => 'Please select a local MP3 file first';
 
   @override
-  String get alarmEnterHttpsUrl => 'Insira uma URL HTTP(S) de MP3';
+  String get alarmEnterHttpsUrl => 'Please enter an HTTP(S) MP3 URL';
 
   @override
-  String get alarmLocalFile => 'Arquivo local';
+  String get alarmLocalFile => 'Local File';
 
   @override
-  String get alarmSelectMp3 => 'Selecionar arquivo MP3';
+  String get alarmSelectMp3 => 'Select MP3 File';
 
   @override
-  String get authorizePageTitle => 'Autorização de permissões';
+  String get authorizePageTitle => 'App Permission Authorization';
 
   @override
-  String get authorizeReceiveNotifications => 'Receber notificações';
+  String get authorizeReceiveNotifications => 'Receive message notifications';
 
   @override
   String get authorizeNotificationsDesc =>
-      'Ative para acompanhar o progresso das tarefas em tempo real';
+      'Enable this to get task progress updates in time';
 
   @override
-  String get storageUsageTitle => 'Uso de armazenamento';
+  String get storageUsageTitle => 'Storage Usage';
 
   @override
   String get storageUsageSubtitle =>
-      'Ver detalhes de uso de armazenamento e limpar por categoria';
+      'View storage usage details and clean up by category';
 
   @override
   String get storageAnalyzeFailed =>
-      'Falha na análise de armazenamento, tente novamente';
+      'Storage analysis failed, please try again';
 
   @override
   String storageCategoryCleaned(Object name, Object size) {
-    return '$name limpo, $size liberados';
+    return 'Cleaned $name, freed $size';
   }
 
   @override
-  String get storageCleanFailed =>
-      'Falha na limpeza, tente novamente mais tarde';
+  String get storageCleanFailed => 'Cleanup failed, please try again later';
 
   @override
   String storageCleanCategory(Object name) {
-    return 'Limpar $name';
+    return 'Clean $name';
   }
 
   @override
-  String get storageCleanConfirmMsg => 'Confirmar limpeza desta categoria?';
+  String get storageCleanConfirmMsg => 'Confirm cleanup of this category?';
 
   @override
-  String get storageCleanScope => 'Escopo da limpeza';
+  String get storageCleanScope => 'Cleanup Scope';
 
   @override
-  String get storageCleanAll => 'Tudo';
+  String get storageCleanAll => 'All';
 
   @override
-  String get storageClean7Days => 'Mais de 7 dias';
+  String get storageClean7Days => '7 days ago';
 
   @override
-  String get storageClean30Days => 'Mais de 30 dias';
+  String get storageClean30Days => '30 days ago';
 
   @override
   String storageStrategyName(Object name) {
-    return 'Estratégia: $name';
+    return 'Strategy: $name';
   }
 
   @override
   String storageStrategyDone(Object size) {
-    return 'Estratégia concluída, $size liberados';
+    return 'Strategy completed, freed $size';
   }
 
   @override
   String storageStrategyPartialDone(Object count, Object size) {
-    return 'Estratégia concluída, $size liberados, $count itens parcialmente concluídos';
+    return 'Strategy completed, freed $size, $count items not fully successful';
   }
 
   @override
-  String get storageStrategyFailed =>
-      'Falha na estratégia, tente novamente mais tarde';
+  String get storageStrategyFailed => 'Strategy failed, please try again later';
 
   @override
-  String get storageLoadFailed => 'Falha ao carregar';
+  String get storageLoadFailed => 'Failed to load';
 
   @override
-  String get storageReanalyze => 'Reanalisar';
+  String get storageReanalyze => 'Reanalyze';
 
   @override
-  String get storageTotalUsage => 'Uso total';
+  String get storageTotalUsage => 'Total Usage';
 
   @override
-  String get storageAppSize => 'Tamanho do app';
+  String get storageAppSize => 'App Size';
 
   @override
-  String get storageUserData => 'Dados do usuário';
+  String get storageUserData => 'User Data';
 
   @override
-  String get storageCleanable => 'Liberável';
+  String get storageCleanable => 'Cleanable';
 
   @override
   String storageStatsSource(Object source) {
-    return 'Fonte das estatísticas: $source';
+    return 'Statistics source: $source';
   }
 
   @override
   String storagePackageName(Object name) {
-    return 'Pacote atual: $name';
+    return 'Current package: $name';
   }
 
   @override
   String get storageTrendFirst =>
-      'Esta é a primeira análise. As tendências de uso serão exibidas nas próximas análises.';
+      'This is the first analysis. Usage trends will be shown in future analyses.';
 
   @override
-  String get storageSmartCleanup => 'Limpeza inteligente';
+  String get storageSmartCleanup => 'Smart Cleanup';
 
   @override
-  String get storageExecute => 'Executar';
+  String get storageExecute => 'Execute';
 
   @override
-  String get storageUsageAnalysis => 'Análise de uso';
+  String get storageUsageAnalysis => 'Usage Analysis';
 
   @override
-  String get storageClean => 'Limpar';
+  String get storageClean => 'Clean';
 
   @override
-  String get storageRiskLow => 'Risco baixo';
+  String get storageRiskLow => 'Low Risk';
 
   @override
-  String get storageRiskCaution => 'Atenção';
+  String get storageRiskCaution => 'Caution';
 
   @override
-  String get storageRiskHigh => 'Risco alto';
+  String get storageRiskHigh => 'High Risk';
 
   @override
-  String get storageReadOnly => 'Somente leitura';
+  String get storageReadOnly => 'Read Only';
 
   @override
   String get storageSystemStats =>
-      'Estatísticas do sistema (mais próximo das configurações do Android)';
+      'System statistics (closer to system settings)';
 
   @override
-  String get storageDirectoryScan => 'Estimativa por varredura de diretórios';
+  String get storageDirectoryScan => 'Directory scan estimate';
 
   @override
-  String get storageAdditionalInfo => 'Informações adicionais';
+  String get storageAdditionalInfo => 'Additional Info';
 
   @override
-  String get storageCatAppBinary => 'Binário do aplicativo';
+  String get storageCatAppBinary => 'App Binary';
 
   @override
-  String get storageCatAppBinaryDesc =>
-      'Arquivos instalados do aplicativo (APK/AAB)';
+  String get storageCatAppBinaryDesc => 'Installed app files (APK/AAB split)';
 
   @override
   String get storageCatCache => 'Cache';
 
   @override
   String get storageCatCacheDesc =>
-      'Arquivos temporários e cache de imagens, seguro para limpar';
+      'Temporary files and image cache, safe to clean';
 
   @override
   String get storageCatCacheHint =>
-      'Será regenerado automaticamente durante o uso após a limpeza';
+      'Will regenerate automatically during use after cleanup';
 
   @override
-  String get storageCatConversation => 'Histórico de conversas';
+  String get storageCatConversation => 'Conversation History';
 
   @override
   String get storageCatConversationDesc =>
-      'Histórico de mensagens e execuções de ferramentas (estimado)';
+      'Chat and tool execution history (estimated)';
 
   @override
   String get storageCatConversationHint =>
-      'Excluirá registros históricos de mensagens sem possibilidade de recuperação';
+      'Will delete historical message records and cannot be recovered';
 
   @override
-  String get storageCatDatabaseOther => 'Outros bancos de dados';
+  String get storageCatDatabaseOther => 'Other Database';
 
   @override
-  String get storageCatDatabaseOtherDesc => 'Índices e tabelas do sistema';
+  String get storageCatDatabaseOtherDesc => 'Indexes and system tables';
 
   @override
-  String get storageCatWorkspaceBrowser =>
-      'Artefatos do navegador no Workspace';
+  String get storageCatWorkspaceBrowser => 'Workspace Browser Artifacts';
 
   @override
   String get storageCatWorkspaceBrowserDesc =>
-      'Capturas de tela, downloads e arquivos intermediários do navegador';
+      'Browser screenshots, downloads, and intermediate files';
 
   @override
   String get storageCatWorkspaceBrowserHint =>
-      'Excluirá arquivos intermediários da ferramenta de navegador';
+      'Will delete browser tool intermediate files';
 
   @override
-  String get storageCatWorkspaceOffloads => 'Saídas auxiliares do Workspace';
+  String get storageCatWorkspaceOffloads => 'Workspace Offloads';
 
   @override
   String get storageCatWorkspaceOffloadsDesc =>
-      'Saídas offline de ferramentas e arquivos temporários';
+      'Tool offline outputs and temporary files';
 
   @override
   String get storageCatWorkspaceOffloadsHint =>
-      'Exclui apenas artefatos temporários, sem afetar funcionalidades principais';
+      'Only deletes offline artifacts, does not affect core functionality';
 
   @override
-  String get storageCatWorkspaceAttachments => 'Anexos do Workspace';
+  String get storageCatWorkspaceAttachments => 'Workspace Attachments';
 
   @override
   String get storageCatWorkspaceAttachmentsDesc =>
-      'Arquivos anexados usados em tarefas anteriores';
+      'Attachment files used by historical tasks';
 
   @override
   String get storageCatWorkspaceAttachmentsHint =>
-      'Pode afetar a visualização de anexos em conversas antigas';
+      'May affect viewing attachments in historical tasks';
 
   @override
-  String get storageCatWorkspaceShared =>
-      'Arquivos compartilhados do Workspace';
+  String get storageCatWorkspaceShared => 'Workspace Shared';
 
   @override
   String get storageCatWorkspaceSharedDesc =>
-      'Arquivos do workspace compartilhados entre tarefas';
+      'Shared workspace files across tasks';
 
   @override
   String get storageCatWorkspaceSharedHint =>
-      'Pode afetar tarefas futuras que reutilizem arquivos compartilhados';
+      'May affect subsequent tasks reusing shared files';
 
   @override
-  String get storageCatWorkspaceMemory => 'Dados de memória do Workspace';
+  String get storageCatWorkspaceMemory => 'Workspace Memory Data';
 
   @override
   String get storageCatWorkspaceMemoryDesc =>
-      'Memórias de curto/longo prazo e índices';
+      'Long/short-term memory and index data';
 
   @override
-  String get storageCatWorkspaceUserFiles => 'Arquivos do usuário no Workspace';
+  String get storageCatWorkspaceUserFiles => 'Workspace User Files';
 
   @override
   String get storageCatWorkspaceUserFilesDesc =>
-      'Arquivos salvos manualmente pelo usuário no workspace';
+      'Files manually saved to workspace by user';
 
   @override
-  String get storageCatTerminalLocal => 'Ambiente de terminal (local)';
+  String get storageCatTerminalLocal => 'Terminal Runtime (local)';
 
   @override
   String get storageCatTerminalLocalDesc =>
-      'Diretório local de execução do terminal Alpine/Ubuntu';
+      'Alpine/Ubuntu terminal local runtime directory';
 
   @override
   String get storageCatTerminalLocalHint =>
-      'Excluirá o diretório local do terminal; será necessário reinicializar';
+      'Will delete terminal local directory, needs re-initialization';
 
   @override
-  String get storageCatTerminalBootstrap => 'Ambiente de terminal (bootstrap)';
+  String get storageCatTerminalBootstrap => 'Terminal Runtime (bootstrap)';
 
   @override
   String get storageCatTerminalBootstrapDesc =>
-      'Arquivos base proot/lib/rootfs';
+      'proot/lib/rootfs bootstrap files';
 
   @override
   String get storageCatTerminalBootstrapHint =>
-      'Excluirá arquivos de inicialização do terminal; será necessário reinicializar';
+      'Will delete terminal bootstrap files, needs re-initialization';
 
   @override
-  String get storageCatSharedDrafts => 'Rascunhos compartilhados';
+  String get storageCatSharedDrafts => 'Shared Drafts';
 
   @override
   String get storageCatSharedDraftsDesc =>
-      'Cache de rascunhos importados via compartilhamento externo';
+      'Draft cache from external sharing imports';
 
   @override
   String get storageCatSharedDraftsHint =>
-      'Excluirá anexos de rascunhos não enviados';
+      'Will delete unsent draft attachments';
 
   @override
-  String get storageCatMcpInbox => 'Caixa de entrada MCP';
+  String get storageCatMcpInbox => 'MCP Inbox';
 
   @override
-  String get storageCatMcpInboxDesc =>
-      'Diretório de recebimento de arquivos via MCP';
+  String get storageCatMcpInboxDesc => 'MCP file transfer receive directory';
 
   @override
-  String get storageCatMcpInboxHint =>
-      'Excluirá os arquivos recebidos na caixa de entrada MCP';
+  String get storageCatMcpInboxHint => 'Will delete files in MCP inbox';
 
   @override
-  String get storageCatLegacyWorkspace => 'Dados legados';
+  String get storageCatLegacyWorkspace => 'Legacy Data';
 
   @override
   String get storageCatLegacyWorkspaceDesc =>
-      'Diretórios antigos de workspace possivelmente mantidos após atualização';
+      'Old workspace directories possibly left after upgrade';
 
   @override
   String get storageCatLegacyWorkspaceHint =>
-      'Confirme que não são mais necessários antes de limpar';
+      'Confirm it is no longer needed before cleanup';
 
   @override
-  String get storageCatOtherUserData => 'Outros dados';
+  String get storageCatOtherUserData => 'Other Data';
 
   @override
   String get storageCatOtherUserDataDesc =>
-      'Dados não correspondentes a nenhuma categoria específica';
+      'Data not matched to any category rule';
 
   @override
-  String get storageStrategySafeQuick => 'Limpeza rápida e segura';
+  String get storageStrategySafeQuick => 'Safe Quick Cleanup';
 
   @override
   String get storageStrategySafeQuickDesc =>
-      'Prioriza limpar caches de baixo risco e arquivos temporários';
+      'Prioritize cleaning low-risk cache and temporary artifacts';
 
   @override
-  String get storageStrategyBalanceDeep => 'Limpeza profunda equilibrada';
+  String get storageStrategyBalanceDeep => 'Balanced Deep Cleanup';
 
   @override
   String get storageStrategyBalanceDeepDesc =>
-      'Libera mais espaço preservando dados essenciais e arquivos do usuário';
+      'Free more space while keeping core user data and files';
 
   @override
-  String get storageStrategyFree1gb => 'Meta de liberar 1 GB';
+  String get storageStrategyFree1gb => 'Target Free 1GB';
 
   @override
   String get storageStrategyFree1gbDesc =>
-      'Limpa por ordem de maior impacto buscando liberar 1 GB';
+      'Clean in high-value order, aiming for 1GB release target';
 
   @override
   String get storageHintConversation =>
-      'Se o histórico não liberar espaço imediatamente, abra a página novamente e toque em \"Reanalisar\"';
+      'If history is not released, re-enter the page and run \"Reanalyze\"';
 
   @override
   String get storageHintTerminal =>
-      'Após limpar o runtime do terminal, você pode reinicializá-lo na página Ambiente de Terminal';
+      'After terminal runtime is cleaned, you can re-initialize it from the Terminal Environment page';
 
   @override
   String get storageHintGeneral =>
-      'Se a limpeza falhar, tente novamente mais tarde ou reinicie o aplicativo';
+      'If cleanup fails, try again later or restart the app';
 
   @override
   String get storageHintNotCleanable =>
-      'Esta categoria não pode ser limpa no momento';
+      'This category is currently not cleanable';
 
   @override
-  String get storageHintSkipped => 'Esta categoria foi ignorada (opcional)';
+  String get storageHintSkipped => 'This category was skipped (optional)';
 
   @override
   String storageCleanPartialFailed(Object hint) {
-    return 'Parte da limpeza falhou: $hint';
+    return 'Some cleanup failed: $hint';
   }
 
   @override
   String get storageCleanPartialFailedGeneric =>
-      'Alguns arquivos não puderam ser limpos; tente novamente mais tarde';
+      'Some files failed to clean up, please try again later';
 
   @override
   String storageTrendVsLast(Object cleanable, Object total) {
-    return 'Em relação à última análise: total $total, liberável $cleanable';
+    return 'Vs last analysis: total $total, cleanable $cleanable';
   }
 
   @override
   String storageLastAnalyzed(Object time) {
-    return 'Última análise: $time';
+    return 'Last analyzed: $time';
   }
 
   @override
   String get aboutDescription =>
-      'O Omnibot é um assistente de IA centrado em\nconversas inteligentes, combinando compreensão semântica\ne aprendizado contínuo para ajudar no processamento\nde informações, apoio à decisão e tarefas do dia a dia.';
+      'Kinetix AI is an AI assistant app centered on\nintelligent conversation, using semantic understanding\nand continuous learning to help with information\nprocessing, decision support, and daily management.';
 
   @override
-  String get aboutBetaProgramTitle => 'Participar dos testes beta';
+  String get aboutBetaProgramTitle => 'Join beta testing';
 
   @override
   String get aboutBetaProgramDescription =>
-      'Receba atualizações beta com mais frequência.';
+      'Get faster four-part beta updates.';
 
   @override
   String get aboutBetaProgramToggleFailed =>
-      'Falha ao atualizar preferência do programa beta';
+      'Failed to update beta testing preference';
 
   @override
-  String get aboutPreferencesSectionTitle => 'Atualizações e testes';
+  String get aboutPreferencesSectionTitle => 'Update & Testing';
 
   @override
-  String get aboutApkSourceTitle => 'Fonte de download do APK';
+  String get aboutApkSourceTitle => 'APK Download Source';
 
   @override
   String get aboutApkSourceDescription =>
-      'Escolha a origem usada para instalar atualizações.';
+      'Choose the source used for update installs.';
 
   @override
   String get aboutApkSourceDisclaimer =>
-      'Ao usar este aplicativo, você concorda com nossa Política de Privacidade e consente com a coleta anônima de informações de uso pelo backend do site de código aberto para aprimorar o software. Você é o único responsável por eventuais perdas ou consequências decorrentes do uso do aplicativo.';
+      'By using this app, you agree to our Privacy Policy and consent to the collection of anonymous usage information through the open-source website backend to help improve the software. You are solely responsible for any loss or consequence arising from your use of the app.';
 
   @override
-  String get aboutApkSourceOptionCnb => 'Site do Omnibot';
+  String get aboutApkSourceOptionCnb => 'Upstream distribution site';
 
   @override
   String get aboutApkSourceOptionCnbDescription =>
-      'Distribuído pelo site do Omnibot';
+      'Served by the original project’s distribution site';
 
   @override
   String get aboutApkSourceOptionGithub => 'GitHub';
 
   @override
-  String get aboutApkSourceOptionGithubDescription =>
-      'Fonte oficial de lançamentos';
+  String get aboutApkSourceOptionGithubDescription => 'Official release source';
 
   @override
   String get aboutApkSourceSwitchFailed =>
-      'Falha ao alternar a fonte de download do APK';
+      'Failed to switch APK download source';
 
   @override
   String get aboutUpdateHintDefault =>
-      'Verifique se há atualizações para obter a versão mais recente';
+      'Check for updates to get the latest version';
 
   @override
   String get workspaceMemoryLoadFailed =>
-      'Falha ao carregar a configuração de memória do workspace';
+      'Failed to load workspace memory config';
 
   @override
-  String get agentSoulSaved => 'Configuração de personalidade do Agent salva';
+  String get agentSoulSaved => 'Agent soul setting saved';
 
   @override
-  String get agentSoulSaveFailed => 'Falha ao salvar a personalidade do Agent';
+  String get agentSoulSaveFailed => 'Failed to save Agent soul setting';
 
   @override
-  String get chatPromptSaved => 'Prompt de sistema do modo somente chat salvo';
+  String get chatPromptSaved => 'Chat-only system prompt saved';
 
   @override
-  String get chatPromptSaveFailed =>
-      'Falha ao salvar o prompt de sistema do modo somente chat';
+  String get chatPromptSaveFailed => 'Failed to save chat-only system prompt';
 
   @override
-  String get workspaceMemorySaved => 'MEMORY.md salvo';
+  String get workspaceMemorySaved => 'MEMORY.md saved';
 
   @override
-  String get workspaceMemorySaveFailed => 'Falha ao salvar MEMORY.md';
+  String get workspaceMemorySaveFailed => 'Failed to save MEMORY.md';
 
   @override
   String get workspaceEmbeddingToggleFailed =>
-      'Falha ao alternar embeddings de memória';
+      'Failed to update memory embedding toggle';
 
   @override
   String get workspaceRollupToggleFailed =>
-      'Falha ao alternar consolidação noturna';
+      'Failed to update nightly rollup toggle';
 
   @override
-  String get workspaceRollupDone => 'Consolidação concluída';
+  String get workspaceRollupDone => 'Rollup completed';
 
   @override
-  String get workspaceRollupFailed => 'Falha na consolidação';
+  String get workspaceRollupFailed => 'Rollup failed';
 
   @override
-  String get workspaceNone => 'Nenhum';
+  String get workspaceNone => 'None';
 
   @override
-  String get workspaceMemoryTitle => 'Memória do Workspace';
+  String get workspaceMemoryTitle => 'Workspace Memory';
 
   @override
-  String get workspaceMemoryCapability => 'Capacidade de memória';
+  String get workspaceMemoryCapability => 'Memory Capability';
 
   @override
   String get workspaceEmbeddingReady =>
-      'Configurado, busca vetorial disponível';
+      'Configured, vector retrieval available';
 
   @override
   String get workspaceEmbeddingNotReady =>
-      'Não configurado, usará busca lexical como alternativa';
+      'Not configured, will fall back to lexical retrieval';
 
   @override
   String get workspaceGoToConfig =>
-      'Ir para configuração de modelos por cena para definir o modelo de embedding';
+      'Go to scene model config to set up embedding model';
 
   @override
-  String get workspaceNightlyRollup =>
-      'Consolidação noturna de memória (22:00)';
+  String get workspaceNightlyRollup => 'Nightly Memory Rollup (22:00)';
 
   @override
   String workspaceLastRun(Object time) {
-    return 'Última execução: $time';
+    return 'Last run: $time';
   }
 
   @override
   String workspaceNextRun(Object time) {
-    return 'Próxima execução: $time';
+    return 'Next run: $time';
   }
 
   @override
-  String get workspaceRollupNow => 'Consolidar agora';
+  String get workspaceRollupNow => 'Rollup now';
 
   @override
-  String get workspaceSettingsAndMemory => 'Configurações e memória do Agent';
+  String get workspaceSettingsAndMemory => 'Agent Settings and Memory';
 
   @override
-  String get agentSoulSetting => 'Personalidade do Agent';
+  String get agentSoulSetting => 'Agent Soul';
 
   @override
-  String get chatPromptSetting => 'Prompt do modo somente chat';
+  String get chatPromptSetting => 'Chat-only system prompt';
 
   @override
-  String get workspaceMemoryMd => 'MEMORY.md (Memória de longo prazo)';
+  String get workspaceMemoryMd => 'MEMORY.md (Long-term Memory)';
 
   @override
-  String get alpineNodeJs => 'Ambiente de execução Node.js';
+  String get alpineNodeJs => 'Node.js Runtime';
 
   @override
-  String get alpineNpm => 'Gerenciador de pacotes do Node.js';
+  String get alpineNpm => 'Node.js Package Manager';
 
   @override
-  String get alpineGit => 'Controle de versão Git';
+  String get alpineGit => 'Git Version Control';
 
   @override
-  String get alpinePython => 'Interpretador Python';
+  String get alpinePython => 'Python Interpreter';
 
   @override
-  String get alpinePip => 'Projetos e pacotes Python';
+  String get alpinePip => 'Python Projects & Packages';
 
   @override
-  String get alpinePipInstall => 'Instalador de pacotes Python';
+  String get alpinePipInstall => 'Python Package Installer';
 
   @override
-  String get alpineCodex => 'CLI OpenAI Codex para Agents ACP';
+  String get alpineCodex => 'OpenAI Codex CLI for ACP Agents';
 
   @override
-  String get alpineClaudeCode => 'CLI Anthropic Claude Code para Agents ACP';
+  String get alpineClaudeCode => 'Anthropic Claude Code CLI for ACP Agents';
 
   @override
-  String get alpineOpenCode => 'CLI OpenCode com suporte ACP integrado';
+  String get alpineOpenCode => 'OpenCode CLI with built-in ACP support';
 
   @override
-  String get alpineKimiCode => 'CLI oficial do Kimi Code e interface Web local';
+  String get alpineKimiCode => 'Kimi Code official CLI and local Web UI';
 
   @override
-  String get alpinePi => 'Agent Pi com suporte a ferramentas MCP';
+  String get alpinePi => 'Pi Agent with MCP tool support';
 
   @override
-  String get alpineSshClient => 'Cliente SSH';
+  String get alpineSshClient => 'SSH Client';
 
   @override
-  String get alpineSshpass => 'Auxiliar de senha SSH';
+  String get alpineSshpass => 'SSH Password Helper';
 
   @override
-  String get alpineOpenSshServer => 'Servidor OpenSSH';
+  String get alpineOpenSshServer => 'OpenSSH Server';
 
   @override
-  String get alpineDetectFailed => 'Falha ao detectar o ambiente de terminal';
+  String get alpineDetectFailed => 'Failed to detect terminal environment';
 
   @override
-  String get alpineBootTasksLoadFailed =>
-      'Falha ao carregar tarefas de inicialização';
+  String get alpineBootTasksLoadFailed => 'Failed to load boot tasks';
 
   @override
   String get alpineConfigOpenFailed =>
-      'Falha ao abrir a configuração do ambiente de terminal';
+      'Failed to open terminal environment config';
 
   @override
-  String get alpineBootTaskAdded => 'Tarefa de inicialização adicionada';
+  String get alpineBootTaskAdded => 'Boot task added';
 
   @override
-  String get alpineBootTaskUpdated => 'Tarefa de inicialização atualizada';
+  String get alpineBootTaskUpdated => 'Boot task updated';
 
   @override
-  String get alpineBootTaskSaveFailed =>
-      'Falha ao salvar tarefa de inicialização';
+  String get alpineBootTaskSaveFailed => 'Failed to save boot task';
 
   @override
-  String get alpineBootEnabled => 'Início automático ativado ao abrir o app';
+  String get alpineBootEnabled => 'Enabled auto-start on app launch';
 
   @override
-  String get alpineBootDisabled => 'Início automático desativado';
+  String get alpineBootDisabled => 'Disabled auto-start';
 
   @override
-  String get alpineBootTaskUpdateFailed => 'Falha ao atualizar tarefa';
+  String get alpineBootTaskUpdateFailed => 'Failed to update task';
 
   @override
-  String get alpineDeleteBootTask => 'Excluir tarefa de inicialização';
+  String get alpineDeleteBootTask => 'Delete Boot Task';
 
   @override
   String alpineDeleteBootTaskMsg(Object name) {
-    return 'Excluir \"$name\"?';
+    return 'Delete \"$name\"?';
   }
 
   @override
-  String get alpineBootTaskDeleted => 'Tarefa de inicialização excluída';
+  String get alpineBootTaskDeleted => 'Boot task deleted';
 
   @override
-  String get alpineBootTaskDeleteFailed => 'Falha ao excluir tarefa';
+  String get alpineBootTaskDeleteFailed => 'Failed to delete task';
 
   @override
-  String get alpineCommandSent => 'Comando de inicialização enviado';
+  String get alpineCommandSent => 'Start command sent';
 
   @override
-  String get alpineStartFailed => 'Falha ao iniciar tarefa';
+  String get alpineStartFailed => 'Failed to start task';
 
   @override
-  String get alpineDetecting => 'Detectando ambiente';
+  String get alpineDetecting => 'Detecting environment';
 
   @override
   String alpineStartConfig(Object count) {
-    return 'Iniciar configuração ($count itens)';
+    return 'Start configuration ($count items)';
   }
 
   @override
-  String get alpineAllReady => 'Tudo pronto';
+  String get alpineAllReady => 'All ready';
 
   @override
   String get alpineDetectingDesc =>
-      'Detectando informações de versão das ferramentas de desenvolvimento no sistema de terminal selecionado.';
+      'Detecting version info of common development tools in the selected terminal system.';
 
   @override
   String alpineReadyCount(Object ready, Object total) {
-    return '$ready/$total itens prontos no sistema de terminal selecionado. Marque os itens ausentes para configurar automaticamente no ReTerminal.';
+    return '$ready/$total items ready in the selected terminal system. Check missing items and auto-configure in ReTerminal.';
   }
 
   @override
-  String get alpineBootTasks => 'Tarefas de inicialização';
+  String get alpineBootTasks => 'Boot Tasks';
 
   @override
   String get alpineBootTasksDesc =>
-      'Ao abrir o Omnibot, as tarefas ativadas são verificadas em segundo plano e iniciadas na sessão correspondente do ReTerminal. Ideal para serviços contínuos.';
+      'When Kinetix AI opens, enabled tasks are checked in the background and commands are started in the corresponding ReTerminal session. Suitable for persistent services.';
 
   @override
-  String get alpineAddTask => 'Adicionar tarefa';
+  String get alpineAddTask => 'Add Task';
 
   @override
-  String get alpineOpenTerminal => 'Abrir terminal';
+  String get alpineOpenTerminal => 'Open Terminal';
 
   @override
   String get alpineNoTasksDesc =>
-      'Nenhuma tarefa. Você pode adicionar comandos persistentes como `python app.py`, `node server.js` ou `./start.sh`.';
+      'No tasks. You can add persistent commands like `python app.py`, `node server.js`, or `./start.sh`.';
 
   @override
-  String get alpineBootOnAppOpen => 'Iniciar ao abrir o app';
+  String get alpineBootOnAppOpen => 'Start after app opens on boot';
 
   @override
-  String get alpineNotEnabled => 'Desativado';
+  String get alpineNotEnabled => 'Not enabled';
 
   @override
-  String get alpineRunning => 'Em execução';
+  String get alpineRunning => 'Running';
 
   @override
-  String get alpineStartNow => 'Iniciar agora';
+  String get alpineStartNow => 'Start Now';
 
   @override
-  String get alpineEdit => 'Editar';
+  String get alpineEdit => 'Edit';
 
   @override
-  String get alpineVersionDetected => 'Versão detectada';
+  String get alpineVersionDetected => 'Version detected';
 
   @override
-  String get alpineVersionNotFound => 'Não detectado';
+  String get alpineVersionNotFound => 'Not detected';
 
   @override
-  String get alpineTaskNameHint => 'Insira o nome da tarefa';
+  String get alpineTaskNameHint => 'Enter task name';
 
   @override
-  String get alpineCommandHint => 'Insira o comando de inicialização';
+  String get alpineCommandHint => 'Enter start command';
 
   @override
-  String get alpineEditBootTask => 'Editar tarefa de inicialização';
+  String get alpineEditBootTask => 'Edit Boot Task';
 
   @override
-  String get alpineAddBootTask => 'Adicionar tarefa de inicialização';
+  String get alpineAddBootTask => 'Add Boot Task';
 
   @override
-  String get alpineTaskName => 'Nome da tarefa';
+  String get alpineTaskName => 'Task Name';
 
   @override
-  String get alpineTaskNameExample => 'ex.: Serviço de API local';
+  String get alpineTaskNameExample => 'e.g., Local API service';
 
   @override
-  String get alpineStartCommand => 'Comando de inicialização';
+  String get alpineStartCommand => 'Start Command';
 
   @override
-  String get alpineCommandExample => 'ex.: python app.py ou pnpm start';
+  String get alpineCommandExample => 'e.g., python app.py or pnpm start';
 
   @override
-  String get alpineWorkDir => 'Diretório de trabalho';
+  String get alpineWorkDir => 'Working Directory';
 
   @override
-  String get alpineBootAutoStart =>
-      'Iniciar automaticamente ao abrir o Omnibot';
+  String get alpineBootAutoStart => 'Auto-start when Kinetix AI opens';
 
   @override
-  String get alpineDevEnv => 'Ambiente de desenvolvimento';
+  String get alpineDevEnv => 'Dev Environment';
 
   @override
-  String get alpineAiAgent => 'Agent de IA';
+  String get alpineAiAgent => 'AI Agent';
 
   @override
-  String get alpineEnvConfig => 'Configuração do ambiente';
+  String get alpineEnvConfig => 'Environment Config';
 
   @override
   String alpineWorkDirValue(Object dir) {
-    return 'Diretório de trabalho: $dir';
+    return 'Working directory: $dir';
   }
 
   @override
-  String get workspaceEmbeddingRetrieval => 'Busca por embeddings de memória';
+  String get workspaceEmbeddingRetrieval => 'Memory Embedding Retrieval';
 
   @override
-  String get chatHistoryStartConversation => 'Iniciar uma conversa';
+  String get chatHistoryStartConversation => 'Start a conversation';
 
   @override
-  String get homeDrawerSearching => 'Pesquisando conversas...';
+  String get homeDrawerSearching => 'Searching conversations...';
 
   @override
-  String get homeDrawerNoResults =>
-      'Nenhuma conversa correspondente encontrada';
+  String get homeDrawerNoResults => 'No matching conversations found';
 
   @override
   String get homeDrawerSearchHint2 =>
-      'Tente palavras-chave mais curtas ou reformule sua busca';
+      'Try shorter keywords or rephrase your search';
 
   @override
-  String get homeDrawerSearchResults => 'Resultados da pesquisa';
+  String get homeDrawerSearchResults => 'Search results';
 
   @override
-  String get homeDrawerResultCount => 'resultados';
+  String get homeDrawerResultCount => 'results';
 
   @override
-  String get homeDrawerScheduled => 'Agendadas';
+  String get homeDrawerScheduled => 'Scheduled';
 
   @override
-  String get homeDrawerScheduledTasks => 'Tarefas agendadas';
+  String get homeDrawerScheduledTasks => 'Scheduled tasks';
 
   @override
-  String get homeDrawerPinnedConversations => 'Conversas fixadas';
+  String get homeDrawerPinnedConversations => 'Pinned conversations';
 
   @override
   String get homeDrawerAgentSection => 'Agent';
@@ -1787,246 +1759,245 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeDrawerOmniAiSection => 'OmniAi';
 
   @override
-  String get homeDrawerChatOnlySection => 'Somente chat';
+  String get homeDrawerChatOnlySection => 'Pure chat';
 
   @override
-  String get homeDrawerAgentNoProject => 'Outros';
+  String get homeDrawerAgentNoProject => 'Other';
 
   @override
-  String get homeDrawerGreeting => 'Olá!';
+  String get homeDrawerGreeting => 'Hello!';
 
   @override
-  String get homeDrawerWelcome => 'Bem-vindo ao Omnibot';
+  String get homeDrawerWelcome => 'Welcome to Kinetix AI';
 
   @override
-  String get homeDrawerDawnGreeting => 'Madrugada';
+  String get homeDrawerDawnGreeting => 'Late night';
 
   @override
-  String get homeDrawerDawnSub => 'Ainda acordado?';
+  String get homeDrawerDawnSub => 'Still awake?';
 
   @override
-  String get homeDrawerDawnGreeting2 => 'Antes do amanhecer';
+  String get homeDrawerDawnGreeting2 => 'Before dawn';
 
   @override
-  String get homeDrawerDawnSub2 => 'Quem cedo madruga, cuide-se!';
+  String get homeDrawerDawnSub2 => 'Early bird, take care!';
 
   @override
-  String get homeDrawerDawnGreeting3 => 'Madrugada tranquila';
+  String get homeDrawerDawnGreeting3 => 'Quiet midnight';
 
   @override
-  String get homeDrawerDawnSub3 => 'Lembre-se de descansar um pouco.';
+  String get homeDrawerDawnSub3 => 'Remember to get some rest.';
 
   @override
-  String get homeDrawerMorningGreeting => 'Bom dia!';
+  String get homeDrawerMorningGreeting => 'Good morning!';
 
   @override
-  String get homeDrawerMorningSub => 'Comece o dia com energia';
+  String get homeDrawerMorningSub => 'Start your day with energy';
 
   @override
-  String get homeDrawerMorningGreeting2 => 'Bom dia!';
+  String get homeDrawerMorningGreeting2 => 'Morning!';
 
   @override
-  String get homeDrawerMorningSub2 => 'Um novo dia começou';
+  String get homeDrawerMorningSub2 => 'A new day has begun';
 
   @override
-  String get homeDrawerForenoonGreeting => 'Ótima manhã!';
+  String get homeDrawerForenoonGreeting => 'Good forenoon!';
 
   @override
-  String get homeDrawerForenoonSub => 'Alongue um pouco os ombros';
+  String get homeDrawerForenoonSub => 'Take a quick shoulder stretch';
 
   @override
-  String get homeDrawerForenoonGreeting2 => 'Ótimo ritmo!';
+  String get homeDrawerForenoonGreeting2 => 'Great momentum!';
 
   @override
-  String get homeDrawerForenoonSub2 => 'Continue assim';
+  String get homeDrawerForenoonSub2 => 'Keep it going';
 
   @override
-  String get homeDrawerLunchGreeting => 'Hora do almoço!';
+  String get homeDrawerLunchGreeting => 'Lunch time!';
 
   @override
-  String get homeDrawerLunchSub => 'Faça uma boa refeição';
+  String get homeDrawerLunchSub => 'Have a proper meal';
 
   @override
-  String get homeDrawerLunchGreeting2 => 'Boa tarde~';
+  String get homeDrawerLunchGreeting2 => 'Good noon~';
 
   @override
-  String get homeDrawerLunchSub2 => 'Faça uma pequena pausa após o almoço';
+  String get homeDrawerLunchSub2 => 'Take a short break after lunch';
 
   @override
-  String get homeDrawerLunchGreeting3 => 'Sem ideia do que comer?';
+  String get homeDrawerLunchGreeting3 => 'Not sure what to eat?';
 
   @override
-  String get homeDrawerLunchSub3 => 'Deixe o Omnibot recomendar para você';
+  String get homeDrawerLunchSub3 => 'Let Kinetix AI recommend for you';
 
   @override
-  String get homeDrawerAfternoonGreeting => 'Hora de uma pausa para o café';
+  String get homeDrawerAfternoonGreeting => 'Time for a tea break';
 
   @override
-  String get homeDrawerAfternoonSub => 'Você consegue!';
+  String get homeDrawerAfternoonSub => 'You\'ve got this!';
 
   @override
-  String get homeDrawerAfternoonGreeting2 => 'Descanse a vista um pouco';
+  String get homeDrawerAfternoonGreeting2 => 'Look away for a bit';
 
   @override
-  String get homeDrawerAfternoonSub2 => 'Relaxe os olhos por um instante';
+  String get homeDrawerAfternoonSub2 => 'Refresh your eyes for a moment';
 
   @override
-  String get homeDrawerEveningGreeting => 'Bom retorno para casa';
+  String get homeDrawerEveningGreeting => 'Take it easy on the way home';
 
   @override
-  String get homeDrawerEveningSub => 'Relaxe hoje à noite';
+  String get homeDrawerEveningSub => 'Relax tonight';
 
   @override
-  String get homeDrawerEveningGreeting2 => 'Brisa do fim de tarde';
+  String get homeDrawerEveningGreeting2 => 'Evening breeze';
 
   @override
-  String get homeDrawerEveningSub2 => 'Sensação agradável, não é?';
+  String get homeDrawerEveningSub2 => 'Feels nice, doesn\'t it?';
 
   @override
-  String get homeDrawerEveningGreeting3 => 'Dia intenso hoje';
+  String get homeDrawerEveningGreeting3 => 'Long day today';
 
   @override
-  String get homeDrawerEveningSub3 => 'Recompense-se com um bom jantar';
+  String get homeDrawerEveningSub3 => 'Treat yourself to a good meal';
 
   @override
-  String get homeDrawerNightGreeting => 'Boa noite!';
+  String get homeDrawerNightGreeting => 'Good evening!';
 
   @override
-  String get homeDrawerNightSub => 'Aproveite seu tempo';
+  String get homeDrawerNightSub => 'Enjoy your own time';
 
   @override
-  String get homeDrawerNightGreeting2 => 'A noite está chegando';
+  String get homeDrawerNightGreeting2 => 'Night is settling in';
 
   @override
-  String get homeDrawerNightSub2 => 'Prepare-se para descansar mais cedo';
+  String get homeDrawerNightSub2 => 'Get ready to rest earlier';
 
   @override
-  String get homeDrawerNightGreeting3 => 'Hora de descansar';
+  String get homeDrawerNightGreeting3 => 'Time to rest';
 
   @override
-  String get homeDrawerNightSub3 =>
-      'Deixe o Omnibot definir um alarme para você';
+  String get homeDrawerNightSub3 => 'Let Kinetix AI set an alarm for you';
 
   @override
   String get homeDrawerLateNightGreeting =>
-      'Guarde o celular e durma mais cedo';
+      'Put the phone down and sleep earlier';
 
   @override
-  String get homeDrawerLateNightSub => 'Recarregue as energias para amanhã';
+  String get homeDrawerLateNightSub => 'Recharge for tomorrow';
 
   @override
-  String get homeDrawerLateNightGreeting2 => 'Já está tarde';
+  String get homeDrawerLateNightGreeting2 => 'It is late';
 
   @override
-  String get homeDrawerLateNightSub2 => 'Diga boa noite ao dia de hoje';
+  String get homeDrawerLateNightSub2 => 'Say good night to today';
 
   @override
-  String get dialogCancel => 'Cancelar';
+  String get dialogCancel => 'Cancel';
 
   @override
-  String get dialogConfirm => 'Confirmar';
+  String get dialogConfirm => 'Confirm';
 
   @override
   String get dialogOk => 'OK';
 
   @override
-  String get dialogLoading => 'Carregando';
+  String get dialogLoading => 'Loading';
 
   @override
-  String get dialogPleaseWait => 'Aguarde...';
+  String get dialogPleaseWait => 'Please wait...';
 
   @override
-  String get webviewDownloading => 'Baixando, aguarde...';
+  String get webviewDownloading => 'Downloading, please wait...';
 
   @override
-  String get webviewDownloadStarted => 'Download iniciado...';
+  String get webviewDownloadStarted => 'Download started...';
 
   @override
-  String get webviewImageSaved => 'Imagem salva na galeria';
+  String get webviewImageSaved => 'Image saved to gallery';
 
   @override
-  String get webviewFileSavedDownloads => 'Arquivo salvo em Downloads';
+  String get webviewFileSavedDownloads => 'File saved to Downloads';
 
   @override
   String webviewFileSaved(Object fileName) {
-    return 'Arquivo baixado: $fileName';
+    return 'File downloaded: $fileName';
   }
 
   @override
-  String get webviewDownloadFailed => 'Falha no download';
+  String get webviewDownloadFailed => 'Download failed';
 
   @override
-  String get webviewBrowse => 'Navegador Web';
+  String get webviewBrowse => 'Web Browser';
 
   @override
-  String get webviewRefresh => 'Atualizar';
+  String get webviewRefresh => 'Refresh';
 
   @override
-  String get webviewLoadFailed => 'Falha ao carregar a página';
+  String get webviewLoadFailed => 'Page load failed';
 
   @override
-  String get webviewUnknownError => 'Erro desconhecido';
+  String get webviewUnknownError => 'Unknown error';
 
   @override
-  String get webviewReload => 'Recarregar';
+  String get webviewReload => 'Reload';
 
   @override
   String get openclawBaseUrlEmpty =>
-      'A Base URL do OpenClaw está vazia; configure-a primeiro';
+      'OpenClaw Base URL is empty, please configure first';
 
   @override
   String get openclawConnected =>
-      'OpenClaw conectado com sucesso, protocolo Gateway OK';
+      'OpenClaw connected successfully, Gateway protocol OK';
 
   @override
   String get openclawConnectedNoChallenge =>
-      'OpenClaw conectado, mas nenhum desafio foi recebido; verifique a versão do Gateway';
+      'OpenClaw connected but no challenge received, check Gateway version';
 
   @override
   String get openclawTimeout =>
-      'Tempo esgotado na conexão com o OpenClaw; verifique o endereço e a rede';
+      'OpenClaw connection timeout, check service address and network';
 
   @override
   String openclawFailed(Object error) {
-    return 'Falha na conexão com o OpenClaw: $error';
+    return 'OpenClaw connection failed: $error';
   }
 
   @override
-  String get chatHistoryExpandAll => 'Expandir todas as datas';
+  String get chatHistoryExpandAll => 'Expand all dates';
 
   @override
-  String get chatHistoryCollapseAll => 'Recolher todas as datas';
+  String get chatHistoryCollapseAll => 'Collapse all dates';
 
   @override
   String chatHistoryMessageCount(Object count) {
-    return '$count mensagens';
+    return '$count messages';
   }
 
   @override
-  String get chatHistoryUntitled => 'Conversa sem título';
+  String get chatHistoryUntitled => 'Untitled conversation';
 
   @override
   String authContinueTaskRequires(Object permissions) {
-    return 'Continuar a tarefa requer apenas: $permissions';
+    return 'Continue task only requires: $permissions';
   }
 
   @override
-  String get authSetPermissions => 'Configurar permissões';
+  String get authSetPermissions => 'Set Permissions';
 
   @override
   String get authPermissionsSafe =>
-      'Não se preocupe, você pode revogar essas permissões a qualquer momento';
+      'Don\'t worry, you can revoke these permissions anytime';
 
   @override
-  String get authCheckingPermissions => 'Verificando permissões...';
+  String get authCheckingPermissions => 'Checking permissions...';
 
   @override
-  String get authContinueTask => 'Continuar tarefa';
+  String get authContinueTask => 'Continue Task';
 
   @override
-  String get permissionAccessibility => 'Permissão de acessibilidade';
+  String get permissionAccessibility => 'Accessibility permission';
 
   @override
   String get permissionAccessibilityAndroidGui =>
-      'Permissão de acessibilidade GUI do Android';
+      'Android GUI Accessibility permission';
 }
