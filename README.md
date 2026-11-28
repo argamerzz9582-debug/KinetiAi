@@ -1,3 +1,11 @@
+# Kinetix AI
+
+**Intelligence in Motion — Offline & On-Demand**
+
+This fork is undergoing an incremental mobile rebrand. See [implementation status, known gaps, and build instructions](docs/kinetix-mobile-upgrade.md) before building or publishing. The full offline/hybrid feature specification is **not yet implemented or production-certified**. The upstream documentation below is retained for context and provenance; upstream release links are not Kinetix releases.
+
+---
+
 <p align="center">
   <picture>
     <img alt="OpenOmniBot" src="docs/pic/OmniBot.png" width="50%">

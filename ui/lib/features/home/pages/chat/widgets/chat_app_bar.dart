@@ -125,7 +125,7 @@ class ChatAppBar extends StatelessWidget {
         AgentBrandIcon.normalizeAgentId(id) != 'xiaowan-acp') {
       return id;
     }
-    return english ? 'OmniBot Agent' : '小万 Agent';
+    return english ? 'Kinetix AI Agent' : '小万 Agent';
   }
 
   Future<void> _openActionsMenu(BuildContext anchorContext) async {

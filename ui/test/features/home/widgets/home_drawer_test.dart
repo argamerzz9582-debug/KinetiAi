@@ -3773,7 +3773,7 @@ void main() {
     expect(find.text('Pinned conversations'), findsOneWidget);
     // The default OmniAI/Xiaowan history has no redundant section header.
     expect(find.text('OmniAi'), findsNothing);
-    expect(find.text('Omnibot Guide'), findsNothing);
+    expect(find.text('Kinetix AI Guide'), findsNothing);
   });
 
   testWidgets('scrolls promoted sections together with history', (

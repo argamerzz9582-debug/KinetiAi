@@ -360,6 +360,12 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
         label: context.l10n.settingsSectionModelMemory,
         items: [
           _SettingItem(
+            icon: LucideIcons.download,
+            title: 'Model library',
+            subtitle: 'Import, download, and manage on-device GGUF files',
+            route: '/home/model_library',
+          ),
+          _SettingItem(
             icon: LucideIcons.box,
             title: context.l10n.settingsModelProviderTitle,
             subtitle: context.l10n.settingsModelProviderSubtitle,

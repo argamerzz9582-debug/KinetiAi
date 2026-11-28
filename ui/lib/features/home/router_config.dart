@@ -1,3 +1,4 @@
+import 'package:ui/features/home/pages/models/model_library_page.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui/core/router/go_router_manager.dart';
@@ -316,6 +317,11 @@ List<GoRoute> homeRoutes = [
   ),
 
   // 模型提供商配置页
+  GoRoute(
+    path: '/home/model_library',
+    name: 'home/model_library',
+    builder: (context, state) => const ModelLibraryPage(),
+  ),
   GoRoute(
     path: '/home/model_provider_setting',
     name: 'home/model_provider_setting',

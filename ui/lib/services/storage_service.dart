@@ -19,7 +19,7 @@ class StorageService {
 
   static SharedPreferences get _instance {
     if (_prefs == null) {
-      throw Exception('StorageService未初始化，请先调用 StorageService.init()');
+      throw StateError('Call StorageService.init() before accessing preferences.');
     }
     return _prefs!;
   }
@@ -303,7 +303,7 @@ class StorageService {
     return appThemeModeFromString(
       getString(
         kThemeOptionKey,
-        defaultValue: AppThemeMode.system.storageValue,
+        defaultValue: AppThemeMode.dark.storageValue,
       ),
     );
   }
@@ -312,14 +312,8 @@ class StorageService {
     await setString(kThemeOptionKey, mode.storageValue);
   }
 
-  static AppLanguageMode getLanguageMode() {
-    return AppLanguageMode.fromStorageValue(
-      getString(
-        kLanguageOptionKey,
-        defaultValue: AppLanguageMode.system.storageValue,
-      ),
-    );
-  }
+  // Retain the preference key for upgrades without reviving legacy UI locales.
+  static AppLanguageMode getLanguageMode() => AppLanguageMode.en;
 
   static Future<void> setLanguageMode(AppLanguageMode mode) async {
     await setString(kLanguageOptionKey, mode.storageValue);

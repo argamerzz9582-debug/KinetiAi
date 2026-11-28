@@ -13,8 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/l10n/app_language_mode.dart';
-import 'package:ui/l10n/app_locale_controller.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/services/app_background_service.dart';
 import 'package:ui/services/overlay_service.dart';
@@ -821,96 +819,10 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildLanguageSettingCard() {
-    return Consumer(
-      builder: (context, ref, child) {
-        final mode = ref.watch(appLanguageModeProvider);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            OmniSettingsTile(
-              icon: LucideIcons.languages,
-              title: context.l10n.languageTitle,
-              subtitle: context.l10n.languageSubtitle,
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (constraints.maxWidth <
-                      440 * MediaQuery.textScalerOf(context).scale(1)) {
-                    return Align(
-                      alignment: Alignment.centerLeft,
-                      child: OmniSettingsDropdown<AppLanguageMode>(
-                        dropdownKey: const ValueKey(
-                          'appearance-language-dropdown',
-                        ),
-                        value: mode,
-                        options: [
-                          OmniSettingsOption(
-                            value: AppLanguageMode.system,
-                            label: context.l10n.languageFollowSystem,
-                          ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.zhHans,
-                            label: context.l10n.languageZhHans,
-                          ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.en,
-                            label: context.l10n.languageEnglish,
-                          ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.ptBr,
-                            label: context.l10n.languagePortugueseBr,
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            ref
-                                .read(appLanguageModeProvider.notifier)
-                                .setLanguageMode(value);
-                          }
-                        },
-                      ),
-                    );
-                  }
-                  return OmniSegmentedSlider<AppLanguageMode>(
-                    key: const ValueKey('language-mode-slider'),
-                    value: mode,
-                    keyPrefix: 'language-mode-option',
-                    options: [
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.system,
-                        label: context.l10n.languageFollowSystem,
-                        id: 'system',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.zhHans,
-                        label: context.l10n.languageZhHans,
-                        id: 'zhHans',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.en,
-                        label: context.l10n.languageEnglish,
-                        id: 'en',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.ptBr,
-                        label: context.l10n.languagePortugueseBr,
-                        id: 'ptBr',
-                      ),
-                    ],
-                    onChanged: (nextMode) {
-                      ref
-                          .read(appLanguageModeProvider.notifier)
-                          .setLanguageMode(nextMode);
-                    },
-                  );
-                },
-              ),
-            ),
-          ],
-        );
-      },
+    return const OmniSettingsTile(
+      icon: LucideIcons.languages,
+      title: 'Language',
+      subtitle: 'English',
     );
   }
 

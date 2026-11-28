@@ -26,13 +26,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memoryShortDeleted => '短期记忆已删除';
 
   @override
-  String get appName => '小万';
+  String get appName => 'Kinetix AI';
 
   @override
-  String get brandName => '小万';
+  String get brandName => 'Kinetix AI';
 
   @override
-  String get brandNameEnglish => 'Omnibot';
+  String get brandNameEnglish => 'Kinetix AI';
 
   @override
   String get commonLoading => '加载中';

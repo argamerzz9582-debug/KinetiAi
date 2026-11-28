@@ -928,7 +928,7 @@ void main() {
     expect(saveCalls, 0);
   });
 
-  testWidgets('provider page filters the runtime OmniBot official channel', (
+  testWidgets('provider page filters the runtime Kinetix AI official channel', (
     tester,
   ) async {
     final messenger =
@@ -939,7 +939,7 @@ void main() {
         (payload['profiles'] as List<Map<String, dynamic>>).add(
           <String, dynamic>{
             'id': 'omnibot-official-ai',
-            'name': 'OmniBot 官方 AI',
+            'name': 'Kinetix AI 官方 AI',
             'baseUrl': 'https://official.example/ai',
             'sourceType': 'omnibot_official',
             'readOnly': true,
@@ -964,7 +964,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Provider 1'), findsOneWidget);
-    expect(find.text('OmniBot 官方 AI'), findsNothing);
+    expect(find.text('Kinetix AI 官方 AI'), findsNothing);
   });
 
   for (final reasoning in <bool?>[true, false, null]) {

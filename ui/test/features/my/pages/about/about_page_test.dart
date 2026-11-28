@@ -96,7 +96,7 @@ void main() {
 
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     expect(find.text('Version 0.0.1'), findsOneWidget);
-    expect(find.text('Omnibot'), findsNothing);
+    expect(find.text('Kinetix AI'), findsNothing);
     expect(find.text('加入 beta 测试'), findsOneWidget);
     expect(find.text('安装包下载源'), findsOneWidget);
     expect(find.textContaining('同意我们的隐私政策'), findsOneWidget);

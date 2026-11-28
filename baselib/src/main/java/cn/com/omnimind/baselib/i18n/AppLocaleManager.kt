@@ -76,30 +76,14 @@ object AppLocaleManager {
         mode: AppLanguageMode,
         systemLocale: Locale
     ): PromptLocale {
-        return when (mode) {
-            AppLanguageMode.ZH_HANS -> PromptLocale.ZH_CN
-            AppLanguageMode.EN, AppLanguageMode.PT_BR -> PromptLocale.EN_US
-            AppLanguageMode.SYSTEM -> normalize(systemLocale)
-        }
+        // Stored language values remain compatible; product copy is English.
+        return PromptLocale.EN_US
     }
 
-    fun resolveUiLocale(context: Context): Locale {
-        val mode = readStoredLanguageMode(context)
-        val sysLocale = systemLocale(context)
-        return when (mode) {
-            AppLanguageMode.ZH_HANS -> Locale.SIMPLIFIED_CHINESE
-            AppLanguageMode.EN -> Locale.US
-            AppLanguageMode.PT_BR -> Locale.forLanguageTag("pt-BR")
-            AppLanguageMode.SYSTEM -> when (sysLocale.language.lowercase()) {
-                "zh" -> Locale.SIMPLIFIED_CHINESE
-                "pt" -> Locale.forLanguageTag("pt-BR")
-                else -> Locale.US
-            }
-        }
-    }
+    fun resolveUiLocale(context: Context): Locale = Locale.US
 
     fun currentPromptLocale(): PromptLocale {
-        return normalize(Locale.getDefault())
+        return PromptLocale.EN_US
     }
 
     fun currentLocale(context: Context): Locale {
@@ -127,10 +111,7 @@ object AppLocaleManager {
     }
 
     fun brandName(locale: PromptLocale): String {
-        return when (locale) {
-            PromptLocale.ZH_CN -> "小万"
-            PromptLocale.EN_US -> "Omnibot"
-        }
+        return "Kinetix AI"
     }
 
     fun applyAppLocale(context: Context): Locale {

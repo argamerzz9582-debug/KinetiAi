@@ -28,13 +28,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get memoryShortDeleted => 'Memórias de curto prazo excluídas';
 
   @override
-  String get appName => 'Omnibot';
+  String get appName => 'Kinetix AI';
 
   @override
-  String get brandName => 'Omnibot';
+  String get brandName => 'Kinetix AI';
 
   @override
-  String get brandNameEnglish => 'Omnibot';
+  String get brandNameEnglish => 'Kinetix AI';
 
   @override
   String get commonLoading => 'Carregando';

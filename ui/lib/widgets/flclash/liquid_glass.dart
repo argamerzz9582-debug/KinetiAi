@@ -148,11 +148,12 @@ class LiquidGlassStyle {
     final dark = colorScheme.brightness == Brightness.dark;
     return dark
         ? LiquidGlassStyle(
-            tint: _darkGlassTint(colorScheme).withValues(alpha: 0.62),
+            tint: const Color(0x94121622),
+            blur: 24,
             contrast: -0.4,
             saturation: 2.84,
             rim: 0.28,
-            rimWidth: 1.2,
+            rimWidth: 1.0,
             rimTail: 0.17,
             rimFocus: 1,
             rimAdded: 0.38,
@@ -163,7 +164,7 @@ class LiquidGlassStyle {
             contrast: 0.4,
             saturation: 2.08,
             rim: 0.28,
-            rimWidth: 1.2,
+            rimWidth: 1.0,
             rimTail: 0.17,
             rimFocus: 1,
             rimAdded: 0.38,

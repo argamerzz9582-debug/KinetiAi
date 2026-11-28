@@ -511,7 +511,7 @@ void main() {
   ];
 
   void expectHistoryLoading() {
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('Kinetix AI'), findsOneWidget);
     expect(find.byType(ChatEmptyGreeting), findsNothing);
     expect(find.byType(ChatMessageList), findsNothing);
   }
@@ -1593,7 +1593,7 @@ void main() {
 
   for (final mode in [ConversationMode.chatOnly, ConversationMode.agent]) {
     testWidgets(
-      '${mode.storageValue} history shows OmniBot from its first frame through metadata and message reads',
+      '${mode.storageValue} history shows Kinetix AI from its first frame through metadata and message reads',
       (tester) async {
         const conversationId = 801;
         historyMetadataGate = Completer<void>();
@@ -1636,7 +1636,7 @@ void main() {
         historyPageGates[conversationId]!.complete();
         await tester.pumpAndSettle();
         expect(find.text('已加载历史消息 $conversationId'), findsOneWidget);
-        expect(find.text('OmniBot'), findsNothing);
+        expect(find.text('Kinetix AI'), findsNothing);
         expect(find.byType(ChatEmptyGreeting), findsNothing);
         expect(tester.takeException(), isNull);
         await disposeChat(tester);
@@ -1717,7 +1717,7 @@ void main() {
         remoteHistoryReadGate!.complete();
         await tester.pumpAndSettle();
         expect(find.text('远程会话恢复的历史消息'), findsOneWidget);
-        expect(find.text('OmniBot'), findsNothing);
+        expect(find.text('Kinetix AI'), findsNothing);
         expect(find.byType(ChatEmptyGreeting), findsNothing);
         expect(
           agentCalls.where((call) => call.method == 'session/load'),
@@ -1789,7 +1789,7 @@ void main() {
     historySessionGate!.complete();
     await tester.pumpAndSettle();
     expect(find.text('云端恢复的历史消息'), findsOneWidget);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('Kinetix AI'), findsNothing);
     expect(find.byType(ChatEmptyGreeting), findsNothing);
     await disposeChat(tester);
   });
@@ -2291,7 +2291,7 @@ void main() {
         expectHistoryLoading();
         historyPageGates[conversationId]!.complete();
         await tester.pumpAndSettle();
-        expect(find.text('OmniBot'), findsNothing);
+        expect(find.text('Kinetix AI'), findsNothing);
         expect(find.byType(ChatEmptyGreeting), findsNothing);
         expect(find.byType(ChatMessageList), findsOneWidget);
         await disposeChat(tester);
@@ -2307,7 +2307,7 @@ void main() {
       const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
     );
     expect(find.byType(ChatEmptyGreeting), findsOneWidget);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('Kinetix AI'), findsNothing);
     expect(find.byType(ChatInputArea), findsOneWidget);
     expectNoSessionAdmission();
     await disposeChat(tester);

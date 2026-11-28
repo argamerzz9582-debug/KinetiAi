@@ -31,8 +31,11 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
-    expect(container.read(appThemeModeProvider), AppThemeMode.system);
+    expect(container.read(appThemeModeProvider), AppThemeMode.dark);
 
+    await container
+        .read(appThemeModeProvider.notifier)
+        .setThemeMode(AppThemeMode.light);
     await container
         .read(appThemeModeProvider.notifier)
         .setThemeMode(AppThemeMode.dark);

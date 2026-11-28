@@ -28,21 +28,21 @@ void main() {
     );
   });
 
-  test('supports pt-BR locale resolution, translations, and non-Chinese fallback', () {
+  test('legacy UI preferences resolve to English and translation imports remain usable', () {
     final autoPt = resolveAppLocale(
       mode: AppLanguageMode.system,
       systemLocale: const Locale('pt', 'BR'),
     );
-    expect(autoPt.locale, const Locale('pt', 'BR'));
-    expect(autoPt.isPortuguese, isTrue);
+    expect(autoPt.locale, const Locale('en', 'US'));
+    expect(autoPt.isPortuguese, isFalse);
     expect(autoPt.isChinese, isFalse);
-    expect(autoPt.brandName, 'Omnibot');
+    expect(autoPt.brandName, 'Kinetix AI');
 
     final explicitPt = resolveAppLocale(
       mode: AppLanguageMode.ptBr,
       systemLocale: const Locale('zh', 'CN'),
     );
-    expect(explicitPt.locale, const Locale('pt', 'BR'));
+    expect(explicitPt.locale, const Locale('en', 'US'));
 
     expect(
       LegacyTextLocalizer.localize(
@@ -56,7 +56,7 @@ void main() {
         '小万正在思考...',
         locale: const Locale('pt', 'BR'),
       ),
-      'Omnibot is thinking...',
+      'Kinetix AI is thinking...',
     );
     expect(
       LegacyTextLocalizer.localize(
